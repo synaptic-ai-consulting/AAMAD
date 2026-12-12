@@ -45,11 +45,13 @@ Compare siblings, not the whole tree: assess the top-level branches, pick one, t
 
 At least three, including "no change" and one that is not software (policy, process, content, training). Compare them side by side rather than judging one in isolation.
 
-| Solution | Relies on (AS-) | Assumption type | Possible unintended effects | Who is affected |
-|----------|-----------------|-----------------|------------------------------|-----------------|
-| No change | — | — | … | — |
-| … | AS-004 | desirable | more work for frontline staff | UG-002 |
-| … | AS-005 | viability | … | … |
+| ID | Solution | Opportunity (OP-) | Should move (OUT-) | Relies on (AS-) | Possible unintended effects | Who is affected |
+|----|----------|-------------------|--------------------|-----------------|------------------------------|-----------------|
+| SOL-001 | No change | OP-002 | — | — | … | — |
+| SOL-002 | … | OP-002 | OUT-001 | AS-004, AS-005 | more work for frontline staff | UG-002 |
+| SOL-003 | … (not software) | OP-002 | OUT-001 | AS-006 | … | … |
+
+Number solutions SOL-001, SOL-002, … and never reuse an ID. Stories and requirements after a `go` cite the chosen SOL-.
 
 Assumption types, all four needed for a solution to be worth pursuing: **desirable** (meets user needs, is acceptable to stakeholders such as leadership, partners, regulators, or the public, and carries acceptable security, privacy, and harm risks), **feasible** (legal, practically possible for the people and processes that would run it, and technically possible), **viable** (affordable to build and run, and cuts costs or earns more than it costs), **effective** (delivers the target outcomes, OUT-, and moves their measures, M-). Phrase each as something that must be true, specific to people's behaviour ("operators will check the status before calling").
 
@@ -59,9 +61,9 @@ Unintended effects to check: extra burden on staff or users, gaming, exclusion o
 
 Riskiest = critical to the solution working, with little evidence. Test only these. The ranking is a judgement, not a probability.
 
-| AS- | Solution | Type | How critical | Evidence so far | Test next? |
-|-----|----------|------|--------------|-----------------|------------|
-| AS-004 | solution 2 | desirable | high | none | yes |
+| AS- | Solution (SOL-) | Type | How critical | Evidence so far | Test next? |
+|-----|-----------------|------|--------------|-----------------|------------|
+| AS-004 | SOL-002 | desirable | high | none | yes |
 
 ### 5. Assumption Tests
 

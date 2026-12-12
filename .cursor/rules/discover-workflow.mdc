@@ -8,7 +8,8 @@ alwaysApply: true
 ## Purpose
 - Phase 0 Discover answers "are we solving the right problem?" before Define writes requirements.
 - Discover learns about users and constraints, finds opportunities, and tests the riskiest assumptions with throwaway prototypes.
-- It keeps one traceable chain: **evidence → user needs → user stories → build → tests → outcomes and measures**.
+- It keeps one traceable chain, the golden thread: **evidence → needs and pain points → opportunity → solution → requirements → user stories → acceptance criteria → tests**, contributing to **outcomes and measures**.
+- **Each record cites its direct parent; the rest of the thread is derived.** Define each ID once, in the file listed below; every other mention is a citation.
 - This file is the single source for Discover rules and IDs. Personas, skills, and templates point here; they do not restate it.
 
 ## When This Applies
@@ -31,7 +32,7 @@ alwaysApply: true
 | ID | Record | Key fields | Lives in |
 |----|--------|-----------|----------|
 | UG- | User group | who they are; includes people who run or support the service | `discovery-charter.md` |
-| AS- | Assumption | risky belief, risk (high/medium/low), status: untested, confirmed, disproved, inconclusive | `discovery-charter.md` |
+| AS- | Assumption | risky belief, risk (high/medium/low), type (desirable, feasible, viable, effective), the SOL- it belongs to (once solutions exist), status: untested, confirmed, disproved, inconclusive | `discovery-charter.md` |
 | OUT- | Outcome | end result (not an output or a KPI), level: stage, service, organisation, or wider impact; type: user or organisation; contributes to OUT-; linked UN- | `discovery-charter.md` |
 | M- | Measure | leading or lagging, baseline, target, data source, the OUT- it measures | `discovery-charter.md` |
 | RP- | Research plan | objectives, the AS- it targets, method, sample | `research-plan.md` |
@@ -44,8 +45,11 @@ alwaysApply: true
 | PP- | Pain point | where a need is not met today; UN- and stage | `findings.md`, placed on `journey-map.md` |
 | CON- | Constraint | hard or soft; source (law, contract, legacy system, process) | `service-blueprint.md` |
 | OP- | Opportunity | an unmet need, pain point, or desire (not a solution); journey stage; parent OP-; the OUT- it affects; source (sessions or existing sources only) | `opportunities.md` |
+| SOL- | Solution | a candidate way to address the target OP- (including "no change" or a non-software option), the OUT- it should move, unintended effects; chosen or not | `opportunities.md` |
 | TS- | Assumption test | AS- tested, method (concept test, spike, or desk check), prototype or spike, pass/fail threshold set before the test, result; produces EV- | `opportunities.md` |
-| US- | User story | as a / I want / so that; serves UN- (or a justification, below); acceptance criteria | `1.define/user-stories/` |
+| FR- | Requirement | after a `go`, the SOL- it delivers and the UN- it serves; Define's source bucket | `1.define/system-description.md` |
+| US- | User story | as a / I want / so that; delivers SOL-, serves UN- (or a justification, below); implements FR-; acceptance criteria | `1.define/user-stories/` |
+| AC- | Acceptance criterion | testable criterion; verifies FR- (and US- when stories exist); QA maps tests to it | `1.define/system-description.md` |
 
 Evidence types: **observed** (seen in a session or test), **said** (a participant's words), **data** (analytics or records via SRC-), **synthetic** (generated; rule 4).
 
@@ -61,8 +65,8 @@ Evidence types: **observed** (seen in a session or test), **said** (a participan
 - **Test each assumption the cheapest way its type allows.** Desirable: a concept test with users, plus stakeholder and security or privacy review. Feasible: check legal points with the constraint's owner, practical points with the people who would run it, and technical points with a timeboxed, throwaway spike reviewed by `@system.arch`. Viable: a desk check of costs, savings or revenue, capacity, and funding with the operator. Effective: a behavioural test against a leading measure (fake door, concierge run, small pilot), compared with the baseline; Discover rarely gets past medium confidence here, and the rest goes into the PRD's Must prove. Confidence is high, medium, or low, judged from the evidence, never from the number of tests.
 - **Reach the people who are easy to miss.** Plans and decisions name who was not reached, including people with access needs, low digital confidence, or limited access to the main channel, and what that means for confidence.
 - **Choose one target opportunity.** Opportunities form a tree under the journey stages. Compare siblings top down on size, customer importance, organisational fit, and market position, with written judgements, no scores, and no effort. `@product-mgr` and the operator choose; the choice is reversible. Only opportunities heard in research sessions can be the target.
-- **Chain**: output → story → need → outcome → measure.
-- **Stories cite needs.** After a `go`, every user-facing story cites at least one UN-. Work with no user (security, compliance, migration, infrastructure) cites an organisation OUT-, a CON-, or a named obligation instead. Never invent a user story to justify technical work.
+- **Chain upwards**: test → acceptance criterion → story → requirement → solution → opportunity → need or pain point → evidence; and opportunity → outcome → measure.
+- **Stories cite needs.** After a `go`, every user-facing story cites at least one UN-. User-facing stories also cite the chosen SOL- they deliver. Work with no user (security, compliance, migration, infrastructure) cites an organisation OUT-, a CON-, or a named obligation instead. Never invent a user story to justify technical work.
 
 ## Artifacts
 
@@ -90,7 +94,7 @@ All under `project-context/0.discover/`. Every artifact ends with Sources, Assum
 ## Operator Gate
 - `discovery-decision.md` ends with **Discovery Decision**, which starts as `pending`. Allowed values: `pending` | `go` | `repeat` | `pivot` | `stop`.
 - Before `go`, the decision shows a confidence table for the riskiest assumptions and a readiness checklist: target and solution confirmed, critical desirable, feasible, viable, and effective assumptions confirmed or accepted with conditions, hard constraints known, measures have baselines or a plan to get them, people not reached named, and the operator's judgement that the work is worth the cost and the team has the capacity.
-- `go`: `@product-mgr` uses the decision as the PRD's required input, scoped to the target opportunity and chosen solution, and stories cite UN-.
+- `go`: `@product-mgr` uses the decision as the PRD's required input, scoped to the target OP- and chosen SOL-; requirements and stories cite them, and stories cite UN-.
 - `repeat`: same problem and target; the evidence is not yet strong enough to decide. Record the unresolved AS-, what the next round will do (research, concept test, or spike), and what result would be enough to decide.
 - `pivot`: the evidence pointed elsewhere; revise the charter or go back up the opportunity tree, then run another round. `stop`: record why and what evidence would reopen it.
 - When the status is `pending`, `repeat`, `pivot`, or `stop`, `@product-mgr` may still write a PRD but records under PRD Assumptions that Discover did not reach `go`.

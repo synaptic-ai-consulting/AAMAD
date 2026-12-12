@@ -57,9 +57,11 @@ Translate every stakeholder preference into a testable constraint before accepti
 
 Numbered requirements with stable IDs (`FR-001`, …) derived from the Must-do bucket:
 
-| ID | Description | Priority (Must/Should/Could) | Source bucket ID |
-|----|-------------|------------------------------|------------------|
-| FR-001 | … | Must | MD-001 |
+| ID | Description | Priority (Must/Should/Could) | Source bucket ID | Delivers (SOL-) | Serves (UN-) |
+|----|-------------|------------------------------|------------------|-----------------|--------------|
+| FR-001 | … | Must | MD-001 | SOL-002 | UN-001 |
+
+After a Discover `go`, each user-facing FR- cites the chosen SOL- and the UN- it serves, from `project-context/0.discover/`. Otherwise leave both columns as —.
 
 ### 5. Non-Functional Requirements
 
@@ -78,7 +80,11 @@ Numbered NFRs (`NFR-001`, …) covering performance, security, reliability, usab
 ### 8. Acceptance Criteria
 
 Numbered criteria (`AC-001`, …) that QA can map to unit and integration tests.
-Prefer Given/When/Then or checklist form.
+Prefer Given/When/Then or checklist form. Each criterion cites the FR- it verifies; add the US- once stories exist.
+
+| ID | Criterion | Verifies (FR-) | Story (US-) |
+|----|-----------|----------------|-------------|
+| AC-001 | Given … when … then … | FR-001 | — |
 
 ### 9. Out of Scope / Future Work
 

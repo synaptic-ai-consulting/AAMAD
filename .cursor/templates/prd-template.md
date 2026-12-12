@@ -11,7 +11,7 @@ The selected runtime (`AAMAD_TARGET_RUNTIME`) constrains Phase 2 implementation 
 
 **Deep Research Report / MRD**: [PASTE OR REFERENCE `project-context/1.define/mrd.md` — or mark N/A if skipped]  
 **System Description** (optional): [REFERENCE `project-context/1.define/system-description.md` IF PRESENT]  
-**Discovery Decision** (optional): [REFERENCE `project-context/0.discover/discovery-decision.md` — status, chosen OP-, needs (UN-), outcomes (OUT-) and measures (M-); or N/A if Discover was skipped]  
+**Discovery Decision** (optional): [REFERENCE `project-context/0.discover/discovery-decision.md` — status, target OP-, chosen SOL-, needs (UN-), outcomes (OUT-) and measures (M-); or N/A if Discover was skipped]  
 **System Concept**: [INSERT THE PRODUCT DESCRIPTION — not a presumed multi-agent crew]  
 **Selected Runtime**: [crewai | claude-agent-sdk | cursor-sdk]
 

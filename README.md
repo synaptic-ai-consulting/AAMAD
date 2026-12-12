@@ -407,7 +407,7 @@ The chain is **evidence → user needs → user stories → build → tests → 
 - The researcher's own brief (hypotheses, observations, expectations) is recorded before any agent synthesis, and the synthesis reports where evidence supports or challenges it.
 - Synthetic users and research are rehearsal only; they never validate a need.
 - Needs are solution-free (*I need … so that …*). Outcomes are end results, never outputs or measures. Opportunities are problems worth solving, grouped under journey stages; the team chooses one target opportunity by comparing siblings, then tests the riskiest assumptions behind three or more solutions with throwaway concepts. Usability testing comes after Define.
-- `aamad validate --phase discover` warns on missing sections, a missing or non-`go` decision once Define starts, stories that cite no UN- (or cite one not in `findings.md`) after a `go`, and prototypes not marked nonproduction. The gate is advisory and unverified: a markdown status records a decision; it does not prove who made it.
+- `aamad validate --phase discover` warns on missing sections, a missing or non-`go` decision once Define starts, user-facing stories that cite no UN- or SOL- (or cite one not in `findings.md` or `opportunities.md`) after a `go`, and prototypes not marked nonproduction. The gate is advisory and unverified: a markdown status records a decision; it does not prove who made it.
 
 ### Phase 0: Brownfield Review (System Architect)
 
@@ -425,7 +425,7 @@ Do not overwrite the existing project README. Architecture backlog items are str
 The Product Manager persona (`@product-mgr`) conducts discovery and context setup to standardize project scoping:
 
 - **Brownfield:** wait for Operator Decision `approved` or `approved-with-changes`. Write a PRD and stories only for the approved enhancements. Skip MRD unless asked.
-- **Discover input:** when `project-context/0.discover/discovery-decision.md` records `go`, it is the PRD's required input. The PRD's Must prove carries its measures, and every user-facing story cites a UN- need.
+- **Discover input:** when `project-context/0.discover/discovery-decision.md` records `go`, it is the PRD's required input. The PRD's Must prove carries its measures. Each record cites its parent: requirements cite the chosen solution (SOL-) and needs (UN-), user-facing stories cite UN-, SOL-, and FR-, and acceptance criteria cite FR-.
 - **Elicitation (recommended on greenfield):** Four discovery buckets (must do / must not / must cost / must prove) → `system-description.md` via `*elicit-requirements`. Do not select an application pattern here.
 - **Market Research (optional):** MRD using the `mrd-template.md` in your IDE templates folder for commercial products; skip for internal/personal tools and for brownfield by default
 - **Requirements:** PRD using the `prd-template.md` in your IDE templates folder
