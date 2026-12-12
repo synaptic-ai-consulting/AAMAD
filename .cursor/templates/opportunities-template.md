@@ -18,7 +18,7 @@ Start a rough tree after three or four sessions and revisit it every three or fo
 
 Top level: the journey stages. Each opportunity sits under the stage where it happened. A child opportunity is a smaller part of its parent; siblings are distinct but similar. Break a large opportunity into children until each is small enough to solve.
 
-Phrase each as the user or provider would say it ("I can't tell what's still missing"). Test: is there more than one way to address it? If not, it is a solution in disguise; write the opportunity underneath it.
+Phrase each as the user or organisation would say it ("I can't tell what's still missing"). Test: is there more than one way to address it? If not, it is a solution in disguise; write the opportunity underneath it.
 
 | ID | Opportunity | Stage | Parent (OP-) | Affects (OUT-) | Evidence (UN- / PP-) | Source | Constraints (CON-) |
 |----|-------------|-------|--------------|----------------|----------------------|--------|--------------------|
@@ -66,6 +66,7 @@ Riskiest = critical to the solution working, with little evidence. Test only the
 ### 5. Assumption Tests
 
 One block per TS-. Fill **Result** and **Concept Reactions** only after a person has run the test.
+Method follows the assumption type: concept test (desirability, usability), spike (feasibility, reviewed by `@system.arch`), desk check (viability), or review with affected people (ethical).
 A concept test checks whether a solution meets the need and is worth pursuing. It is not a usability test; usability testing comes after Define.
 
 #### TS-001: tests AS-004
@@ -84,6 +85,8 @@ A concept test checks whether a solution meets the need and is worth pursuing. I
 Summary per concept: C1 n of N yes; C2 n of N yes.
 
 - **Result**: passed | failed | inconclusive, against the threshold above
+
+For a spike or desk check, replace Concept Reactions with **Findings**: the question asked, the timebox, what was tried, and the answer, each with EV-.
 - **Assumption status**: (proposed by `*record-test-results`)
 
 ## Sources

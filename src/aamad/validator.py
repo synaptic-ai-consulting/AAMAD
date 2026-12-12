@@ -38,7 +38,7 @@ DISCOVER_ARTIFACTS = tuple(
 )
 DISCOVERY_DECISION = f"{DISCOVER_DIR}/discovery-decision.md"
 DISCOVERY_FINDINGS = f"{DISCOVER_DIR}/findings.md"
-DISCOVERY_STATUSES = ("pending", "go", "pivot", "stop")
+DISCOVERY_STATUSES = ("pending", "go", "repeat", "pivot", "stop")
 USER_STORIES_DIR = "project-context/1.define/user-stories"
 NEED_ID_RE = re.compile(r"\bUN-\d+\b")
 STORY_JUSTIFICATION_RE = re.compile(r"(?i)\b(?:OUT-\d+|CON-\d+|obligation)\b")
@@ -418,7 +418,7 @@ def _check_discover(root: Path, phase: str, result: ValidationResult) -> None:
         result.add(
             "warning",
             DISCOVERY_DECISION,
-            "Discovery Decision section is missing a status (pending | go | pivot | stop)",
+            "Discovery Decision section is missing a status (pending | go | repeat | pivot | stop)",
         )
     elif status != "go":
         if phase in ("define", "build", "deliver") or (

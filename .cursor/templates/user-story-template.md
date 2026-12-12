@@ -36,7 +36,7 @@ Each criterion should be usable by QA for unit or integration test derivation.
 ### 5. Traceability
 
 - **Serves needs**: UN-* from `project-context/0.discover/findings.md` (required for user-facing stories after a Discover `go`)
-- **Justification** (work with no user): provider OUT-, CON-, or named obligation, instead of a need
+- **Justification** (work with no user): organisation OUT-, CON-, or named obligation, instead of a need
 - **PRD Anchors**: Sections or requirement IDs
 - **Related SFS**: `project-context/1.define/sfs/<feature-id>.md` when created
 

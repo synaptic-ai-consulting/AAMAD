@@ -54,7 +54,7 @@ See the full agent definitions in the IDE-specific directories.
 
 ## Workflow
 Optional before either spine:
-0. **Discover** (Phase 0): @product-mgr → charter and outcomes → @user.researcher → research plan → (people run sessions) → findings → @service.designer → journey, blueprint, opportunities, prototype tests → @product-mgr → discovery-decision.md → operator records go / pivot / stop
+0. **Discover** (Phase 0): @product-mgr → charter and outcomes → @user.researcher → research plan → (people run sessions) → findings → @service.designer → journey, blueprint, opportunities, prototype tests → @product-mgr → discovery-decision.md → operator records go / repeat / pivot / stop
 
 Greenfield (default, `project.mode: greenfield`):
 1. **Define** (Phase 1): @product-mgr → elicitation → Market Research (optional) → PRD → @system.arch → SAD → @ux.designer → ux.md (when UI is in scope)

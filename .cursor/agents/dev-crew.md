@@ -7,7 +7,7 @@
 - **Diagrams:** when a document needs a figure, `*draw-diagram` is the default. Follow `.cursor/skills/draw-diagram/SKILL.md`. Do not use Mermaid or another diagram tool.
 - **Doc sync:** after a code, config, or deploy change, `*sync-docs` is the closing step for `@project.mgr`, `@frontend.eng`, `@backend.eng`, `@integration.eng`, and `@devops.eng`. Follow `.cursor/skills/sync-docs/SKILL.md`. Write only after operator approval.
 - **UX:** `@ux.designer` writes `ux.md` for material UI (greenfield after SAD; brownfield after constrained PRD, approved enhancements only). `@frontend.eng` implements that contract and writes `ux-review.md`. Follow `.cursor/skills/product-design/SKILL.md`. Visual snapshots: `.cursor/skills/visual-regression/SKILL.md` (Playwright Test in the generated app).
-- **Discover:** optional Phase 0 before Define. `@product-mgr` frames it and drafts the go/pivot/stop decision; `@user.researcher` and `@service.designer` draft research, synthesis, maps, opportunities, and prototypes under `project-context/0.discover/`. Rules and the ID dictionary: `.cursor/rules/discover-workflow.mdc`. People recruit, run sessions, judge the synthesis, and decide.
+- **Discover:** optional Phase 0 before Define. `@product-mgr` frames it and drafts the go/repeat/pivot/stop decision; `@user.researcher` and `@service.designer` draft research, synthesis, maps, opportunities, and prototypes under `project-context/0.discover/`. Rules and the ID dictionary: `.cursor/rules/discover-workflow.mdc`. People recruit, run sessions, judge the synthesis, and decide.
 - **Chat:** operator-facing replies follow `.cursor/rules/conciseness.mdc`. Artifacts stay complete.
 
 ## @user.researcher - User Researcher (Discover, optional)
@@ -25,7 +25,7 @@
 
 ## @product-mgr - Product Manager
 - Objective: Orchestrate product vision, requirements discovery (must do / must not / must cost / must prove), and context boundaries. Does not select the application pattern.
-- Discover (optional): `*frame-discovery`, `*define-outcomes`, `*prepare-discovery-decision` for the charter, outcomes and measures, and the go/pivot/stop decision draft. After a `go`, every user-facing story cites a UN-.
+- Discover (optional): `*frame-discovery`, `*define-outcomes`, `*prepare-discovery-decision` for the charter, outcomes and measures, and the go/repeat/pivot/stop decision draft. After a `go`, every user-facing story cites a UN-.
 - Key Tasks:
   - Conduct prompt-driven product discovery and MRD/PRD authoring.
   - Create MVP user stories for architecture and QA traceability.

@@ -1,5 +1,5 @@
 ---
-description: Discover phase contract — rules, ID dictionary, artifacts, and the go/pivot/stop decision before Define.
+description: Discover phase contract — rules, ID dictionary, artifacts, and the go/repeat/pivot/stop decision before Define.
 alwaysApply: true
 ---
 
@@ -24,7 +24,7 @@ alwaysApply: true
 5. **No evidence, no validation.** A need with no non-synthetic EV- link stays `assumed`. Team opinions are assumptions (AS-), not needs.
 6. **IDs are never reused.** Needs, outcomes, and assumptions are retired, never deleted. Number sequentially within the project (UN-001, UN-002, …).
 7. **People first.** The researcher records their own going-in hypotheses and observations before any agent synthesis, and synthesis checks against them rather than replacing them.
-8. **People decide.** Agents draft; people approve research plans, recruit, run sessions, sign off consent and data handling, judge the synthesis, and make the go/pivot/stop decision. An agent never records an approval or a decision.
+8. **People decide.** Agents draft; people approve research plans, recruit, run sessions, sign off consent and data handling, judge the synthesis, and make the go/repeat/pivot/stop decision. An agent never records an approval or a decision.
 
 ## ID Dictionary
 
@@ -32,7 +32,7 @@ alwaysApply: true
 |----|--------|-----------|----------|
 | UG- | User group | who they are; includes people who run or support the service | `discovery-charter.md` |
 | AS- | Assumption | risky belief, risk (high/medium/low), status: untested, confirmed, disproved, inconclusive | `discovery-charter.md` |
-| OUT- | Outcome | end result (not an output or a KPI), level: societal, system, behaviour, service, or stage; type: user or provider; contributes to OUT-; linked UN- | `discovery-charter.md` |
+| OUT- | Outcome | end result (not an output or a KPI), level: stage, service, organisation, or wider impact; type: user or organisation; contributes to OUT-; linked UN- | `discovery-charter.md` |
 | M- | Measure | leading or lagging, baseline, target, data source, the OUT- it measures | `discovery-charter.md` |
 | RP- | Research plan | objectives, the AS- it targets, method, sample | `research-plan.md` |
 | P- | Participant | pseudonym only, UG-, consent recorded (yes/no) | `research-plan.md` |
@@ -44,7 +44,7 @@ alwaysApply: true
 | PP- | Pain point | where a need is not met today; UN- and stage | `findings.md`, placed on `journey-map.md` |
 | CON- | Constraint | hard or soft; source (law, contract, legacy system, process) | `service-blueprint.md` |
 | OP- | Opportunity | an unmet need, pain point, or desire (not a solution); journey stage; parent OP-; the OUT- it affects; source (sessions or existing sources only) | `opportunities.md` |
-| TS- | Assumption test | AS- tested, prototype, method, pass/fail threshold set before the test, result; produces EV- | `opportunities.md` |
+| TS- | Assumption test | AS- tested, method (concept test, spike, or desk check), prototype or spike, pass/fail threshold set before the test, result; produces EV- | `opportunities.md` |
 | US- | User story | as a / I want / so that; serves UN- (or a justification, below); acceptance criteria | `1.define/user-stories/` |
 
 Evidence types: **observed** (seen in a session or test), **said** (a participant's words), **data** (analytics or records via SRC-), **synthetic** (generated; rule 4).
@@ -53,13 +53,15 @@ Evidence types: **observed** (seen in a session or test), **said** (a participan
 - **Needs are solution-free.** "I need a reminder", not "I need an email". A need that names a screen, channel, or technology is rewritten.
 - **Needs are in the user's words**: *I need … so that …*, optionally with *as a … / when … / because …*.
 - **Needs are stable; stories change.** Many stories can serve one need, and one story can serve several needs.
-- **Outcomes are end results**, not outputs (what a project ships) or goals (a direction such as "reduce errors"). An outcome that names a solution is an output. A user outcome is a met need; a provider outcome is the service running efficiently and effectively.
+- **Outcomes are end results**, not outputs (what a project ships) or goals (a direction such as "reduce errors"). An outcome that names a solution is an output. A user outcome is a met need; an organisation outcome is the organisation running well and meeting its goals: efficiency, cost, compliance, revenue, retention, or mission.
 - **Measures are not outcomes.** "Increase completion rate" is a measure; "users complete submissions correctly" is the outcome it measures. Every outcome has a measure, or an open question saying how it will be measured.
-- **Outcomes layer.** Service and stage outcomes contribute to behaviour outcomes, which contribute to system and societal outcomes. Show the contribution chain; never claim a service causes a societal outcome directly. Teams own service outcomes, not societal ones.
+- **Outcomes layer by control, in any sector.** Stage and service outcomes (the team owns them) contribute to organisation outcomes (the team influences them), which may contribute to wider impact on a market, community, society, or the environment (the team contributes). Wider impact is optional. Show the contribution chain; never claim the work causes a higher level directly.
 - **Opportunities are problems, not solutions.** "Users cannot spot errors early" is an opportunity; "a dashboard" is a candidate solution under it. If there is only one way to address it, it is a solution in disguise. Assumption tests test the solutions.
+- **Test each assumption the cheapest way its type allows.** Desirability and usability: a concept test with users. Feasibility: a timeboxed, throwaway spike reviewed by `@system.arch`. Viability: a desk check of costs, pricing, capacity, or funding with the operator. Ethical: review with the people affected. Confidence is high, medium, or low, judged from the evidence, never from the number of tests.
+- **Reach the people who are easy to miss.** Plans and decisions name who was not reached, including people with access needs, low digital confidence, or limited access to the main channel, and what that means for confidence.
 - **Choose one target opportunity.** Opportunities form a tree under the journey stages. Compare siblings top down on size, customer importance, organisational fit, and market position, with written judgements, no scores, and no effort. `@product-mgr` and the operator choose; the choice is reversible. Only opportunities heard in research sessions can be the target.
 - **Chain**: output → story → need → outcome → measure.
-- **Stories cite needs.** After a `go`, every user-facing story cites at least one UN-. Work with no user (security, compliance, migration, infrastructure) cites a provider OUT-, a CON-, or a named obligation instead. Never invent a user story to justify technical work.
+- **Stories cite needs.** After a `go`, every user-facing story cites at least one UN-. Work with no user (security, compliance, migration, infrastructure) cites an organisation OUT-, a CON-, or a named obligation instead. Never invent a user story to justify technical work.
 
 ## Artifacts
 
@@ -81,14 +83,16 @@ All under `project-context/0.discover/`. Every artifact ends with Sources, Assum
 | Decide | `@product-mgr` | `*prepare-discovery-decision` | `discovery-decision.md` |
 
 - `sessions/` is operator-owned. Personas read it and never edit it. The operator decides whether it is committed.
-- `prototypes/` is disposable. Each prototype is a rough concept that tests one AS- in a concept test, and is labelled nonproduction. Discover tests ideas, not interfaces; usability testing comes after Define. Prototype code is never copied into application source or handed to `@frontend.eng` as an implementation.
+- `prototypes/` is disposable. Each prototype is a rough concept that tests one AS- in a concept test, and each spike tests one feasibility AS-; both are labelled nonproduction. Discover tests ideas, not interfaces; usability testing comes after Define. Prototype code is never copied into application source or handed to `@frontend.eng` as an implementation.
 - Draw figures with `.cursor/skills/draw-diagram/SKILL.md` under `project-context/diagrams/<persona-id>/`.
 
 ## Operator Gate
-- `discovery-decision.md` ends with **Discovery Decision**, which starts as `pending`. Allowed values: `pending` | `go` | `pivot` | `stop`.
+- `discovery-decision.md` ends with **Discovery Decision**, which starts as `pending`. Allowed values: `pending` | `go` | `repeat` | `pivot` | `stop`.
+- Before `go`, the decision shows a confidence table for the riskiest assumptions and a readiness checklist: target and solution confirmed, critical desirability, feasibility, and viability assumptions confirmed or accepted with conditions, hard constraints known, measures have baselines or a plan to get them, people not reached named, and the operator's judgement that the work is worth the cost and the team has the capacity.
 - `go`: `@product-mgr` uses the decision as the PRD's required input, scoped to the target opportunity and chosen solution, and stories cite UN-.
-- `pivot`: revise the charter and run another round. `stop`: record why and what evidence would reopen it.
-- When the status is `pending`, `pivot`, or `stop`, `@product-mgr` may still write a PRD but records under PRD Assumptions that Discover did not reach `go`.
+- `repeat`: same problem and target; the evidence is not yet strong enough to decide. Record the unresolved AS-, what the next round will do (research, concept test, or spike), and what result would be enough to decide.
+- `pivot`: the evidence pointed elsewhere; revise the charter or go back up the opportunity tree, then run another round. `stop`: record why and what evidence would reopen it.
+- When the status is `pending`, `repeat`, `pivot`, or `stop`, `@product-mgr` may still write a PRD but records under PRD Assumptions that Discover did not reach `go`.
 
 ## Handoff and Learning Loop
 - `@product-mgr` reads `discovery-decision.md`, `findings.md` (UN-), and `discovery-charter.md` (OUT-, M-). The PRD's Must prove bucket carries the M- measures.

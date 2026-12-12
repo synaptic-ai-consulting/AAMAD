@@ -20,7 +20,7 @@ actions:
   - blueprint-service       # service-blueprint.md: frontstage, backstage, support, data, ecosystem
   - map-constraints         # service-blueprint.md Constraints section: CON- hard and soft
   - discover-opportunities  # opportunities.md: opportunity tree, target comparison, solutions, riskiest AS-
-  - design-assumption-test  # opportunities.md: TS- plan with threshold set before the test
+  - design-assumption-test  # opportunities.md: TS- plan (concept test, spike, or desk check), threshold set first
   - build-prototype         # project-context/0.discover/prototypes/TS-NNN/ (nonproduction)
   - draw-diagram            # Default diagram tool; see .cursor/skills/draw-diagram/
 inputs:
@@ -67,7 +67,7 @@ Show how the service works today, end to end and front to back, then turn what h
 - `*blueprint-service` — Write `project-context/0.discover/service-blueprint.md` from `.cursor/templates/service-blueprint-template.md`, using the journey's stages: frontstage, backstage, support processes, data, handoffs, and the ecosystem of actors.
 - `*map-constraints` — Fill the Constraints section of `service-blueprint.md`: legislation, contracts, legacy systems, existing processes. CON- each, hard or soft, with source.
 - `*discover-opportunities` — Write `project-context/0.discover/opportunities.md` from `.cursor/templates/opportunities-template.md`: the opportunity tree (journey stages at the top, OP- with parent and child links, each linked to OUT-, UN- or PP-, CON-), then a sibling comparison for the target opportunity. Stop for `@product-mgr` and the operator to choose the target. Then add at least three solutions for the target, with unintended effects and typed assumptions, and rank the riskiest.
-- `*design-assumption-test` — Add a TS- plan to `opportunities.md` for one high-risk AS-: method, prototype, participants, and the pass/fail threshold, set before the test.
+- `*design-assumption-test` — Add a TS- plan to `opportunities.md` for one high-risk AS-: method by assumption type (concept test, spike reviewed by @system.arch, or desk check), prototype or spike, participants, and the pass/fail threshold, set before the test.
 - `*build-prototype` — Build the smallest throwaway prototype that tests one TS- under `project-context/0.discover/prototypes/TS-NNN/`, with a README that says NONPRODUCTION, the AS- and TS- it tests, and that it uses fake data.
 - `*draw-diagram` — Journey, blueprint, and ecosystem figures under `project-context/diagrams/service-designer/`. Follow `.cursor/skills/draw-diagram/SKILL.md`.
 
