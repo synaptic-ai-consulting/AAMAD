@@ -1,0 +1,98 @@
+---
+description: Discover phase contract — rules, ID dictionary, artifacts, and the go/pivot/stop decision before Define.
+alwaysApply: true
+---
+
+# AAMAD Discover Workflow
+
+## Purpose
+- Phase 0 Discover answers "are we solving the right problem?" before Define writes requirements.
+- Discover learns about users and constraints, finds opportunities, and tests the riskiest assumptions with throwaway prototypes.
+- It keeps one traceable chain: **evidence → user needs → user stories → build → tests → outcomes and measures**.
+- This file is the single source for Discover rules and IDs. Personas, skills, and templates point here; they do not restate it.
+
+## When This Applies
+- The operator invokes `@user.researcher` or `@service.designer`, `@product-mgr` runs a Discover action, or `project-context/0.discover/` artifacts exist.
+- Discover is optional and advisory. `aamad validate` reports Discover issues as warnings, and the gate is **unverified**: a status written in markdown records a decision; it does not prove who made it.
+- Brownfield: Discover may run alongside Review (`project-context/0.review/`). It does not replace `*review-codebase` or the SAD Operator Decision.
+
+## Rules (every persona)
+1. **Never invent; always cite an ID.** No invented participants, sessions, quotes, counts, or results. A claim without an ID goes under Assumptions.
+2. **Only anonymised data reaches agents.** Use P-IDs, never names. Raw recordings, consent forms, and the P-ID key stay outside `project-context/`. If supplied material contains names, emails, employers, or contact details, halt and ask the operator to redact it.
+3. **Consent gate.** Synthesis refuses evidence from any P-ID whose consent is not recorded `yes` in the participants log.
+4. **Synthetic is rehearsal only.** AI-generated users, simulated interviews, and synthetic research get type `synthetic`. They may rehearse a discussion guide; they never validate a need or confirm an assumption.
+5. **No evidence, no validation.** A need with no non-synthetic EV- link stays `assumed`. Team opinions are assumptions (AS-), not needs.
+6. **IDs are never reused.** Needs, outcomes, and assumptions are retired, never deleted. Number sequentially within the project (UN-001, UN-002, …).
+7. **People decide.** Agents draft; people approve research plans, recruit, run sessions, sign off consent and data handling, judge the synthesis, and make the go/pivot/stop decision. An agent never records an approval or a decision.
+
+## ID Dictionary
+
+| ID | Record | Key fields | Lives in |
+|----|--------|-----------|----------|
+| UG- | User group | who they are; includes people who run or support the service | `discovery-charter.md` |
+| AS- | Assumption | risky belief, risk (high/medium/low), status: untested, confirmed, disproved, inconclusive | `discovery-charter.md` |
+| OUT- | Outcome | end result (not an output), level: service or stage, type: user or provider, linked UN- | `discovery-charter.md` |
+| M- | Measure | leading or lagging, baseline, target, data source, the OUT- it measures | `discovery-charter.md` |
+| RP- | Research plan | objectives, the AS- it targets, method, sample | `research-plan.md` |
+| P- | Participant | pseudonym only, UG-, consent recorded (yes/no) | `research-plan.md` |
+| S- | Session | P-, date, method (interview, observation, test) | `research-plan.md`; notes in `sessions/S-NNN.md` |
+| SRC- | Existing source | analytics, support data, past reports | `findings.md` |
+| EV- | Evidence | one quote or observation; origin (S-, SRC-, or TS-); type: observed, said, data, synthetic | `findings.md` |
+| TH- | Theme | affinity cluster of EV- | `findings.md` |
+| UN- | User need | need statement, EV- links, UG-, stage, status: assumed, validated, retired | `findings.md` |
+| PP- | Pain point | where a need is not met today; UN- and stage | `findings.md`, placed on `journey-map.md` |
+| CON- | Constraint | hard or soft; source (law, contract, legacy system, process) | `service-blueprint.md` |
+| OP- | Opportunity | idea, the OUT- it contributes to, the AS- it relies on | `opportunities.md` |
+| TS- | Assumption test | AS- tested, prototype, method, pass/fail threshold set before the test, result; produces EV- | `opportunities.md` |
+| US- | User story | as a / I want / so that; serves UN- (or a justification, below); acceptance criteria | `1.define/user-stories/` |
+
+Evidence types: **observed** (seen in a session or test), **said** (a participant's words), **data** (analytics or records via SRC-), **synthetic** (generated; rule 4).
+
+## Needs, Outcomes, and Stories
+- **Needs are solution-free.** "I need a reminder", not "I need an email". A need that names a screen, channel, or technology is rewritten.
+- **Needs are in the user's words**: *I need … so that …*, optionally with *as a … / when … / because …*.
+- **Needs are stable; stories change.** Many stories can serve one need, and one story can serve several needs.
+- **Outcomes are end results**, not outputs (what a project ships) or goals (a direction such as "reduce errors"). An outcome that names a solution is an output. A user outcome is a met need; a provider outcome is the service running efficiently and effectively.
+- **Every outcome has a measure**, or an open question saying how it will be measured.
+- **Chain**: output → story → need → outcome → measure.
+- **Stories cite needs.** After a `go`, every user-facing story cites at least one UN-. Work with no user (security, compliance, migration, infrastructure) cites a provider OUT-, a CON-, or a named obligation instead. Never invent a user story to justify technical work.
+
+## Artifacts
+
+All under `project-context/0.discover/`. Every artifact ends with Sources, Assumptions, Open Questions, and Audit.
+
+| Step | Persona | Action | Output |
+|------|---------|--------|--------|
+| Frame | `@product-mgr` | `*frame-discovery` | `discovery-charter.md` (problem, goal, UG-, AS-) |
+| Frame | `@product-mgr` | `*define-outcomes` | `discovery-charter.md` (OUT-, M-) |
+| Plan | `@user.researcher` | `*plan-research`, `*draft-screener`, `*draft-consent` | `research-plan.md` |
+| Plan | `@user.researcher` | `*draft-guide` | `discussion-guide.md` |
+| Research | operator | recruit, consent, run sessions | `sessions/S-NNN.md` (anonymised notes) |
+| Understand | `@user.researcher` | `*cluster-findings`, `*synthesise` | `findings.md` |
+| Understand | `@service.designer` | `*map-journey` | `journey-map.md` |
+| Understand | `@service.designer` | `*blueprint-service`, `*map-constraints` | `service-blueprint.md` |
+| Test | `@service.designer` | `*discover-opportunities`, `*design-assumption-test` | `opportunities.md` |
+| Test | `@service.designer` | `*build-prototype` | `prototypes/TS-NNN/` |
+| Test | `@user.researcher` | `*record-test-results` | `opportunities.md`, `findings.md` |
+| Decide | `@product-mgr` | `*prepare-discovery-decision` | `discovery-decision.md` |
+
+- `sessions/` is operator-owned. Personas read it and never edit it. The operator decides whether it is committed.
+- `prototypes/` is disposable. Each prototype tests one AS- and is labelled nonproduction. Prototype code is never copied into application source or handed to `@frontend.eng` as an implementation.
+- Draw figures with `.cursor/skills/draw-diagram/SKILL.md` under `project-context/diagrams/<persona-id>/`.
+
+## Operator Gate
+- `discovery-decision.md` ends with **Discovery Decision**, which starts as `pending`. Allowed values: `pending` | `go` | `pivot` | `stop`.
+- `go`: `@product-mgr` uses the decision as the PRD's required input, scoped to the chosen OP- items, and stories cite UN-.
+- `pivot`: revise the charter and run another round. `stop`: record why and what evidence would reopen it.
+- When the status is `pending`, `pivot`, or `stop`, `@product-mgr` may still write a PRD but records under PRD Assumptions that Discover did not reach `go`.
+
+## Handoff and Learning Loop
+- `@product-mgr` reads `discovery-decision.md`, `findings.md` (UN-), and `discovery-charter.md` (OUT-, M-). The PRD's Must prove bucket carries the M- measures.
+- `@system.arch` reads `service-blueprint.md` for Work Ownership, integrations, handoffs, and CON-.
+- `@ux.designer` reads `findings.md` and `journey-map.md` for needs, pain points, and stages.
+- After Deliver, measured results come back to `@user.researcher` as new SRC-/EV- and update AS- and UN- status. Reopen Discover when a key assumption fails, a hard constraint changes, or measures undermine the original decision.
+
+## Failure Policy
+- `*synthesise` with no session notes and no citable sources: halt and write a Diagnostic. Offer `*plan-research`.
+- `*map-journey` without `findings.md`: halt, or proceed only if the operator agrees every cell is labelled assumed.
+- `*prepare-discovery-decision` without `findings.md` and `opportunities.md`: halt and write a Diagnostic.

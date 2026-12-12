@@ -33,7 +33,7 @@ from .trace import (
 from .tutorial import LESSONS, run_tutorial
 from .validator import format_report, validate_project
 
-PHASE_CHOICES = ["auto", "review", "define", "build", "deliver"]
+PHASE_CHOICES = ["auto", "discover", "review", "define", "build", "deliver"]
 
 _NEXT_STEPS_INVOKE = {
     "brownfield": {
@@ -86,6 +86,9 @@ def format_next_steps(ide: str, mode: str) -> str:
             " 3. Hand off to @system.arch for *create-sad.",
             " 4. When UI is in scope, invoke @ux.designer for *design-ux and approve ux.md.",
             " 5. Follow CHECKLIST.md Phase 1.",
+            "",
+            "Optional: when the problem or users are not yet understood, run Discover first",
+            "with @product-mgr (*frame-discovery), @user.researcher, and @service.designer. See CHECKLIST.md Phase 0 Discover.",
         ]
     )
 
@@ -175,7 +178,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--phase",
         choices=PHASE_CHOICES,
         default="auto",
-        help="Phase gate to enforce: auto (default), review, define, build, or deliver.",
+        help="Phase gate to enforce: auto (default), discover, review, define, build, or deliver.",
     )
 
     graph_cmd = sub.add_parser(

@@ -7,6 +7,9 @@ alwaysApply: true
 
 | Epic         | Persona        | Primary Output Artifact | PRD/SAD Section Reference      | Invocation        |
 |--------------|---------------|------------------------|-------------------------------|-------------------|
+| Frame        | @product-mgr   | discovery-charter.md, discovery-decision.md | Discover (optional) | *frame-discovery / *define-outcomes / *prepare-discovery-decision |
+| Research     | @user.researcher | research-plan.md, discussion-guide.md, findings.md | Discover: charter AS- | *plan-research / *draft-guide / *cluster-findings / *synthesise / *record-test-results |
+| Service map  | @service.designer | journey-map.md, service-blueprint.md, opportunities.md, prototypes/ | Discover: findings.md | *map-journey / *blueprint-service / *discover-opportunities / *build-prototype |
 | Review       | @system.arch   | current-state.md, documentation.md, architecture-backlog.md | Existing codebase | *review-codebase |
 | Architecture | @system.arch   | sad.md                 | SAD: Work Ownership, Pattern Decision, Reference Architecture, Model and Context Strategy, Control Register | *decompose-work / *select-pattern / *define-controls / *create-sad |
 | UX           | @ux.designer   | ux.md                  | PRD: UI Scope, SAD: Frontend, approved enhancements (brownfield) | *design-ux        |
@@ -21,6 +24,7 @@ alwaysApply: true
 
 ## Execution Notes
 - Record IDs and how records cite each other: `.cursor/rules/traceability.mdc`.
+- Discover artifacts (optional) live under project-context/0.discover/; `discovery-decision.md` is the PRD's required input once the operator records `go`. Rules and IDs: `.cursor/rules/discover-workflow.mdc`.
 - Greenfield personas reference project-context/1.define/prd.md, sad.md, and ux.md when UI is in scope.
 - Brownfield Review artifacts live under project-context/0.review/; constrained Define still writes prd.md after Operator Decision. UX runs only for approved enhancements that add a new surface, flow, or interaction pattern.
 - Build-phase artifacts live under project-context/2.build/; Deliver artifact is project-context/3.deliver/deploy.md.

@@ -23,6 +23,8 @@ inputs:
   - project-context/1.define/prd.md
   - project-context/1.define/sad.md
   - project-context/1.define/user-stories
+  - project-context/0.discover/findings.md
+  - project-context/0.discover/journey-map.md
   - project-context/0.review/current-state.md
   - project-context/0.review/documentation.md
   - project-context/0.review/architecture-backlog.md

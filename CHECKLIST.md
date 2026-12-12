@@ -1,6 +1,6 @@
 # AAMAD Execution Checklist
 
-This checklist guides you step-by-step through running AAMAD: greenfield starts at Phase 1 (Define); brownfield starts at Phase 0 (Review), then a constrained Define, then Phase 2 (Build) and Phase 3 (Deliver).  
+This checklist guides you step-by-step through running AAMAD: an optional Phase 0 Discover can precede either spine; greenfield then starts at Phase 1 (Define); brownfield starts at Phase 0 (Review), then a constrained Define, then Phase 2 (Build) and Phase 3 (Deliver).  
 **Artifacts** (`project-context/`, templates, Phase 0 / Phase 1 prompts) are the same in every IDE; **where agents and rules live** depends on how you initialized AAMAD.
 
 ---
@@ -47,6 +47,28 @@ This checklist guides you step-by-step through running AAMAD: greenfield starts 
 
 ---
 
+## Phase 0: Discover (`@product-mgr`, `@user.researcher`, `@service.designer`) — optional
+
+Skip this section when the problem, the users, and the current service are already understood. Brownfield projects can run it alongside Review. Rules and IDs: `.cursor/rules/discover-workflow.mdc`. Agents draft; people approve, recruit, run sessions, and decide.
+
+- [ ] Open the Discover prompt (`.cursor/prompts/prompt-phase-0-discover`; Claude Code: `/phase-0-discover`; VS Code: phase-0-discover prompt).
+- [ ] **Frame:** `@product-mgr` `*frame-discovery` and `*define-outcomes` → `project-context/0.discover/discovery-charter.md`
+  - [ ] Problem statement names no solution; assumptions (AS-) ranked by risk
+  - [ ] Each outcome (OUT-) is an end result, not an output, and has a measure (M-) or an open question
+- [ ] **Plan:** `@user.researcher` `*plan-research`, `*draft-screener`, `*draft-consent`, `*draft-guide` → `research-plan.md`, `discussion-guide.md`
+  - [ ] A person approves the plan and signs off consent and data handling (including AI transcription)
+- [ ] **Research (people only):** recruit, run sessions, log P- and S- IDs with consent recorded. Put anonymised notes in `project-context/0.discover/sessions/S-NNN.md`. Recordings, consent forms, and the P-ID key stay outside the repo.
+- [ ] **Understand:** `@user.researcher` `*cluster-findings` → a person corrects themes → `*synthesise` → a person judges → `findings.md`
+  - [ ] Needs (UN-) are solution-free and in the user's words; needs without non-synthetic evidence stay `assumed`
+- [ ] Optional: `@service.designer` `*map-journey`, `*blueprint-service`, `*map-constraints` → `journey-map.md`, `service-blueprint.md`
+- [ ] **Test:** `@service.designer` `*discover-opportunities`, `*design-assumption-test`, `*build-prototype` → `opportunities.md`, `prototypes/TS-NNN/` (NONPRODUCTION). A person runs the test; `@user.researcher` `*record-test-results`.
+- [ ] **Decide:** `@product-mgr` `*prepare-discovery-decision` → `discovery-decision.md` (starts `pending`)
+- [ ] Optionally run `aamad validate --phase discover` (warnings only; the gate is unverified).
+- [ ] Operator records the Discovery Decision: `go` | `pivot` | `stop`.
+- [ ] On `go`, hand off to `@product-mgr` `*elicit-requirements`.
+
+---
+
 ## Phase 0: Brownfield Review (`@system.arch`) — brownfield only
 
 Skip this section when `project.mode` is `greenfield`.
@@ -73,6 +95,7 @@ Skip this section when `project.mode` is `greenfield`.
 
 - [ ] Invoke `@product-mgr` using your IDE’s agent chat (see **Install and IDE layout** and [README → Multi-IDE support](README.md#multi-ide-support)).
 - [ ] **Brownfield:** do not start until SAD Operator Decision is `approved` or `approved-with-changes`. Scope PRD and stories to the approved enhancement set only. Skip MRD unless the operator asks for it.
+- [ ] **If Discover ran:** read `project-context/0.discover/discovery-decision.md` first. On `go`, it is the PRD's required input, the PRD's Must prove carries its measures (M-), and every user-facing story cites a UN- need (technical work cites an OUT-, CON-, or obligation). Otherwise record under PRD Assumptions that Discover did not reach `go`.
 - [ ] **Recommended for specialized greenfield projects:** run `*elicit-requirements` (or author `system-description.md` yourself) before MRD/PRD.
 - [ ] **MRD decision (greenfield):**
   - [ ] Commercial / market-facing product → produce MRD

@@ -11,6 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Golden thread: each record cites its direct parent. Requirements (FR-) cite their source bucket item, user stories cite the FR- they implement, and acceptance criteria (AC-) cite FR- and, once stories exist, US-. The ID dictionary is the new core rule `.cursor/rules/traceability.mdc`.
 - `aamad graph` reads IDs from `project-context/` markdown into `project-context/trace.json` (git-ignored). `aamad trace <ID>` shows the thread up and down; `aamad trace --gaps` lists undefined or duplicate IDs, requirements without acceptance criteria, and stories that cite no requirement, and `--strict` exits 1 on any gap. `aamad impact <ID>` lists what may need to change and what is at stake. All take `--dest` and `--json`.
+- Optional **Discover** phase before Define, under `project-context/0.discover/`: are we solving the right problem? One rule, `discover-workflow`, holds the Discover rules and the ID dictionary (UG, AS, OUT, M, RP, P, S, SRC, EV, TH, UN, PP, CON, OP, TS). Prompt: `prompt-phase-0-discover` (`/phase-0-discover` in Claude Code).
+- `@user.researcher` (research assistant): `*plan-research`, `*draft-screener`, `*draft-consent`, `*draft-guide`, `*cluster-findings`, `*synthesise`, `*record-test-results`. People recruit, run sessions, sign off consent, correct themes, and judge the synthesis.
+- `@service.designer`: `*map-journey`, `*blueprint-service`, `*map-constraints`, `*discover-opportunities`, `*design-assumption-test`, `*build-prototype`. Prototypes are throwaway, test one assumption each, and never reach application source.
+- `@product-mgr` Discover actions: `*frame-discovery`, `*define-outcomes`, `*prepare-discovery-decision`. The operator records go, pivot, or stop.
+- Skills `research-synthesis`, `service-mapping`, `assumption-testing`. Templates `discovery-charter`, `research-plan`, `discussion-guide`, `findings`, `journey-map`, `service-blueprint`, `opportunities`, `discovery-decision`.
+- `aamad validate --phase discover` (warnings only; gate unverified). After a `go`, warns on user stories that cite no UN- need or justification, or cite a need missing from `findings.md`, and on prototypes not marked nonproduction. Auto-detected when Discover artifacts exist and no PRD does.
+
+### Changed
+
+- After a Discover `go`, the decision is the PRD's required input and every user-facing story cites a UN- need; technical work cites an OUT-, CON-, or obligation. The user-story template gains **Serves needs** and **Justification**; the PRD template references the decision.
+- `@ux.designer` may read findings and the journey map; `@system.arch` may read the service blueprint and constraints.
 
 ## [1.0.1] - 2026-10-24
 
