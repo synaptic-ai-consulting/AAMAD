@@ -20,7 +20,7 @@ The Participants and Sessions logs are filled by the person who recruits and run
 
 ### 2. Method and Sample
 
-- Methods (interview, contextual observation, diary, usability test, analytics) and why each fits
+- Methods (interview, contextual observation, diary study, concept test, analytics) and why each fits
 - Who, how many per UG-, and who we will not reach (and what that means for confidence)
 - Existing sources to review first (SRC-)
 
@@ -36,19 +36,22 @@ Draft by `*draft-screener`. A person approves before recruitment.
 
 Draft by `*draft-consent`. **A person decides and signs off**; this draft is not legal clearance.
 
-- What participants agree to, in plain language
-- Recording, and whether AI transcription is used
-- Where raw recordings, consent forms, and the P-ID key are kept (outside `project-context/`)
-- Retention, deletion, and withdrawal
+- **Participant information sheet** (sent before the session): what the session involves and how long it takes, what we are studying and why, how it is recorded, who can see recordings, that names never appear in reports, that taking part is voluntary and they can withdraw before, during, or after, and how to contact the team
+- **Consent choices**, each opt-in: taking part; audio or video recording; AI transcription; AI-assisted analysis of their anonymised data. A participant may say yes to taking part and no to AI analysis.
+- **AI tool settings**: which tools may process anonymised data, with model training and data sharing turned off; data that is too sensitive for any AI tool
+- **Storage**: where recordings, consent forms, and the P-ID key are kept (outside `project-context/`), who has access, and that consent is kept with the data it covers
+- **Retention**: a deletion review date for raw data; deletion from collection devices and third-party tools once transferred
+- **Sensitive topics** (if any): a debrief sheet with relevant support services, given after the session
+- **Incentive**: what is offered and when
 - **Signed off by** (role) and **date**: (person)
 
 ### 5. Participants Log
 
-Pseudonyms only. Synthesis skips any P- without consent `yes`.
+Pseudonyms only. Synthesis uses a P- only when both **Consent** and **AI analysis** are `yes`.
 
-| ID | User group (UG-) | Consent recorded (yes/no) | Notes |
-|----|------------------|---------------------------|-------|
-| P-001 | UG-001 | yes | … |
+| ID | User group (UG-) | Consent (yes/no) | Recording (audio/video/none) | AI analysis (yes/no) | Notes |
+|----|------------------|------------------|------------------------------|----------------------|-------|
+| P-001 | UG-001 | yes | audio | yes | … |
 
 ### 6. Sessions Log
 

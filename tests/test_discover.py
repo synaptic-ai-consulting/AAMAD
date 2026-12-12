@@ -172,6 +172,7 @@ def test_greenfield_next_steps_mention_discover():
                 ".claude/commands/phase-0-discover.md",
                 ".claude/skills/assumption-testing/SKILL.md",
                 ".claude/templates/findings-template.md",
+                ".claude/templates/session-notes-template.md",
             ],
         ),
         (
@@ -184,6 +185,7 @@ def test_greenfield_next_steps_mention_discover():
                 ".github/prompts/research-synthesis.prompt.md",
                 ".github/prompts/assumption-testing.prompt.md",
                 ".github/templates/opportunities-template.md",
+                ".github/templates/session-notes-template.md",
             ],
         ),
         (
@@ -195,6 +197,7 @@ def test_greenfield_next_steps_mention_discover():
                 ".kiro/steering/phase-0-discover.md",
                 ".kiro/skills/assumption-testing/SKILL.md",
                 ".kiro/templates/discussion-guide-template.md",
+                ".kiro/templates/session-notes-template.md",
             ],
         ),
     ],

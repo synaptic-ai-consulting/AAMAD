@@ -19,10 +19,13 @@ Read `findings.md`. Choose one user group (UG-) and one scenario with a clear tr
 
 ## Step 2: Journey (*map-journey)
 
-- Stages in the user's words, not the organisation's departments; usually four to seven, from trigger to result or the point the user gives up.
+- Stages in the user's words, not the organisation's departments; usually four to eight, verb-led, from trigger to result or the point the user gives up.
 - Per stage: goal, actions, touchpoints and channels, thinking and feeling, UN-, PP-, EV-.
 - Mark a cell `assumed` when nothing supports it. Do not fill gaps with what users probably feel.
-- Name the moments that matter.
+- Score each stage's experience from -2 to +2 with a short label and a one-sentence reason that cites evidence. The curve follows the evidence; do not smooth it into a story.
+- Name the moments that matter, and note at least one opportunity (a problem worth solving, not a feature) for every major pain point.
+- Map a future state only when asked. Give each actor or system its own row so ownership and handoffs stay visible, and label it a hypothesis.
+- Build the content model in markdown first. A figure comes after, and shows only what the tables say.
 
 ## Step 3: Blueprint (*blueprint-service)
 
@@ -39,6 +42,7 @@ Draw figures with `.cursor/skills/draw-diagram/SKILL.md` under `project-context/
 ## Self-check
 
 - Every stage cites evidence or is marked assumed; no new user groups, needs, quotes, or counts.
+- Every stage has a goal and an experience score; every major pain point has an opportunity.
 - A future-state map is labelled as a hypothesis.
 - The artifact ends with Sources, Assumptions, Open Questions, and Audit.
 

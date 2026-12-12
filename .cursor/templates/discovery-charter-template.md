@@ -50,11 +50,14 @@ Status: `untested` | `confirmed` | `disproved` | `inconclusive`
 
 ### 7. Outcomes
 
-End results, not outputs or goals. An outcome that names a solution is an output. Link user outcomes to needs once `findings.md` exists.
+End results, not outputs, goals, or measures. An outcome that names a solution is an output; "increase completion rate" is a measure. Link user outcomes to needs once `findings.md` exists.
 
-| ID | Outcome | Level (service/stage) | Type (user/provider) | Linked needs (UN-) |
-|----|---------|-----------------------|----------------------|--------------------|
-| OUT-001 | … | service | user | — |
+Outcomes layer: service and stage outcomes contribute to behaviour outcomes, which contribute to system and societal outcomes. The team owns service and stage outcomes. Record wider layers only when they explain why the work matters, and show how each contributes to the next rather than claiming direct cause.
+
+| ID | Outcome | Level (societal/system/behaviour/service/stage) | Type (user/provider) | Contributes to (OUT-) | Linked needs (UN-) | Evidence or assumption |
+|----|---------|------------------------------------------------|----------------------|-----------------------|--------------------|------------------------|
+| OUT-001 | Users complete submissions correctly | service | user | OUT-002 | — | AS-002 |
+| OUT-002 | Users keep accurate records | behaviour | user | — | — | assumed |
 
 ### 8. Measures
 

@@ -403,9 +403,10 @@ The chain is **evidence → user needs → user stories → build → tests → 
 | Test | `@service.designer` `*discover-opportunities`, `*design-assumption-test`, `*build-prototype`; `@user.researcher` `*record-test-results` | `opportunities.md`, `prototypes/TS-NNN/` (nonproduction) |
 | Decide | `@product-mgr` `*prepare-discovery-decision`; operator records `go`, `pivot`, or `stop` | `discovery-decision.md` |
 
-- Only anonymised data reaches agents. Recordings, consent forms, and the participant key stay outside the repo. Synthesis skips participants without recorded consent.
+- Only anonymised data reaches agents. Recordings, consent forms, and the participant key stay outside the repo. Synthesis skips participants without recorded consent to take part and to AI-assisted analysis.
+- The researcher's own brief (hypotheses, observations, expectations) is recorded before any agent synthesis, and the synthesis reports where evidence supports or challenges it.
 - Synthetic users and research are rehearsal only; they never validate a need.
-- Needs are solution-free (*I need … so that …*). Outcomes are end results, never outputs.
+- Needs are solution-free (*I need … so that …*). Outcomes are end results, never outputs or measures. Opportunities are problems worth solving, grouped under journey stages; the team chooses one target opportunity by comparing siblings, then tests the riskiest assumptions behind three or more solutions with throwaway concepts. Usability testing comes after Define.
 - `aamad validate --phase discover` warns on missing sections, a missing or non-`go` decision once Define starts, stories that cite no UN- (or cite one not in `findings.md`) after a `go`, and prototypes not marked nonproduction. The gate is advisory and unverified: a markdown status records a decision; it does not prove who made it.
 
 ### Phase 0: Brownfield Review (System Architect)

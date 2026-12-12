@@ -21,17 +21,41 @@ Draw the figure with `.cursor/skills/draw-diagram/SKILL.md` under `project-conte
 
 ### 2. Stages
 
+Stages are verb-led and in time order, usually four to eight. Keep each cell short enough to scan.
+
 | Stage | User goal | Actions | Touchpoints / channels | Thinking and feeling | Needs (UN-) | Pain points (PP-) | Evidence (EV-) |
 |-------|-----------|---------|------------------------|----------------------|-------------|-------------------|----------------|
 | 1. … | … | … | … | … | UN-001 | PP-001 | EV-003 |
 
-### 3. Moments That Matter
+### 3. Experience Curve
+
+One row per stage. The score must follow from the evidence, not from storytelling.
+
+| Stage | Score (-2 to +2) | Label (1–3 words) | Why (one sentence, cites EV- or PP-) |
+|-------|------------------|-------------------|--------------------------------------|
+| 1. … | -1 | Uncertain | … (EV-003) |
+
+### 4. Moments That Matter
 
 - Stages where the experience is won or lost, and why (PP-, UN-)
 
-### 4. Opportunities Spotted
+### 5. Opportunities Spotted
 
-Draft notes only. `*discover-opportunities` turns them into OP- in `opportunities.md`.
+Draft notes only, phrased as problems worth solving, not features. Every major pain point gets at least one. `*discover-opportunities` turns them into OP- in `opportunities.md`.
+
+| Pain point (PP-) | Opportunity spotted |
+|------------------|---------------------|
+| PP-001 | … |
+
+### 6. Future State (only if asked)
+
+A hypothesis, not a requirement. One row per actor or system, so each owner's changes and handoffs stay visible. Leave a cell empty when that actor has no part in a stage.
+
+| Actor or system | Stage 1 | Stage 2 | … |
+|-----------------|---------|---------|---|
+| Primary user | … | | |
+| Frontline staff | | … | |
+| Backstage system | | … | |
 
 ## Sources
 
