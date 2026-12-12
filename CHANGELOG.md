@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Optional **Discover** phase before Define, under `project-context/0.discover/`: are we solving the right problem? One rule, `discover-workflow`, holds the Discover rules and the ID dictionary (UG, AS, OUT, M, RP, P, S, SRC, EV, TH, UN, PP, CON, OP, TS). Prompt: `prompt-phase-0-discover` (`/phase-0-discover` in Claude Code).
+- `@user.researcher` (research assistant): `*plan-research`, `*draft-screener`, `*draft-consent`, `*draft-guide`, `*cluster-findings`, `*synthesise`, `*record-test-results`. People recruit, run sessions, sign off consent, correct themes, and judge the synthesis.
+- `@service.designer`: `*map-journey`, `*blueprint-service`, `*map-constraints`, `*discover-opportunities`, `*design-assumption-test`, `*build-prototype`. Prototypes are throwaway, test one assumption each, and never reach application source.
+- `@product-mgr` Discover actions: `*frame-discovery`, `*define-outcomes`, `*prepare-discovery-decision`. The operator records go, pivot, or stop.
+- Skills `research-synthesis`, `service-mapping`, `assumption-testing`. Templates `discovery-charter`, `research-plan`, `discussion-guide`, `findings`, `journey-map`, `service-blueprint`, `opportunities`, `discovery-decision`.
+- `aamad validate --phase discover` (warnings only; gate unverified). After a `go`, warns on user stories that cite no UN- need or justification, or cite a need missing from `findings.md`, and on prototypes not marked nonproduction. Auto-detected when Discover artifacts exist and no PRD does.
+
+### Changed
+
+- After a Discover `go`, the decision is the PRD's required input and every user-facing story cites a UN- need; technical work cites an OUT-, CON-, or obligation. The user-story template gains **Serves needs** and **Justification**; the PRD template references the decision.
+- `@ux.designer` may read findings and the journey map; `@system.arch` may read the service blueprint and constraints.
+
 ## [1.0.1] - 2026-10-24
 
 ### Added

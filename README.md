@@ -24,6 +24,7 @@ It systematizes research-driven planning, modular AI agent workflows, and rapid 
     - [Kiro](#kiro)
   - [Runtime adapters](#runtime-adapters)
 - [How to Use the Framework](#how-to-use-the-framework)
+  - [Phase 0: Discover (Product Manager, User Researcher, Service Designer) — optional](#phase-0-discover-product-manager-user-researcher-service-designer--optional)
   - [Phase 0: Brownfield Review (System Architect)](#phase-0-brownfield-review-system-architect)
   - [Phase 1: Define Stage (Product Manager)](#phase-1-define-stage-product-manager)
   - [Phase 2: Build Stage (Multi-Agent)](#phase-2-build-stage-multi-agent)
@@ -81,12 +82,17 @@ AAMAD changes “vibe coding” from ad-hoc prompting into a **context-first, pe
 
 ### AAMAD phases at a glance
 
-AAMAD organizes work into three phases: Define, Build, and Deliver, each with clear artifacts, personas, and rules to keep development auditable and reusable. 
+AAMAD organizes work into three phases: Define, Build, and Deliver, with an optional Discover phase before Define, each with clear artifacts, personas, and rules to keep development auditable and reusable. 
 The flow begins by defining context and templates, proceeds through multi‑agent build execution, and finishes with operational delivery.
 
 ```mermaid
 flowchart LR
   %% AAMAD phases overview
+  subgraph P0[DISCOVER - optional]
+    X1H[ PERSONAS ]:::hdr --> X1L["• Product Manager<br/>• User Researcher<br/>• Service Designer"]:::list
+    X2H[TEMPLATES]:::hdr --> X2L["• Charter / outcomes<br/>• Research plan / guide / findings<br/>• Journey / blueprint / opportunities<br/>• Discovery decision"]:::list
+  end
+
   subgraph P1[DEFINE]
     D1H[ PERSONA ]:::hdr --> D1L["• Product Manager<br/>(@product-mgr)"]:::list
     D2H[TEMPLATES]:::hdr --> D2L["• System Description<br/>• MRD optional<br/>• PRD / stories"]:::list
@@ -103,11 +109,13 @@ flowchart LR
     L2H[RULES]:::hdr --> L2L["• delivery‑workflow<br/>(deploy, CI, user guide)"]:::list
   end
 
-  P1 --> P2 --> P3
+  P0 -.-> P1 --> P2 --> P3
 
   classDef hdr fill:#111,stroke:#555,color:#fff;
   classDef list fill:#222,stroke:#555,color:#fff;
 ``` 
+
+- **Phase 0 (Discover, optional):** are we solving the right problem? Product Manager (`@product-mgr`) frames the problem, outcomes, and measures; User Researcher (`@user.researcher`) drafts research materials and synthesises the evidence people bring back into solution-free user needs; Service Designer (`@service.designer`) maps journeys and blueprints, frames opportunities, and tests the riskiest assumptions with throwaway prototypes. The operator records go, pivot, or stop in `project-context/0.discover/discovery-decision.md`; after a go, every user story cites a need. Personas never invent participants, quotes, or results.
 
 - **Phase 0 (Review, brownfield only):** System Architect (`@system.arch`) inspects the existing repo, writes `project-context/0.review/` artifacts, and an as-is SAD with proposed enhancements. The operator records an Operator Decision before Define.
 
@@ -203,9 +211,9 @@ AAMAD supports **Cursor**, **Claude Code**, **VS Code + GitHub Copilot**, and **
 | **Agent definitions** | `.cursor/agents/*.md` | `.claude/agents/*.md` | `.github/agents/*.agent.md` | `.kiro/agents/*.md` |
 | **Agent invocation** | `@agent-name` in chat | Delegation via `description`; explicit request | Agent dropdown; `@agent-name`; handoff buttons | Agent picker in the chat pane |
 | **Tool enforcement** | Instructions-based | Hard allowlist/denylist | Tool allowlist in frontmatter | Tool list in agent frontmatter |
-| **Phase 0 prompt** | `.cursor/prompts/prompt-phase-0-review` | `.claude/commands/phase-0-review.md` (slash command) | `.github/prompts/phase-0-review.prompt.md` | `.kiro/steering/phase-0-review.md` (manual steering / slash command) |
+| **Phase 0 prompts** | `.cursor/prompts/prompt-phase-0-discover`, `prompt-phase-0-review` | `.claude/commands/phase-0-discover.md`, `phase-0-review.md` (slash commands) | `.github/prompts/phase-0-discover.prompt.md`, `phase-0-review.prompt.md` | `.kiro/steering/phase-0-discover.md`, `phase-0-review.md` (manual steering / slash commands) |
 | **Phase 1 prompt** | `.cursor/prompts/prompt-phase-1` | `.claude/commands/phase-1-define.md` (slash command) | `.github/prompts/phase-1-define.prompt.md` | `.kiro/steering/phase-1-define.md` (manual steering / slash command) |
-| **Skills** | `.cursor/skills/` (`run-evals`, `draw-diagram`, `sync-docs`, `product-design`, `visual-regression`) | `.claude/skills/` (native skills) | `.github/prompts/` (`run-evals.prompt.md`, `draw-diagram.prompt.md`, `sync-docs.prompt.md`, `product-design.prompt.md`, `visual-regression.prompt.md`) and `.github/skills/` | `.kiro/skills/` (native Agent Skills) |
+| **Skills** | `.cursor/skills/` (`research-synthesis`, `service-mapping`, `assumption-testing`, `run-evals`, `draw-diagram`, `sync-docs`, `product-design`, `visual-regression`) | `.claude/skills/` (native skills) | `.github/prompts/` (`research-synthesis.prompt.md`, `service-mapping.prompt.md`, `assumption-testing.prompt.md`, `run-evals.prompt.md`, `draw-diagram.prompt.md`, `sync-docs.prompt.md`, `product-design.prompt.md`, `visual-regression.prompt.md`) and `.github/skills/` | `.kiro/skills/` (native Agent Skills) |
 | **Templates** | `.cursor/templates/` | `.claude/templates/` | `.github/templates/` | `.kiro/templates/` |
 | **Project context** | `project-context/` (shared) | `project-context/` (shared) | `project-context/` (shared) | `project-context/` (shared) |
 | **Bridge file** | `AGENTS.md` (root) | `AGENTS.md` (root) | `AGENTS.md` (root) | `AGENTS.md` (root) |
@@ -243,11 +251,12 @@ aamad init --ide cursor --dest .
 your-project/
 ├── .cursor/
 │   ├── agents/          # Persona definitions (@product-mgr, @backend.eng, etc.)
-│   ├── prompts/         # Phase-specific prompts (prompt-phase-0-review, prompt-phase-1)
+│   ├── prompts/         # Phase-specific prompts (prompt-phase-0-discover, prompt-phase-0-review, prompt-phase-1)
 │   ├── rules/           # Always-on rules (*.mdc)
-│   ├── skills/          # Agent skills (run-evals, draw-diagram, sync-docs, product-design, visual-regression)
+│   ├── skills/          # Agent skills (Discover: research-synthesis, service-mapping, assumption-testing; run-evals, draw-diagram, sync-docs, product-design, visual-regression)
 │   └── templates/      # PRD, SAD, UX, brownfield review templates
 ├── project-context/
+│   ├── 0.discover/      # Optional: charter, research, findings, maps, opportunities, decision
 │   ├── 0.review/        # Brownfield only: current-state, docs, architecture backlog
 │   ├── 1.define/        # MRD, PRD, SAD, ux.md outputs
 │   ├── 2.build/         # setup.md, frontend.md, backend.md, etc.
@@ -274,9 +283,9 @@ your-project/
 ├── .claude/
 │   ├── CLAUDE.md        # Rules summary + cross-references
 │   ├── agents/          # Persona definitions (Claude Code format)
-│   ├── commands/        # Slash commands (phase-0-review, phase-1-define)
+│   ├── commands/        # Slash commands (phase-0-discover, phase-0-review, phase-1-define)
 │   ├── rules/           # Individual rule files (*.md)
-│   ├── skills/          # Agent skills (run-evals, draw-diagram, sync-docs, product-design, visual-regression)
+│   ├── skills/          # Agent skills (Discover: research-synthesis, service-mapping, assumption-testing; run-evals, draw-diagram, sync-docs, product-design, visual-regression)
 │   ├── templates/       # PRD, SAD, UX, brownfield review templates
 │   └── settings.json    # Permissions, AAMAD_TARGET_RUNTIME env
 ├── project-context/
@@ -289,7 +298,7 @@ your-project/
 └── README.md
 ```
 
-Ask Claude to use a subagent by name or description. Phase 0 / Phase 1 are `/phase-0-review` and `/phase-1-define`. Reference files with `@path/to/file`. Start a fresh context with `/clear` or a new session.
+Ask Claude to use a subagent by name or description. Discover, Review, and Define are `/phase-0-discover`, `/phase-0-review`, and `/phase-1-define`. Reference files with `@path/to/file`. Start a fresh context with `/clear` or a new session.
 
 #### VS Code + GitHub Copilot
 
@@ -339,7 +348,7 @@ your-project/
 ├── .kiro/
 │   ├── agents/          # Persona definitions (Kiro custom agents)
 │   ├── steering/        # Always-on rules + manual Phase 0 / Phase 1 / sync-docs prompts
-│   ├── skills/          # Agent skills (run-evals, draw-diagram, sync-docs, product-design, visual-regression)
+│   ├── skills/          # Agent skills (Discover: research-synthesis, service-mapping, assumption-testing; run-evals, draw-diagram, sync-docs, product-design, visual-regression)
 │   └── templates/       # PRD, SAD, UX, brownfield review templates
 ├── project-context/
 │   ├── 0.review/        # Brownfield only
@@ -351,7 +360,7 @@ your-project/
 └── README.md
 ```
 
-Switch personas from the agent picker in the chat pane. Manual steering files (`phase-0-review`, `phase-1-define`, `sync-docs`) appear as slash commands.
+Switch personas from the agent picker in the chat pane. Manual steering files (`phase-0-discover`, `phase-0-review`, `phase-1-define`, `sync-docs`) appear as slash commands.
 
 ---
 
@@ -373,10 +382,31 @@ Use `AAMAD_TARGET_RUNTIME` to choose the runtime target for the generated multi-
 2. **Confirm the IDE layout** in [Multi-IDE support](#multi-ide-support). Adjust `aamad.config.yml` if you need language, UI, testing, or security preferences (`project.mode` is already set).
 3. **Confirm `AAMAD_TARGET_RUNTIME`** before Build-phase implementation. Greenfield init may have already set it; if you chose later, CrewAI is the default until you set `crewai`, `claude-agent-sdk`, or `cursor-sdk`. See [Runtime adapters](#runtime-adapters).
 4. **Run the spine for your mode** (details in the phase sections below and in `CHECKLIST.md`):
+   - **Optional, either mode:** [Phase 0 Discover](#phase-0-discover-product-manager-user-researcher-service-designer--optional) (`@product-mgr`, `@user.researcher`, `@service.designer`) when the problem, the users, or the current service are not yet understood. A `go` decision becomes the PRD's required input.
    - **Greenfield:** [Phase 1 Define](#phase-1-define-stage-product-manager) (`@product-mgr`) → SAD (`@system.arch`) → UX spec (`@ux.designer`, when UI is in scope) → [Phase 2 Build](#phase-2-build-stage-multi-agent) → [Phase 3 Deliver](#phase-3-deliver-stage-devops).
    - **Brownfield:** [Phase 0 Review](#phase-0-brownfield-review-system-architect) (`@system.arch` `*review-codebase` then `*create-sad`) → operator records the SAD Operator Decision → constrained [Phase 1](#phase-1-define-stage-product-manager) (approved enhancements only) → Build → Deliver. Do not scaffold a replacement app.
-5. **Validate at each gate:** `aamad validate --phase review` (brownfield), then `--phase define`, `--phase build`, and `--phase deliver`.
+5. **Validate at each gate:** `aamad validate --phase discover` (optional; warnings only), `--phase review` (brownfield), then `--phase define`, `--phase build`, and `--phase deliver`.
 6. **Keep docs aligned** after code changes: Cursor `.cursor/prompts/prompt-sync-docs`, Claude Code `/sync-docs`, VS Code `sync-docs` prompt, Kiro `/sync-docs`.
+
+### Phase 0: Discover (Product Manager, User Researcher, Service Designer) — optional
+
+Run Discover before Define when the team does not yet understand the problem, the users, or how the service works today. It works on greenfield and alongside brownfield Review. Rules and the ID dictionary live in one file: `.cursor/rules/discover-workflow.mdc`.
+
+The chain is **evidence → user needs → user stories → build → tests → outcomes and measures**. Agents draft; people approve plans, recruit, run sessions, judge the synthesis, and decide.
+
+| Step | Who | Output under `project-context/0.discover/` |
+|------|-----|--------------------------------------------|
+| Frame | `@product-mgr` `*frame-discovery`, `*define-outcomes` | `discovery-charter.md`: problem, goal, user groups, assumptions, outcomes, measures |
+| Plan | `@user.researcher` `*plan-research`, `*draft-screener`, `*draft-consent`, `*draft-guide` | `research-plan.md`, `discussion-guide.md` |
+| Research | people | anonymised notes in `sessions/S-NNN.md` |
+| Understand | `@user.researcher` `*cluster-findings`, `*synthesise`; `@service.designer` `*map-journey`, `*blueprint-service`, `*map-constraints` | `findings.md`, `journey-map.md`, `service-blueprint.md` |
+| Test | `@service.designer` `*discover-opportunities`, `*design-assumption-test`, `*build-prototype`; `@user.researcher` `*record-test-results` | `opportunities.md`, `prototypes/TS-NNN/` (nonproduction) |
+| Decide | `@product-mgr` `*prepare-discovery-decision`; operator records `go`, `pivot`, or `stop` | `discovery-decision.md` |
+
+- Only anonymised data reaches agents. Recordings, consent forms, and the participant key stay outside the repo. Synthesis skips participants without recorded consent.
+- Synthetic users and research are rehearsal only; they never validate a need.
+- Needs are solution-free (*I need … so that …*). Outcomes are end results, never outputs.
+- `aamad validate --phase discover` warns on missing sections, a missing or non-`go` decision once Define starts, stories that cite no UN- (or cite one not in `findings.md`) after a `go`, and prototypes not marked nonproduction. The gate is advisory and unverified: a markdown status records a decision; it does not prove who made it.
 
 ### Phase 0: Brownfield Review (System Architect)
 
@@ -394,6 +424,7 @@ Do not overwrite the existing project README. Architecture backlog items are str
 The Product Manager persona (`@product-mgr`) conducts discovery and context setup to standardize project scoping:
 
 - **Brownfield:** wait for Operator Decision `approved` or `approved-with-changes`. Write a PRD and stories only for the approved enhancements. Skip MRD unless asked.
+- **Discover input:** when `project-context/0.discover/discovery-decision.md` records `go`, it is the PRD's required input. The PRD's Must prove carries its measures, and every user-facing story cites a UN- need.
 - **Elicitation (recommended on greenfield):** Four discovery buckets (must do / must not / must cost / must prove) → `system-description.md` via `*elicit-requirements`. Do not select an application pattern here.
 - **Market Research (optional):** MRD using the `mrd-template.md` in your IDE templates folder for commercial products; skip for internal/personal tools and for brownfield by default
 - **Requirements:** PRD using the `prd-template.md` in your IDE templates folder

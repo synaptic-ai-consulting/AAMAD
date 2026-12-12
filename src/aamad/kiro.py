@@ -20,6 +20,7 @@ RULE_ORDER = [
     "aamad-core",
     "conciseness",
     "development-workflow",
+    "discover-workflow",
     "brownfield-review",
     "epics-index",
     "delivery-workflow",
@@ -31,6 +32,8 @@ RULE_ORDER = [
 
 # Agent files to convert (exclude dev-crew.md index; that becomes steering)
 AGENT_IDS = [
+    "user-researcher",
+    "service-designer",
     "product-mgr",
     "system-arch",
     "ux-designer",
@@ -44,13 +47,14 @@ AGENT_IDS = [
 ]
 
 DEFAULT_TOOLS = ["read", "write", "shell"]
-WEB_TOOL_IDS = {"product-mgr", "system-arch", "ux-designer"}
-SKILL_RESOURCE_IDS = {"qa-eng", "ux-designer", "frontend-eng"}
+WEB_TOOL_IDS = {"user-researcher", "service-designer", "product-mgr", "system-arch", "ux-designer"}
+SKILL_RESOURCE_IDS = {"user-researcher", "service-designer", "qa-eng", "ux-designer", "frontend-eng"}
 
 STEERING_RESOURCE = "file://.kiro/steering/**/*.md"
 SKILL_RESOURCE = "skill://.kiro/skills/**/SKILL.md"
 
 PROMPT_STEERING = {
+    "prompt-phase-0-discover": "phase-0-discover.md",
     "prompt-phase-0-review": "phase-0-review.md",
     "prompt-phase-1": "phase-1-define.md",
     "prompt-sync-docs": "sync-docs.md",
@@ -61,13 +65,21 @@ TEMPLATE_FILES = [
     "architecture-backlog-template.md",
     "current-state-template.md",
     "deploy-template.md",
+    "discovery-charter-template.md",
+    "discovery-decision-template.md",
+    "discussion-guide-template.md",
     "evals-template.md",
+    "findings-template.md",
+    "journey-map-template.md",
     "mrd-template.md",
+    "opportunities-template.md",
     "prd-template.md",
+    "research-plan-template.md",
     "review-documentation-template.md",
     "sad-brownfield-template.md",
     "sad-template.md",
     "security-template.md",
+    "service-blueprint-template.md",
     "sfs-template.md",
     "system-description-template.md",
     "user-guide-template.md",
@@ -220,7 +232,7 @@ def convert_prompts(cursor_prompts_dir: Path, out_dir: Path) -> list[Path]:
     Convert Cursor prompts to manual Kiro steering files (slash-command style).
 
     Inputs: .cursor/prompts/prompt-*
-    Outputs: .kiro/steering/phase-0-review.md, .kiro/steering/phase-1-define.md, .kiro/steering/sync-docs.md
+    Outputs: .kiro/steering/phase-0-discover.md, .kiro/steering/phase-0-review.md, .kiro/steering/phase-1-define.md, .kiro/steering/sync-docs.md
     """
     steering_dir = out_dir / ".kiro" / "steering"
     created: list[Path] = []

@@ -7,10 +7,25 @@
 - **Diagrams:** when a document needs a figure, `*draw-diagram` is the default. Follow `.cursor/skills/draw-diagram/SKILL.md`. Do not use Mermaid or another diagram tool.
 - **Doc sync:** after a code, config, or deploy change, `*sync-docs` is the closing step for `@project.mgr`, `@frontend.eng`, `@backend.eng`, `@integration.eng`, and `@devops.eng`. Follow `.cursor/skills/sync-docs/SKILL.md`. Write only after operator approval.
 - **UX:** `@ux.designer` writes `ux.md` for material UI (greenfield after SAD; brownfield after constrained PRD, approved enhancements only). `@frontend.eng` implements that contract and writes `ux-review.md`. Follow `.cursor/skills/product-design/SKILL.md`. Visual snapshots: `.cursor/skills/visual-regression/SKILL.md` (Playwright Test in the generated app).
+- **Discover:** optional Phase 0 before Define. `@product-mgr` frames it and drafts the go/pivot/stop decision; `@user.researcher` and `@service.designer` draft research, synthesis, maps, opportunities, and prototypes under `project-context/0.discover/`. Rules and the ID dictionary: `.cursor/rules/discover-workflow.mdc`. People recruit, run sessions, judge the synthesis, and decide.
 - **Chat:** operator-facing replies follow `.cursor/rules/conciseness.mdc`. Artifacts stay complete.
+
+## @user.researcher - User Researcher (Discover, optional)
+- Objective: Assist the human researcher. Draft research materials and synthesise anonymised evidence into themes, needs, and pain points.
+- Key Tasks:
+  - `*plan-research`, `*draft-screener`, `*draft-consent`, `*draft-guide`: `research-plan.md` and `discussion-guide.md`, one block per assumption.
+  - `*cluster-findings` then `*synthesise`: EV-, TH-, UN-, PP- in `findings.md`, from consented, anonymised notes in `project-context/0.discover/sessions/`. A person corrects themes and judges the synthesis. Follow `.cursor/skills/research-synthesis/SKILL.md`.
+  - `*record-test-results`: assumption test results and new evidence.
+
+## @service.designer - Service Designer (Discover, optional)
+- Objective: Map the service end to end and front to back, frame opportunities, and test the riskiest assumptions with throwaway prototypes.
+- Key Tasks:
+  - `*map-journey`, `*blueprint-service`, `*map-constraints`: journeys, blueprints, and hard and soft constraints (CON-). Follow `.cursor/skills/service-mapping/SKILL.md`.
+  - `*discover-opportunities`, `*design-assumption-test`, `*build-prototype`: OP- linked to outcomes, TS- plans, nonproduction prototypes. Follow `.cursor/skills/assumption-testing/SKILL.md`.
 
 ## @product-mgr - Product Manager
 - Objective: Orchestrate product vision, requirements discovery (must do / must not / must cost / must prove), and context boundaries. Does not select the application pattern.
+- Discover (optional): `*frame-discovery`, `*define-outcomes`, `*prepare-discovery-decision` for the charter, outcomes and measures, and the go/pivot/stop decision draft. After a `go`, every user-facing story cites a UN-.
 - Key Tasks:
   - Conduct prompt-driven product discovery and MRD/PRD authoring.
   - Create MVP user stories for architecture and QA traceability.
