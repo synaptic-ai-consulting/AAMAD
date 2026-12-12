@@ -276,9 +276,9 @@ Goal: generate the graph from the markdown and answer trace, gap, and impact que
 
 | Command | Output |
 |---------|--------|
-| `aamad graph` | Writes `project-context/trace.json`, and reports counts and issues |
+| `aamad graph` | Writes `project-context/trace.json` (ignored by git), and reports counts and issues |
 | `aamad trace <ID>` | Prints the thread for one record: up to evidence and outcomes, and down to stories, requirements, and acceptance criteria |
-| `aamad trace --gaps` | Lists orphans and breaks (see below) |
+| `aamad trace --gaps [--strict]` | Lists orphans and breaks (see below); `--strict` exits 1 on any gap, for CI |
 | `aamad impact <ID>` | Lists everything downstream that may need to change, and the upstream records whose purpose is affected |
 | Options | `--json` for machine-readable output on every command, so agents can use it |
 
@@ -345,5 +345,5 @@ OUT-002  Lower cost to serve per application        (organisation)
 ### Open questions
 
 1. Should blueprint actors and systems get IDs (for example, ACT- and SYS-), so that the delivery level (systems, APIs, data) joins the same graph in Phase C?
-2. Should `trace.json` be committed, or generated on demand and ignored by git? Generating it on demand avoids drift; committing it lets reviewers see link changes in diffs.
+2. ~~Should `trace.json` be committed?~~ Decided: no. It is generated on demand and ignored through `project-context/.gitignore`. Reviewers see link changes in the markdown diff, and `aamad trace --gaps --strict` fails CI on breaks. A snapshot for a release can be generated and attached to the release.
 3. Should Define's FR- and AC- IDs be required to cite US- in every project, or only after a Discover `go`?

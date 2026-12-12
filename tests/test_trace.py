@@ -205,6 +205,17 @@ def test_cli_trace_and_impact(project: Path, capsys):
     assert data["node"]["id"] == "UN-001"
     assert main(["trace", "--gaps", "--dest", str(project)]) == 0
     assert "gap(s)" in capsys.readouterr().out
+    assert main(["trace", "--gaps", "--strict", "--dest", str(project)]) == 1
+
+
+def test_cli_strict_passes_when_thread_is_complete(tmp_path: Path, capsys):
+    assert main(["trace", "--gaps", "--strict", "--dest", str(tmp_path)]) == 0
+    assert "No gaps" in capsys.readouterr().out
+
+
+def test_bundle_ignores_generated_graph():
+    ignore = (REPO / "project-context/.gitignore").read_text(encoding="utf-8")
+    assert "trace.json" in ignore.splitlines()
 
 
 def test_cli_unknown_id_and_missing_argument(project: Path, capsys):

@@ -207,6 +207,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="List orphans and breaks in the thread instead of tracing one record.",
     )
     trace_cmd.add_argument(
+        "--strict", action="store_true",
+        help="With --gaps, exit 1 when any gap is found (for CI).",
+    )
+    trace_cmd.add_argument(
         "--dest", type=Path, default=Path.cwd(),
         help="Project root containing project-context/ (default: cwd).",
     )
@@ -320,7 +324,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps([asdict(i) for i in issues], indent=2))
             else:
                 print(format_gaps(issues))
-            return 0
+            return 1 if args.strict and issues else 0
         if not args.id:
             print("Give a record ID (for example SOL-002) or --gaps.", file=sys.stderr)
             return 2

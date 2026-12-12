@@ -416,9 +416,10 @@ aamad graph                # build project-context/trace.json and print counts
 aamad trace SOL-002        # the thread up to evidence and outcomes, and down to delivery
 aamad trace --gaps         # orphans and breaks: undefined IDs, needs no opportunity addresses, outcomes without measures, …
 aamad impact FR-007        # what may need to change if FR-007 changes, and which needs and outcomes are at stake
+aamad trace --gaps --strict  # exit 1 on any gap; use in CI or before a pull request
 ```
 
-Every command takes `--dest` and `--json`. A table whose first column is `ID` defines records; a table whose first column is a prefix such as `AS-` annotates records defined elsewhere; a file named after an ID (`US-004.md`) defines that record.
+Every command takes `--dest` and `--json`. `trace.json` is generated, so `project-context/.gitignore` keeps it out of git; review link changes in the markdown diff and catch breaks with `--gaps --strict`. A table whose first column is `ID` defines records; a table whose first column is a prefix such as `AS-` annotates records defined elsewhere; a file named after an ID (`US-004.md`) defines that record.
 
 ### Phase 0: Brownfield Review (System Architect)
 
