@@ -38,7 +38,12 @@ Draft the sibling comparison for `@product-mgr` and the operator to decide; do n
 
 - At least three candidate solutions for the target opportunity only, including "no change" and one that is not software (policy, process, content, training). Do not assume software or AI is the answer. Compare them side by side.
 - For each solution, ask "what else could this change?": extra burden on staff or users, gaming, exclusion, problems moving elsewhere, loss of trust. Name who would be affected.
-- Break each solution into assumptions across five types: desirability, usability, feasibility, viability, ethical. Phrase each as something that must be true, specific to behaviour. Add new AS- to Open Questions for `@product-mgr` to register in the charter.
+- Break each solution into assumptions across four types; a solution must be all four:
+  - **Desirable**: meets user needs; acceptable to stakeholders (leadership, partners, regulators, or the public); acceptable security, privacy, and harm risks.
+  - **Feasible**: legal; practically possible for the people and processes that would run it; technically possible.
+  - **Viable**: affordable to build and run; cuts costs or earns more than it costs.
+  - **Effective**: delivers the target outcomes (OUT-) and moves their measures (M-).
+- Phrase each as something that must be true, specific to behaviour. Add new AS- to Open Questions for `@product-mgr` to register in the charter.
 - Riskiest = critical to the solution working, with little evidence. Test only those, one or two at a time.
 
 ## Step 4: Plan the test (*design-assumption-test)
@@ -47,10 +52,12 @@ One TS- per assumption. Choose the method by assumption type:
 
 | Type | Method | Who runs it |
 |------|--------|-------------|
-| desirability, usability | concept test with users | a person, with `@user.researcher` |
-| feasibility | timeboxed spike: throwaway code or a call against a sandbox, to answer one question | a developer; `@system.arch` reviews the conclusion |
-| viability | desk check: costs, pricing, capacity, funding, or contract terms | the operator with `@product-mgr` |
-| ethical | review with the people affected, or a concept test that probes harm | a person |
+| desirable | concept test with users (needs); review with stakeholders (acceptability); security and privacy review (risk) | a person, with `@user.researcher` |
+| feasible | legal: check with the owner of the constraint (CON-); practical: walkthrough or concierge run with the people who would run it; technical: timeboxed spike, throwaway code or a call against a sandbox, to answer one question | the operator; a developer for spikes, with `@system.arch` reviewing the conclusion |
+| viable | desk check: build and running costs, savings or revenue, capacity, funding, contract terms | the operator with `@product-mgr` |
+| effective | behavioural test against a leading measure (M-): fake door, concierge or stand-in run, or small pilot with fake data, compared with the baseline | a person; `@user.researcher` records |
+
+Effectiveness is the hardest to show before anything is built. Record what the test suggests, keep confidence honest (rarely above medium), and carry the rest into the PRD's Must prove.
 
 For a concept test: method, participants (UG-), the concepts (C1, C2, …) that `*draft-guide` turns into concept-test blocks, and **pass and fail thresholds written before the test**. Prefer the cheapest test that could change the decision: a paper sketch, a storyboard, a fake door, a concierge run, a rough clickable mock-up. Show two or more concepts side by side where you can; people react more honestly when comparing.
 
@@ -71,7 +78,7 @@ A person runs the test with real participants. `@user.researcher` runs `*record-
 - Every OP- sits under a journey stage, links to an OUT-, and passes the solution-in-disguise test.
 - The target opportunity came from a sibling comparison and is confirmed by `@product-mgr` with the operator; it is not an `existing sources only` opportunity.
 - The target has at least three solutions, including "no change"; every solution has its unintended effects and typed assumptions.
-- Every TS- uses a method that fits its assumption type; feasibility is not judged from a concept test.
+- Every TS- uses a method that fits its assumption type; feasibility and effectiveness are not judged from what people say in a concept test.
 - Every TS- has thresholds set before results; no result is written before the test runs.
 - Every prototype README says NONPRODUCTION.
 - The artifact ends with Sources, Assumptions, Open Questions, and Audit.

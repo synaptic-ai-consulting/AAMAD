@@ -48,10 +48,10 @@ At least three, including "no change" and one that is not software (policy, proc
 | Solution | Relies on (AS-) | Assumption type | Possible unintended effects | Who is affected |
 |----------|-----------------|-----------------|------------------------------|-----------------|
 | No change | — | — | … | — |
-| … | AS-004 | desirability | more work for frontline staff | UG-002 |
+| … | AS-004 | desirable | more work for frontline staff | UG-002 |
 | … | AS-005 | viability | … | … |
 
-Assumption types: **desirability** (people want it), **usability** (people could use it), **feasibility** (we can build or run it), **viability** (it works for the organisation), **ethical** (it causes no harm). Phrase each as something that must be true, specific to people's behaviour ("operators will check the status before calling").
+Assumption types, all four needed for a solution to be worth pursuing: **desirable** (meets user needs, is acceptable to stakeholders such as leadership, partners, regulators, or the public, and carries acceptable security, privacy, and harm risks), **feasible** (legal, practically possible for the people and processes that would run it, and technically possible), **viable** (affordable to build and run, and cuts costs or earns more than it costs), **effective** (delivers the target outcomes, OUT-, and moves their measures, M-). Phrase each as something that must be true, specific to people's behaviour ("operators will check the status before calling").
 
 Unintended effects to check: extra burden on staff or users, gaming, exclusion of some users, problems moving elsewhere, loss of trust.
 
@@ -61,12 +61,12 @@ Riskiest = critical to the solution working, with little evidence. Test only the
 
 | AS- | Solution | Type | How critical | Evidence so far | Test next? |
 |-----|----------|------|--------------|-----------------|------------|
-| AS-004 | solution 2 | desirability | high | none | yes |
+| AS-004 | solution 2 | desirable | high | none | yes |
 
 ### 5. Assumption Tests
 
 One block per TS-. Fill **Result** and **Concept Reactions** only after a person has run the test.
-Method follows the assumption type: concept test (desirability, usability), spike (feasibility, reviewed by `@system.arch`), desk check (viability), or review with affected people (ethical).
+Method follows the assumption type: concept test and stakeholder or security review (desirable); check with the constraint's owner, a walkthrough with the people who would run it, or a spike reviewed by `@system.arch` (feasible); desk check (viable); behavioural test against a leading measure (effective).
 A concept test checks whether a solution meets the need and is worth pursuing. It is not a usability test; usability testing comes after Define.
 
 #### TS-001: tests AS-004
@@ -86,7 +86,7 @@ Summary per concept: C1 n of N yes; C2 n of N yes.
 
 - **Result**: passed | failed | inconclusive, against the threshold above
 
-For a spike or desk check, replace Concept Reactions with **Findings**: the question asked, the timebox, what was tried, and the answer, each with EV-.
+For a spike, check, review, or desk check, replace Concept Reactions with **Findings**: the question asked, the timebox, what was tried, and the answer, each with EV-.
 - **Assumption status**: (proposed by `*record-test-results`)
 
 ## Sources
