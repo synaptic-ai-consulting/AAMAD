@@ -52,12 +52,17 @@ Status: `untested` | `confirmed` | `disproved` | `inconclusive`
 
 End results, not outputs, goals, or measures. An outcome that names a solution is an output; "increase completion rate" is a measure. Link user outcomes to needs once `findings.md` exists.
 
-Outcomes layer: service and stage outcomes contribute to behaviour outcomes, which contribute to system and societal outcomes. The team owns service and stage outcomes. Record wider layers only when they explain why the work matters, and show how each contributes to the next rather than claiming direct cause.
+Outcomes layer by how much control the team has. The team owns **stage** and **service** outcomes, influences **organisation** outcomes (business or mission goals), and contributes to **wider impact** (market, community, society, environment). Wider impact is optional; record it only when it explains why the work matters. Show how each outcome contributes to the next rather than claiming direct cause. Type is **user** (a met need) or **organisation** (the organisation running well: cost, efficiency, compliance, revenue, retention, mission).
 
-| ID | Outcome | Level (societal/system/behaviour/service/stage) | Type (user/provider) | Contributes to (OUT-) | Linked needs (UN-) | Evidence or assumption |
-|----|---------|------------------------------------------------|----------------------|-----------------------|--------------------|------------------------|
-| OUT-001 | Users complete submissions correctly | service | user | OUT-002 | — | AS-002 |
-| OUT-002 | Users keep accurate records | behaviour | user | — | — | assumed |
+| ID | Outcome | Level (stage/service/organisation/wider impact) | Type (user/organisation) | Contributes to (OUT-) | Linked needs (UN-) | Evidence or assumption |
+|----|---------|-------------------------------------------------|--------------------------|-----------------------|--------------------|------------------------|
+| OUT-001 | Customers finish setup in one sitting | stage | user | OUT-002 | — | AS-002 |
+| OUT-002 | Teams plan their week in the product | service | user | OUT-003 | — | assumed |
+| OUT-003 | Fewer customers cancel in the first quarter | organisation | organisation | — | — | assumed |
+| OUT-004 | Applicants get the right support first time | service | user | OUT-005 | — | assumed |
+| OUT-005 | Lower cost to serve per application | organisation | organisation | — | — | assumed |
+
+The examples show one product and one public service; keep only rows for this project.
 
 ### 8. Measures
 

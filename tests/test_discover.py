@@ -39,7 +39,7 @@ def _decision(status: str) -> str:
     return (
         "# Discovery Decision\n\n### Discovery Decision\n\n"
         f"- **Status**: {status}\n- **Chosen opportunities** (go): OP-001\n"
-        "\nAllowed status values: `pending` | `go` | `pivot` | `stop`\n" + TERMINAL
+        "\nAllowed status values: `pending` | `go` | `repeat` | `pivot` | `stop`\n" + TERMINAL
     )
 
 
@@ -83,7 +83,7 @@ def test_decision_missing_status_warns(tmp_path: Path):
     _write(tmp_path, f"{DISCOVER_DIR}/discovery-decision.md", "# Decision\n" + TERMINAL)
     result = validate_project(tmp_path, phase="discover")
     assert result.ok
-    assert any("missing a status (pending | go | pivot | stop)" in m for m in _messages(result))
+    assert any("missing a status (pending | go | repeat | pivot | stop)" in m for m in _messages(result))
 
 
 def test_go_decision_is_clean(tmp_path: Path):
@@ -92,7 +92,7 @@ def test_go_decision_is_clean(tmp_path: Path):
     assert result.issues == []
 
 
-@pytest.mark.parametrize("status", ["pending", "pivot", "stop"])
+@pytest.mark.parametrize("status", ["pending", "repeat", "pivot", "stop"])
 def test_non_go_decision_warns_once_define_starts(tmp_path: Path, status: str):
     _write(tmp_path, f"{DISCOVER_DIR}/discovery-decision.md", _decision(status))
     assert validate_project(tmp_path, phase="discover").issues == []

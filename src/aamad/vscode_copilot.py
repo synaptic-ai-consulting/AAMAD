@@ -391,7 +391,7 @@ def convert_agents(cursor_agents_dir: Path, out_dir: Path) -> list[Path]:
 PROMPT_SPECS = {
     "prompt-phase-0-discover": {
         "out": "phase-0-discover.prompt.md",
-        "description": "AAMAD Phase 0: Discover users, needs, and outcomes, and decide go, pivot, or stop before Define",
+        "description": "AAMAD Phase 0: Discover users, needs, and outcomes, and decide go, repeat, pivot, or stop before Define",
         "agent": "product-mgr",
     },
     "prompt-phase-0-review": {

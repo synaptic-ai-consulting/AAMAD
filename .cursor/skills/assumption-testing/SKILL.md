@@ -18,7 +18,7 @@ Find out cheaply whether an opportunity is worth building. Owned by `@service.de
 
 Work down a tree: outcome → opportunity → target opportunity → solutions → assumption tests.
 
-- An opportunity is an unmet need, pain point, or desire, phrased as the user or provider would say it. Start from UN- and PP- in `findings.md`; each OP- affects at least one OUT-.
+- An opportunity is an unmet need, pain point, or desire, phrased as the user or organisation would say it. Start from UN- and PP- in `findings.md`; each OP- affects at least one OUT-.
 - Solution-in-disguise test: is there more than one way to address it? If not, it is a solution; write the opportunity underneath it. "I want a dashboard" hides "I can't tell what's wrong until it's too late".
 - Use the journey stages as the top level. Place each opportunity under the stage where it happened, then build parent and child links within each stage. A child is a smaller part of its parent; siblings are distinct but similar. Break large opportunities down until each is small enough to solve.
 - Opportunities come from research sessions. Ones that rest only on existing sources (SRC-) are marked `existing sources only`: prompts for the next research round, not candidates for the target.
@@ -43,13 +43,22 @@ Draft the sibling comparison for `@product-mgr` and the operator to decide; do n
 
 ## Step 4: Plan the test (*design-assumption-test)
 
-One TS- per assumption: method, participants (UG-), the concepts (C1, C2, …) that `*draft-guide` turns into concept-test blocks, and **pass and fail thresholds written before the test**. Prefer the cheapest test that could change the decision: a paper sketch, a storyboard, a fake door, a concierge run, a rough clickable mock-up. Show two or more concepts side by side where you can; people react more honestly when comparing.
+One TS- per assumption. Choose the method by assumption type:
+
+| Type | Method | Who runs it |
+|------|--------|-------------|
+| desirability, usability | concept test with users | a person, with `@user.researcher` |
+| feasibility | timeboxed spike: throwaway code or a call against a sandbox, to answer one question | a developer; `@system.arch` reviews the conclusion |
+| viability | desk check: costs, pricing, capacity, funding, or contract terms | the operator with `@product-mgr` |
+| ethical | review with the people affected, or a concept test that probes harm | a person |
+
+For a concept test: method, participants (UG-), the concepts (C1, C2, …) that `*draft-guide` turns into concept-test blocks, and **pass and fail thresholds written before the test**. Prefer the cheapest test that could change the decision: a paper sketch, a storyboard, a fake door, a concierge run, a rough clickable mock-up. Show two or more concepts side by side where you can; people react more honestly when comparing.
 
 Discover tests ideas, not interfaces. A concept test asks whether a solution meets the need and is worth pursuing. Usability testing (can people complete tasks with a design?) comes after Define, once there is a design to test.
 
 ## Step 5: Build the prototype (*build-prototype)
 
-- Smallest, roughest thing that tests the one assumption. Throwaway by design; low fidelity keeps attention on the idea, not the visual polish.
+- Smallest, roughest thing that tests the one assumption. A spike answers one feasibility question within a set timebox and stops; its output is the answer, not the code. Throwaway by design; low fidelity keeps attention on the idea, not the visual polish.
 - Put it under `project-context/0.discover/prototypes/TS-NNN/` with a `README.md` stating: NONPRODUCTION, the AS- and TS- it tests, and that all data is fake.
 - Never place prototype code in application source paths, and never hand it to `@frontend.eng` as an implementation. What Define may reuse is what was learned, not the code.
 
@@ -62,6 +71,7 @@ A person runs the test with real participants. `@user.researcher` runs `*record-
 - Every OP- sits under a journey stage, links to an OUT-, and passes the solution-in-disguise test.
 - The target opportunity came from a sibling comparison and is confirmed by `@product-mgr` with the operator; it is not an `existing sources only` opportunity.
 - The target has at least three solutions, including "no change"; every solution has its unintended effects and typed assumptions.
+- Every TS- uses a method that fits its assumption type; feasibility is not judged from a concept test.
 - Every TS- has thresholds set before results; no result is written before the test runs.
 - Every prototype README says NONPRODUCTION.
 - The artifact ends with Sources, Assumptions, Open Questions, and Audit.

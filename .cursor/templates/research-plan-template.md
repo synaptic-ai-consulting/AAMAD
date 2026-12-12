@@ -22,6 +22,7 @@ The Participants and Sessions logs are filled by the person who recruits and run
 
 - Methods (interview, contextual observation, diary study, concept test, analytics) and why each fits
 - Who, how many per UG-, and who we will not reach (and what that means for confidence)
+- People easy to miss: access needs, low digital confidence, limited access to the main channel, and people who run or support the service. How each is included, or why not
 - Existing sources to review first (SRC-)
 
 ### 3. Screener

@@ -115,7 +115,7 @@ flowchart LR
   classDef list fill:#222,stroke:#555,color:#fff;
 ``` 
 
-- **Phase 0 (Discover, optional):** are we solving the right problem? Product Manager (`@product-mgr`) frames the problem, outcomes, and measures; User Researcher (`@user.researcher`) drafts research materials and synthesises the evidence people bring back into solution-free user needs; Service Designer (`@service.designer`) maps journeys and blueprints, frames opportunities, and tests the riskiest assumptions with throwaway prototypes. The operator records go, pivot, or stop in `project-context/0.discover/discovery-decision.md`; after a go, every user story cites a need. Personas never invent participants, quotes, or results.
+- **Phase 0 (Discover, optional):** are we solving the right problem? Product Manager (`@product-mgr`) frames the problem, outcomes, and measures; User Researcher (`@user.researcher`) drafts research materials and synthesises the evidence people bring back into solution-free user needs; Service Designer (`@service.designer`) maps journeys and blueprints, frames opportunities, and tests the riskiest assumptions with throwaway prototypes. The operator records go, repeat, pivot, or stop in `project-context/0.discover/discovery-decision.md`; after a go, every user story cites a need. Personas never invent participants, quotes, or results.
 
 - **Phase 0 (Review, brownfield only):** System Architect (`@system.arch`) inspects the existing repo, writes `project-context/0.review/` artifacts, and an as-is SAD with proposed enhancements. The operator records an Operator Decision before Define.
 
@@ -401,7 +401,7 @@ The chain is **evidence → user needs → user stories → build → tests → 
 | Research | people | anonymised notes in `sessions/S-NNN.md` |
 | Understand | `@user.researcher` `*cluster-findings`, `*synthesise`; `@service.designer` `*map-journey`, `*blueprint-service`, `*map-constraints` | `findings.md`, `journey-map.md`, `service-blueprint.md` |
 | Test | `@service.designer` `*discover-opportunities`, `*design-assumption-test`, `*build-prototype`; `@user.researcher` `*record-test-results` | `opportunities.md`, `prototypes/TS-NNN/` (nonproduction) |
-| Decide | `@product-mgr` `*prepare-discovery-decision`; operator records `go`, `pivot`, or `stop` | `discovery-decision.md` |
+| Decide | `@product-mgr` `*prepare-discovery-decision`; operator records `go`, `repeat`, `pivot`, or `stop` | `discovery-decision.md` |
 
 - Only anonymised data reaches agents. Recordings, consent forms, and the participant key stay outside the repo. Synthesis skips participants without recorded consent to take part and to AI-assisted analysis.
 - The researcher's own brief (hypotheses, observations, expectations) is recorded before any agent synthesis, and the synthesis reports where evidence supports or challenges it.
