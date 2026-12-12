@@ -203,6 +203,7 @@ TEMPLATE_FILES = [
     "sad-template.md",
     "security-template.md",
     "service-blueprint-template.md",
+    "session-notes-template.md",
     "sfs-template.md",
     "system-description-template.md",
     "user-guide-template.md",

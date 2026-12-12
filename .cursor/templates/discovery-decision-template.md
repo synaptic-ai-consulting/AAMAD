@@ -28,14 +28,17 @@ Leave **Discovery Decision** at `pending`. The operator records go, pivot, or st
 
 ### 3. Options
 
-| Option | Opportunities (OP-) | Outcomes (OUT-) | What we know | What remains uncertain |
-|--------|---------------------|-----------------|--------------|------------------------|
-| A | OP-001 | OUT-001 | … | … |
-| No change | OP-002 | — | … | … |
+Options are the solutions considered for the target opportunity (from `opportunities.md`).
+
+| Option (solution) | Opportunity (OP-) | Outcomes (OUT-) | What we know (TS-, EV-) | What remains uncertain |
+|-------------------|-------------------|-----------------|-------------------------|------------------------|
+| A: … | OP-001 | OUT-001 | … | … |
+| No change | OP-001 | — | … | … |
 
 ### 4. Recommendation
 
 - Recommended option and why, with conditions on proceeding
+- Unintended effects to watch for, and who they would affect
 - Constraints Define must respect (CON-)
 - Outcomes and measures Define carries into Must prove (OUT-, M-)
 - Assumptions still untested, and when to test them
@@ -45,7 +48,7 @@ Leave **Discovery Decision** at `pending`. The operator records go, pivot, or st
 The operator records the decision after reading this document.
 
 - **Status**: pending
-- **Chosen opportunities** (go): OP- IDs
+- **Target opportunity and chosen solution** (go): OP- ID and solution
 - **Conditions**: (operator)
 - **Decided by** (role) and **date**: (operator)
 - **Reason** (pivot or stop): what would reopen this

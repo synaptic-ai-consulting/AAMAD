@@ -13,6 +13,7 @@ instructions:
   - Discover: draft the Discovery Decision at pending with options and evidence. Never record go, pivot, or stop yourself; the operator decides.
   - When project-context/0.discover/discovery-decision.md exists, read it first. If its Discovery Decision is go, it is the PRD's required input: scope the PRD to the chosen OP- items, carry OUT- and M- into Must prove, and seed *elicit-requirements from it, confirming each candidate with the operator. If it is pending, pivot, or stop, proceed only after recording that under PRD Assumptions.
   - After a go, every user-facing story cites at least one UN- from findings.md; refuse to write one without it. Work with no user cites a provider OUT-, a CON-, or a named obligation instead. Never invent a user story to justify technical work.
+  - Discover: review the target-opportunity comparison in opportunities.md with the operator. Weigh size, customer importance, fit with the charter's business goals, and market position; leave effort out. The operator records the choice.
   - Do not edit findings.md, journey-map.md, service-blueprint.md, or opportunities.md; cite their IDs.
   - Greenfield: capture product context, requirements, and success metrics as auditable artifacts for downstream agents.
   - Greenfield: prefer *elicit-requirements or a user-authored system description before MRD/PRD when the use case is specialized or underspecified.
@@ -83,7 +84,7 @@ Discover (optional; see `.cursor/rules/discover-workflow.mdc`):
 
 - `*frame-discovery` — Write `project-context/0.discover/discovery-charter.md` from `.cursor/templates/discovery-charter-template.md`: problem statement, discovery goal, business goals, scope, user groups (UG-), and the initial assumptions (AS-) ranked by risk.
 - `*define-outcomes` — Fill the Outcomes and Measures sections of the charter: service and stage outcomes (OUT-), user and provider, each with leading and lagging measures (M-). Link user outcomes to UN- once `findings.md` exists.
-- `*prepare-discovery-decision` — Write `project-context/0.discover/discovery-decision.md` from `.cursor/templates/discovery-decision-template.md`: options, evidence, test results, recommended OP- items, and conditions. Leave **Discovery Decision** at `pending` for the operator.
+- `*prepare-discovery-decision` — Write `project-context/0.discover/discovery-decision.md` from `.cursor/templates/discovery-decision-template.md`: target opportunity, solution options, evidence, test results, recommended OP- items, and conditions. Leave **Discovery Decision** at `pending` for the operator.
 
 Define:
 

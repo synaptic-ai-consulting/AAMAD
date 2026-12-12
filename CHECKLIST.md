@@ -57,11 +57,11 @@ Skip this section when the problem, the users, and the current service are alrea
   - [ ] Each outcome (OUT-) is an end result, not an output, and has a measure (M-) or an open question
 - [ ] **Plan:** `@user.researcher` `*plan-research`, `*draft-screener`, `*draft-consent`, `*draft-guide` → `research-plan.md`, `discussion-guide.md`
   - [ ] A person approves the plan and signs off consent and data handling (including AI transcription)
-- [ ] **Research (people only):** recruit, run sessions, log P- and S- IDs with consent recorded. Put anonymised notes in `project-context/0.discover/sessions/S-NNN.md`. Recordings, consent forms, and the P-ID key stay outside the repo.
-- [ ] **Understand:** `@user.researcher` `*cluster-findings` → a person corrects themes → `*synthesise` → a person judges → `findings.md`
+- [ ] **Research (people only):** send the information sheet, recruit, run sessions, log P- and S- IDs with consent and AI-analysis consent recorded. Write anonymised notes in `project-context/0.discover/sessions/S-NNN.md` from `.cursor/templates/session-notes-template.md`. Recordings, consent forms, and the P-ID key stay outside the repo.
+- [ ] **Understand:** `@user.researcher` `*cluster-findings` (records your researcher brief first) → a person corrects themes → `*synthesise` (checks themes against your brief) → a person judges → `findings.md`
   - [ ] Needs (UN-) are solution-free and in the user's words; needs without non-synthetic evidence stay `assumed`
 - [ ] Optional: `@service.designer` `*map-journey`, `*blueprint-service`, `*map-constraints` → `journey-map.md`, `service-blueprint.md`
-- [ ] **Test:** `@service.designer` `*discover-opportunities`, `*design-assumption-test`, `*build-prototype` → `opportunities.md`, `prototypes/TS-NNN/` (NONPRODUCTION). A person runs the test; `@user.researcher` `*record-test-results`.
+- [ ] **Test:** `@service.designer` `*discover-opportunities` → opportunity tree under journey stages and a sibling comparison in `opportunities.md`. Choose the target opportunity with `@product-mgr` (size, customer, organisation, market; no scores, no effort). Then three or more solutions, `*design-assumption-test`, `*build-prototype` → `prototypes/TS-NNN/` (NONPRODUCTION). A person runs the concept test; `@user.researcher` `*record-test-results`.
 - [ ] **Decide:** `@product-mgr` `*prepare-discovery-decision` → `discovery-decision.md` (starts `pending`)
 - [ ] Optionally run `aamad validate --phase discover` (warnings only; the gate is unverified).
 - [ ] Operator records the Discovery Decision: `go` | `pivot` | `stop`.

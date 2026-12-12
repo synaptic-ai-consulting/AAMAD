@@ -1,9 +1,11 @@
 ---
 name: assumption-testing
 description: >-
-  Method for turning needs and pain points into opportunities (OP-) linked to
-  outcomes, ranking the riskiest assumptions (AS-), planning tests (TS-) with
-  thresholds set in advance, and building throwaway nonproduction prototypes.
+  Method for building an opportunity tree (OP-, unmet needs and pain points
+  grouped under journey stages), comparing sibling opportunities to choose a
+  target, generating candidate solutions with their unintended effects and
+  typed assumptions (AS-), planning concept tests (TS-) with thresholds set
+  in advance, and building throwaway nonproduction prototypes.
   Use when @service.designer runs *discover-opportunities,
   *design-assumption-test, or *build-prototype.
 ---
@@ -12,33 +14,54 @@ description: >-
 
 Find out cheaply whether an opportunity is worth building. Owned by `@service.designer`; `@user.researcher` records results. Output: `project-context/0.discover/opportunities.md` from `.cursor/templates/opportunities-template.md`, and prototypes under `project-context/0.discover/prototypes/`. Rules and IDs: `.cursor/rules/discover-workflow.mdc`.
 
-## Step 1: Opportunities (*discover-opportunities)
+## Step 1: Build the opportunity tree (*discover-opportunities)
 
-- Start from UN- and PP- in `findings.md` and OUT- in the charter. Each OP- contributes to at least one OUT-.
-- Include "no change" and at least one non-technical option (policy, process, content). Do not assume software or AI is the answer.
-- List the CON- each option must respect and the AS- it relies on. Add new AS- to the Open Questions for `@product-mgr` to register in the charter.
+Work down a tree: outcome → opportunity → target opportunity → solutions → assumption tests.
 
-## Step 2: Rank the riskiest assumptions
+- An opportunity is an unmet need, pain point, or desire, phrased as the user or provider would say it. Start from UN- and PP- in `findings.md`; each OP- affects at least one OUT-.
+- Solution-in-disguise test: is there more than one way to address it? If not, it is a solution; write the opportunity underneath it. "I want a dashboard" hides "I can't tell what's wrong until it's too late".
+- Use the journey stages as the top level. Place each opportunity under the stage where it happened, then build parent and child links within each stage. A child is a smaller part of its parent; siblings are distinct but similar. Break large opportunities down until each is small enough to solve.
+- Opportunities come from research sessions. Ones that rest only on existing sources (SRC-) are marked `existing sources only`: prompts for the next research round, not candidates for the target.
+- Keep measures out: "increase completion rate" is a measure, not an opportunity. List the CON- each opportunity must respect.
+- Start a rough tree after three or four sessions; revisit it every three or four more. Expect the first version to be messy.
 
-Rank by how much the decision depends on the assumption and how little evidence exists. Test the top one or two first. Label the ranking a judgement, not a probability.
+## Step 2: Prepare the target choice
 
-## Step 3: Plan the test (*design-assumption-test)
+Draft the sibling comparison for `@product-mgr` and the operator to decide; do not choose alone.
 
-One TS- per assumption: method, participants (UG-), prototype or stimulus, and **pass and fail thresholds written before the test**. Prefer the cheapest test that could change the decision: a paper sketch, a fake door, a concierge run, a clickable mock-up.
+- Compare siblings, top down: the top-level branches first, then only the children of the chosen branch, until one small opportunity remains.
+- Four factors, written as short judgements, not scores: **size** (how many, how often, from n of N counts), **customer** (how important; how satisfied with today's workaround), **organisation** (fit with the charter's business goals), **market** (effect on position).
+- Leave effort out; there is no solution yet. Do not rule out an opportunity just because it looks hard.
+- The choice is reversible. If tests disprove it, go back up the tree.
 
-## Step 4: Build the prototype (*build-prototype)
+## Step 3: Solutions, effects, and assumptions (target only)
 
-- Smallest thing that tests the one assumption. Throwaway by design.
+- At least three candidate solutions for the target opportunity only, including "no change" and one that is not software (policy, process, content, training). Do not assume software or AI is the answer. Compare them side by side.
+- For each solution, ask "what else could this change?": extra burden on staff or users, gaming, exclusion, problems moving elsewhere, loss of trust. Name who would be affected.
+- Break each solution into assumptions across five types: desirability, usability, feasibility, viability, ethical. Phrase each as something that must be true, specific to behaviour. Add new AS- to Open Questions for `@product-mgr` to register in the charter.
+- Riskiest = critical to the solution working, with little evidence. Test only those, one or two at a time.
+
+## Step 4: Plan the test (*design-assumption-test)
+
+One TS- per assumption: method, participants (UG-), the concepts (C1, C2, …) that `*draft-guide` turns into concept-test blocks, and **pass and fail thresholds written before the test**. Prefer the cheapest test that could change the decision: a paper sketch, a storyboard, a fake door, a concierge run, a rough clickable mock-up. Show two or more concepts side by side where you can; people react more honestly when comparing.
+
+Discover tests ideas, not interfaces. A concept test asks whether a solution meets the need and is worth pursuing. Usability testing (can people complete tasks with a design?) comes after Define, once there is a design to test.
+
+## Step 5: Build the prototype (*build-prototype)
+
+- Smallest, roughest thing that tests the one assumption. Throwaway by design; low fidelity keeps attention on the idea, not the visual polish.
 - Put it under `project-context/0.discover/prototypes/TS-NNN/` with a `README.md` stating: NONPRODUCTION, the AS- and TS- it tests, and that all data is fake.
 - Never place prototype code in application source paths, and never hand it to `@frontend.eng` as an implementation. What Define may reuse is what was learned, not the code.
 
-## Step 5: Hand over
+## Step 6: Hand over
 
 A person runs the test with real participants. `@user.researcher` runs `*record-test-results`. If a test fails because the underlying rules or service are unclear, recommend fixing those rather than polishing the interface.
 
 ## Self-check
 
-- Every OP- links to an OUT-; "no change" is listed.
+- Every OP- sits under a journey stage, links to an OUT-, and passes the solution-in-disguise test.
+- The target opportunity came from a sibling comparison and is confirmed by `@product-mgr` with the operator; it is not an `existing sources only` opportunity.
+- The target has at least three solutions, including "no change"; every solution has its unintended effects and typed assumptions.
 - Every TS- has thresholds set before results; no result is written before the test runs.
 - Every prototype README says NONPRODUCTION.
 - The artifact ends with Sources, Assumptions, Open Questions, and Audit.
