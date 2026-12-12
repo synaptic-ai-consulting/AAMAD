@@ -22,11 +22,11 @@ Leave **Discovery Decision** at `pending`. The operator records go, repeat, pivo
 
 ### 2. Confidence
 
-One row per riskiest assumption behind the chosen solution. Confidence is a judgement from the evidence: **high** (tested with real participants or a working spike, clear result), **medium** (tested but mixed, or strong existing evidence), **low** (untested or inconclusive).
+One row per riskiest assumption behind the chosen solution, covering all four types: desirable, feasible, viable, effective. Confidence is a judgement from the evidence: **high** (tested with real participants or a working spike, clear result), **medium** (tested but mixed, or strong existing evidence), **low** (untested or inconclusive).
 
 | AS- | Type | Status | Test (TS-) and evidence (EV-) | Confidence | Why |
 |-----|------|--------|-------------------------------|------------|-----|
-| AS-001 | desirability | confirmed | TS-001, EV-020 | high | 5 of 6 met the threshold |
+| AS-001 | desirable | confirmed | TS-001, EV-020 | high | 5 of 6 met the threshold |
 
 ### 3. Options
 
@@ -42,7 +42,7 @@ Options are the solutions considered for the target opportunity (from `opportuni
 Mark each yes, no, or partly, with IDs. `@product-mgr` drafts; the operator confirms the last two.
 
 - [ ] Target opportunity and chosen solution confirmed (OP-)
-- [ ] Critical desirability, feasibility, and viability assumptions confirmed, or accepted with conditions (AS-)
+- [ ] Critical desirable, feasible, viable, and effective assumptions confirmed, or accepted with conditions (AS-)
 - [ ] Hard constraints known, with owners (CON-)
 - [ ] Every outcome has a measure, with a baseline or a plan to get one (OUT-, M-)
 - [ ] People not reached are named, with what that means for confidence

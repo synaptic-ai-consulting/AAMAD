@@ -63,7 +63,7 @@ Skip this section when the problem, the users, and the current service are alrea
 - [ ] Optional: `@service.designer` `*map-journey`, `*blueprint-service`, `*map-constraints` → `journey-map.md`, `service-blueprint.md`
 - [ ] **Test:** `@service.designer` `*discover-opportunities` → opportunity tree under journey stages and a sibling comparison in `opportunities.md`. Choose the target opportunity with `@product-mgr` (size, customer, organisation, market; no scores, no effort). Then three or more solutions, `*design-assumption-test`, `*build-prototype` → `prototypes/TS-NNN/` (NONPRODUCTION). A person runs the concept test; `@user.researcher` `*record-test-results`.
 - [ ] **Decide:** `@product-mgr` `*prepare-discovery-decision` → `discovery-decision.md` (starts `pending`): confidence for each riskiest assumption and a readiness checklist
-  - [ ] Feasibility assumptions were tested with a spike, not a concept test
+  - [ ] Each riskiest assumption is typed desirable, feasible, viable, or effective, and tested with a method that fits: technical feasibility by spike, effectiveness against a leading measure, not by what people say in a concept test
   - [ ] People not reached are named
 - [ ] Optionally run `aamad validate --phase discover` (warnings only; the gate is unverified).
 - [ ] Operator records the Discovery Decision: `go` | `repeat` | `pivot` | `stop`.
