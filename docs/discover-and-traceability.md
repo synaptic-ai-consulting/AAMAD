@@ -1,6 +1,6 @@
 # Discover Phase and Traceability
 
-Status: Discover is built on branch `explore/discover-phase` (not yet merged or released). Traceability Phases A and B are done.
+Status: Discover is built on branch `explore/discover-phase` (not yet merged or released). Traceability Phases A and B are done; Phases C and D are not started.
 
 This note records what the Discover phase does, the decisions behind it, and the plan to trace every output back to the outcome it serves.
 
@@ -61,7 +61,7 @@ All artifacts are saved under `project-context/0.discover/`. Each step ends at a
 - Opportunities are problems, not solutions. If a problem has only one possible answer, it is a solution in disguise.
 - Siblings are compared on size, customer importance, organisational fit, and market position, as written judgements with no scores or effort.
 - The operator and `@product-mgr` choose one target opportunity.
-- The target gets at least three solutions, including "no change" and one option that is not software.
+- The target gets at least three solutions (SOL-), including "no change" and one option that is not software. Each cites the target opportunity and the outcome it should move.
 - Each solution is broken into assumptions of four types, and only the riskiest are tested:
 
 | Type | Means | Tested by |
@@ -76,7 +76,7 @@ Pass and fail thresholds are written before each test. Prototypes are rough, lab
 **5. Decide.** The decision document holds:
 - research coverage, including who was not reached
 - a confidence table, rating each riskiest assumption high, medium, or low with a reason
-- the solution options for the target opportunity
+- the solution options (SOL-) for the target opportunity
 - a readiness checklist
 - a recommendation
 
@@ -109,13 +109,15 @@ The operator records one of:
 
 **Changed files**
 - `@product-mgr` gains `*frame-discovery`, `*define-outcomes`, and `*prepare-discovery-decision`.
-- After a `go`, the decision is the PRD's required input. User stories gain **Serves needs** (UN-) and **Justification** (for work with no user).
+- After a `go`, the decision is the PRD's required input, scoped to the target opportunity and chosen solution.
+- Golden thread through Define: requirements (FR-) cite the chosen SOL- and UN-; user stories gain **Serves needs** (UN-), **Delivers solution** (SOL-), **Implements requirements** (FR-), and **Justification** (for work with no user); acceptance criteria (AC-) cite FR- and, once it exists, the story.
 - `@ux.designer` may read findings and the journey map; `@system.arch` may read the service blueprint and constraints.
 - `aamad validate --phase discover` gives warnings only:
   - missing artifact sections
   - a missing or unknown decision status
   - prototypes not marked NONPRODUCTION
-  - after a `go`, stories that cite no need, or cite a need missing from `findings.md`
+  - after a `go`, stories that cite no need or justification, cite a need missing from `findings.md`, or (when user-facing) cite no SOL- or one missing from `opportunities.md`
+- New commands `aamad graph`, `aamad trace <ID>`, `aamad trace --gaps [--strict]`, and `aamad impact <ID>` (Part 2). `project-context/.gitignore` keeps the generated `trace.json` out of git.
 - Converters for Claude Code, VS Code Copilot, and Kiro include the new files; the bundles are rebuilt.
 - Fix: the Kiro install test now resolves the temporary directory, so it passes on macOS.
 
@@ -130,8 +132,12 @@ The operator records one of:
 | `8727878` | Fix Kiro install test on macOS |
 | `0860685` | Name organisation outcomes as business, policy, or mission outcomes by sector |
 | `463c897` | Type assumptions as desirable, feasible, viable, or effective |
+| `d37fa72` | Golden thread phase A: solution IDs and parent links through Define |
+| `38fea7d` | Track `docs/` and add this write-up |
+| `ae5c87a` | Golden thread phase B: `aamad graph`, `trace`, and `impact` |
+| `3a46ddf` | Keep the generated trace graph out of git; add a strict gap check |
 
-Tests: 176 pass.
+Tests: 192 pass.
 
 ### Key decisions and why
 
@@ -148,12 +154,16 @@ Tests: 176 pass.
 | Four assumption types, each with its own test method | Desirability can be tested with users. Feasibility, viability, and effectiveness cannot be confirmed by what people say |
 | Outcome levels defined by control, not sector | Works for both public and private organisations; the top level is optional for small products |
 | `repeat` separate from `pivot` | Thin evidence and a change of direction are different situations and need different records |
+| Each record cites only its direct parent | The full thread is derived, so there is one link to maintain per record and no conflicting copies |
+| The trace graph is generated, not committed | Markdown is the source of truth; a committed graph would drift and cause merge conflicts |
 
 ### Known limits
 
 - The gate is unverified, and the validator only warns.
 - Effectiveness rarely reaches more than medium confidence in Discover. The rest is carried into the PRD's Must prove.
-- **Traceability stops at user stories.** Solutions have no ID, and no checked link exists from requirements, code, or tests back to stories, needs, and outcomes. Part 2 addresses this.
+- **Traceability stops at acceptance criteria.** Requirements, stories, and acceptance criteria link back to solutions, needs, and outcomes (Part 2, Phases A and B), but tests, code, and results after launch do not yet link in (Phase C).
+- `aamad trace --gaps` reports research records (participants, sessions) as never defined when a project has no research plan. This is accurate but noisy for teams that skip those documents.
+- `aamad validate` uses its own simpler checks rather than the trace graph.
 
 ---
 
@@ -238,92 +248,89 @@ Goal: every record from evidence to acceptance criterion cites its parent, so th
 
 ### Phase B: Trace graph and queries (done)
 
-Built as `src/aamad/trace.py` with tests in `tests/test_trace.py`. Differences from the plan: definitions are recognised by table shape (a first header cell of `ID`, or a file named after an ID) rather than by a per-prefix file list, so no second lookup table is needed; tables headed with a bare prefix (`AS-`) add edges without defining; comparison tables are ignored. `aamad validate` still uses its own regex checks; moving it onto the graph is left for later.
+Goal: generate the graph from the markdown and answer trace, gap, and impact questions from the command line. Built as `src/aamad/trace.py`, with commands in `src/aamad/cli.py` and tests in `tests/test_trace.py`.
 
-Goal: generate the graph from the markdown and answer trace, gap, and impact questions from the command line.
-
-**Data model** (`project-context/trace.json`, generated):
+**Data model** (`project-context/trace.json`, generated and ignored by git):
 
 ```json
 {
   "generated": "2026-12-12T10:00:00Z",
   "nodes": [
-    {"id": "UN-001", "type": "need", "file": "project-context/0.discover/findings.md",
-     "line": 67, "label": "I need … so that …", "status": "validated"}
+    {"id": "UN-001", "type": "user need", "file": "project-context/0.discover/findings.md",
+     "line": 14, "label": "I need to know what's missing so that I submit once", "status": "validated"}
   ],
   "edges": [
-    {"from": "OP-002", "to": "UN-001", "rel": "addresses",
-     "file": "project-context/0.discover/opportunities.md", "line": 28}
+    {"from": "OP-001", "to": "UN-001", "rel": "evidence",
+     "file": "project-context/0.discover/opportunities.md", "line": 5}
   ],
   "issues": [
-    {"level": "warning", "id": "US-007", "message": "cites SOL-009, which is not defined"}
+    {"level": "warning", "id": "OP-001", "message": "defined more than once (…)"}
   ]
 }
 ```
 
-- An edge always points from child to parent: from the record that cites to the record it cites.
-- `rel` comes from the column heading the citation sits in. For example, "Parent (OP-)" gives `parent`, "Affects (OUT-)" gives `contributes_to`, and "Evidence (EV-)" gives `evidenced_by`. Citations outside known columns get `cites`.
+- An edge points from child to parent: from the record that cites to the record it cites.
+- `rel` is the column header the citation sits under, without its ID hint: "Parent (OP-)" gives `parent`, "Affects (OUT-)" gives `affects`. In a record file it is the text before the colon on the line ("Delivers solution: SOL-002" gives `delivers solution`).
 
-**Parsing rules**
+**Parsing rules (as built)**
 
-1. Scan `project-context/**/*.md`. The `sessions/` folder is read for S- definitions only.
-2. **Defining a node in a table:** the first cell of a table row matches `^[A-Z]{1,4}-\d{3,}$`, and the file is the one listed for that prefix in the ID dictionary.
-3. **Defining a node in a file:** a file named after an ID, such as `user-stories/US-004.md`, defines that ID.
-4. **Edges:** every other ID in the same row (or the same story file) is an edge from the defined node.
-5. **Prefixes** come from a single table in code that mirrors the ID dictionary. A test checks that the two agree, so the rule and the parser cannot drift.
+1. Scan `project-context/**/*.md`.
+2. **Defining records in a table:** a table whose first header cell is `ID` defines one record per row, the ID in its first cell. This replaced the planned per-prefix file list, so there is no second lookup table to maintain.
+3. **Annotating records in a table:** a table whose first header cell is a bare prefix (such as `AS-`) adds edges from the record in its first cell without defining it.
+4. **Other tables are ignored**, such as the target-opportunity comparison, so they do not create false links.
+5. **Defining a record in a file:** a file named after an ID, such as `user-stories/US-004.md`, defines that ID; its first heading is the label.
+6. **Prefixes** come from one table in code that mirrors the ID dictionary. A test checks that the two agree, and only those prefixes count, so tokens like `UTF-8` are never read as records.
 
 **Commands**
 
 | Command | Output |
 |---------|--------|
-| `aamad graph` | Writes `project-context/trace.json` (ignored by git), and reports counts and issues |
-| `aamad trace <ID>` | Prints the thread for one record: up to evidence and outcomes, and down to stories, requirements, and acceptance criteria |
-| `aamad trace --gaps [--strict]` | Lists orphans and breaks (see below); `--strict` exits 1 on any gap, for CI |
-| `aamad impact <ID>` | Lists everything downstream that may need to change, and the upstream records whose purpose is affected |
-| Options | `--json` for machine-readable output on every command, so agents can use it |
+| `aamad graph` | Writes `project-context/trace.json`, and reports counts per record type and the number of issues |
+| `aamad trace <ID>` | The thread for one record: up (what it cites, towards evidence and outcomes) and down (what cites it, towards delivery) |
+| `aamad trace --gaps [--strict]` | Orphans and breaks (below); `--strict` exits 1 on any gap, for CI |
+| `aamad impact <ID>` | What may need to change (everything that cites it, directly or indirectly), grouped by type, and what is at stake (the needs, opportunities, solutions, and outcomes it serves) |
+| Options | `--dest` for the project root, and `--json` on every command so agents can use the output |
 
-Example:
+Example, from the test fixture (abridged; records the fixture never defines, such as sessions and participants, are left out):
 
 ```
 $ aamad trace SOL-002
-OUT-002  Lower cost to serve per application        (organisation)
- └ OP-003  I can't tell what's still missing         (stage 2, target)
-    └ SOL-002  Checklist shown before submission
-       ├ AS-004 desirable  confirmed  (TS-001)
-       ├ AS-006 effective  inconclusive (TS-003)
-       └ US-004  As an applicant …
-          ├ FR-007, AC-012, AC-013
-       Evidence: UN-001 ← EV-004, EV-007 (S-002, S-005)
+SOL-002  Checklist before submission  (solution)
+  defined in project-context/0.discover/opportunities.md:15
+
+Up (what it cites, towards evidence and outcomes):
+  [should move] OUT-001  Applicants submit complete applications  (outcome)
+    [contributes to] OUT-002  Lower cost to serve  (outcome)
+    [linked needs] UN-001  I need to know what's missing so that I submit once  (user need, validated)
+      [evidence] EV-002  Rejected for missing proof  (evidence)
+  [opportunity] OP-002  I don't know what proof counts  (opportunity)
+    [evidence] PP-001  Finds out about gaps only after rejection  (pain point)
+    [parent] OP-001  I can't tell what's still missing  (opportunity)
+
+Down (what cites it, towards delivery):
+  [delivers] FR-001  Show a checklist of required proof  (requirement)
+    [implements requirements] US-001  See what proof is missing  (user story)
+      [story] AC-001  Given a draft, when I open it, then missing proof is listed  (acceptance criterion)
 ```
 
-**Gap checks (`--gaps`)**
-- A validated need that no opportunity addresses.
-- The target opportunity has no chosen solution after a `go`.
-- A solution that reaches no outcome.
-- An outcome with no measure.
-- A story with no solution or need, or with no acceptance criterion.
-- A cited ID that is never defined, or an ID defined twice.
-- An opportunity tree cycle, such as a parent loop.
+Each record appears once. Because outcomes cite the needs they are linked to, tracing up from a solution also shows those needs and their evidence.
 
-**Impact (`impact <ID>`)**
-- **Downstream:** everything that cites this record, directly or through others. These may need to change.
-- **Upstream:** what this record serves. Its purpose and outcome are at stake if it changes.
-- **Example:** `aamad impact UN-001` lists the opportunities, solutions, stories, requirements, and acceptance criteria built on that need.
+**Gap checks (as built)**
+- A cited ID that is never defined, or an ID defined twice.
+- A validated need that no opportunity addresses (once opportunities exist).
+- An opportunity or solution that reaches no outcome, directly or through its parents.
+- An outcome with no measure.
+- A story that cites no need, solution, requirement, or justification.
+- A requirement with no acceptance criterion (once acceptance criteria exist).
+- A parent loop in the opportunity tree.
+
+Planned but not built: a missing chosen solution after a `go` (the validator covers stories, not the decision itself), and a story with no acceptance criterion (story criteria are written inside the story file, not as AC- records).
 
 **Integration**
-- `aamad validate` reuses the graph for its trace checks, so there is one parser.
-- Personas (`@product-mgr`, `@system.arch`, and the engineers) are told to run `aamad impact <ID> --json` before changing a record that others cite.
+- The Discover rule tells agents to run `aamad impact <ID>` before changing or retiring a record that others cite.
+- `aamad validate` keeps its own checks for now; moving it onto the graph is left for later.
 
-**Tests**
-- Parser: table rows, story files, unknown prefixes, IDs defined twice, and citations in free text.
-- Each gap rule has a failing and a passing fixture.
-- `trace` and `impact` run on a small fixture project with a known thread.
-- Prefix table agrees with the ID dictionary in `discover-workflow.mdc`.
-
-**Done when**
-- `aamad graph`, `trace`, `trace --gaps`, and `impact` work on a fixture project and on an empty one (with a clear message).
-- `--json` output is stable and documented.
-- The full suite passes on macOS and Linux.
+**Tests:** parser (definition tables, annotation tables, ignored tables, record files, unknown prefixes), each gap rule, `trace` and `impact` on a fixture project, the CLI including `--json`, `--strict`, unknown IDs, an empty project, and the prefix table against the ID dictionary.
 
 ---
 
