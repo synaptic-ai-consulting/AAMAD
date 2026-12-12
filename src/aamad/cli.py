@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 from .installer import ArtifactInstaller, extract_artifacts, get_bundle_path
@@ -15,6 +17,18 @@ from .onboarding import (
     resolve_ide,
     resolve_mode,
     resolve_runtime,
+)
+from .trace import (
+    DEFAULT_GRAPH_PATH,
+    build_graph,
+    find_gaps,
+    format_gaps,
+    format_impact,
+    format_summary,
+    format_trace,
+    impact,
+    trace,
+    write_graph,
 )
 from .tutorial import LESSONS, run_tutorial
 from .validator import format_report, validate_project
@@ -167,6 +181,48 @@ def build_parser() -> argparse.ArgumentParser:
         help="Phase gate to enforce: auto (default), discover, review, define, build, or deliver.",
     )
 
+    graph_cmd = sub.add_parser(
+        "graph",
+        help="Build the golden-thread trace graph from project-context/ markdown.",
+    )
+    graph_cmd.add_argument(
+        "--dest", type=Path, default=Path.cwd(),
+        help="Project root containing project-context/ (default: cwd).",
+    )
+    graph_cmd.add_argument(
+        "--out", type=Path, default=None,
+        help=f"Where to write the graph (default: {DEFAULT_GRAPH_PATH} under --dest).",
+    )
+    graph_cmd.add_argument(
+        "--json", action="store_true", help="Print the graph as JSON instead of a summary.",
+    )
+
+    trace_cmd = sub.add_parser(
+        "trace",
+        help="Show the thread for one record (ID), or list gaps with --gaps.",
+    )
+    trace_cmd.add_argument("id", nargs="?", default=None, help="Record ID, for example SOL-002.")
+    trace_cmd.add_argument(
+        "--gaps", action="store_true",
+        help="List orphans and breaks in the thread instead of tracing one record.",
+    )
+    trace_cmd.add_argument(
+        "--dest", type=Path, default=Path.cwd(),
+        help="Project root containing project-context/ (default: cwd).",
+    )
+    trace_cmd.add_argument("--json", action="store_true", help="Print JSON.")
+
+    impact_cmd = sub.add_parser(
+        "impact",
+        help="Show what may need to change if a record changes, and what it serves.",
+    )
+    impact_cmd.add_argument("id", help="Record ID, for example UN-001 or FR-007.")
+    impact_cmd.add_argument(
+        "--dest", type=Path, default=Path.cwd(),
+        help="Project root containing project-context/ (default: cwd).",
+    )
+    impact_cmd.add_argument("--json", action="store_true", help="Print JSON.")
+
     tutorial_cmd = sub.add_parser(
         "tutorial",
         help="Learn the crew workflow from the terminal.",
@@ -246,6 +302,34 @@ def main(argv: list[str] | None = None) -> int:
         print(format_report(result))
         return 0 if result.ok else 1
 
+    if args.command == "graph":
+        graph = build_graph(args.dest)
+        out = args.out if args.out is not None else args.dest / DEFAULT_GRAPH_PATH
+        write_graph(graph, out)
+        if args.json:
+            print(json.dumps(graph.to_dict(), indent=2))
+        else:
+            print(format_summary(graph, out))
+        return 0
+
+    if args.command == "trace":
+        graph = build_graph(args.dest)
+        if args.gaps:
+            issues = find_gaps(graph)
+            if args.json:
+                print(json.dumps([asdict(i) for i in issues], indent=2))
+            else:
+                print(format_gaps(issues))
+            return 0
+        if not args.id:
+            print("Give a record ID (for example SOL-002) or --gaps.", file=sys.stderr)
+            return 2
+        return _print_query(graph, args.id.upper(), trace, format_trace, args.json)
+
+    if args.command == "impact":
+        graph = build_graph(args.dest)
+        return _print_query(graph, args.id.upper(), impact, format_impact, args.json)
+
     if args.command == "tutorial":
         interactive = (
             not args.print_only
@@ -262,6 +346,18 @@ def main(argv: list[str] | None = None) -> int:
 
     parser.error("Unknown command")
     return 2
+
+
+def _print_query(graph, node_id, query, formatter, as_json: bool) -> int:
+    known = node_id in graph.nodes or any(
+        node_id in (e.source, e.target) for e in graph.edges
+    )
+    if not known:
+        print(f"{node_id} is not in project-context/ (run `aamad graph` to list records).", file=sys.stderr)
+        return 1
+    result = query(graph, node_id)
+    print(json.dumps(result, indent=2) if as_json else formatter(result))
+    return 0
 
 
 if __name__ == "__main__":  # pragma: no cover

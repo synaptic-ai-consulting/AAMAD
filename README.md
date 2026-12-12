@@ -392,7 +392,7 @@ Use `AAMAD_TARGET_RUNTIME` to choose the runtime target for the generated multi-
 
 Run Discover before Define when the team does not yet understand the problem, the users, or how the service works today. It works on greenfield and alongside brownfield Review. Rules and the ID dictionary live in one file: `.cursor/rules/discover-workflow.mdc`.
 
-The chain is **evidence → user needs → user stories → build → tests → outcomes and measures**. Agents draft; people approve plans, recruit, run sessions, judge the synthesis, and decide.
+The golden thread is **evidence → needs and pain points → opportunity → solution → requirements → user stories → acceptance criteria → tests**, contributing to **outcomes and measures**. Each record cites its direct parent; the rest is derived. Agents draft; people approve plans, recruit, run sessions, judge the synthesis, and decide.
 
 | Step | Who | Output under `project-context/0.discover/` |
 |------|-----|--------------------------------------------|
@@ -408,6 +408,17 @@ The chain is **evidence → user needs → user stories → build → tests → 
 - Synthetic users and research are rehearsal only; they never validate a need.
 - Needs are solution-free (*I need … so that …*). Outcomes are end results, never outputs or measures. Opportunities are problems worth solving, grouped under journey stages; the team chooses one target opportunity by comparing siblings, then tests the riskiest assumptions behind three or more solutions with throwaway concepts. Usability testing comes after Define.
 - `aamad validate --phase discover` warns on missing sections, a missing or non-`go` decision once Define starts, user-facing stories that cite no UN- or SOL- (or cite one not in `findings.md` or `opportunities.md`) after a `go`, and prototypes not marked nonproduction. The gate is advisory and unverified: a markdown status records a decision; it does not prove who made it.
+
+**Trace the golden thread** (reads IDs from `project-context/` markdown; works in any phase):
+
+```bash
+aamad graph                # build project-context/trace.json and print counts
+aamad trace SOL-002        # the thread up to evidence and outcomes, and down to delivery
+aamad trace --gaps         # orphans and breaks: undefined IDs, needs no opportunity addresses, outcomes without measures, …
+aamad impact FR-007        # what may need to change if FR-007 changes, and which needs and outcomes are at stake
+```
+
+Every command takes `--dest` and `--json`. A table whose first column is `ID` defines records; a table whose first column is a prefix such as `AS-` annotates records defined elsewhere; a file named after an ID (`US-004.md`) defines that record.
 
 ### Phase 0: Brownfield Review (System Architect)
 

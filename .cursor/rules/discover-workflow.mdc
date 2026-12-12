@@ -100,6 +100,7 @@ All under `project-context/0.discover/`. Every artifact ends with Sources, Assum
 - When the status is `pending`, `repeat`, `pivot`, or `stop`, `@product-mgr` may still write a PRD but records under PRD Assumptions that Discover did not reach `go`.
 
 ## Handoff and Learning Loop
+- Before changing or retiring a record that others cite, run `aamad impact <ID>` (add `--json` for agents) and list what may need to change. `aamad trace <ID>` shows the thread up to evidence and outcomes; `aamad trace --gaps` lists orphans and breaks.
 - `@product-mgr` reads `discovery-decision.md`, `findings.md` (UN-), and `discovery-charter.md` (OUT-, M-). The PRD's Must prove bucket carries the M- measures.
 - `@system.arch` reads `service-blueprint.md` for Work Ownership, integrations, handoffs, and CON-.
 - `@ux.designer` reads `findings.md` and `journey-map.md` for needs, pain points, and stages.

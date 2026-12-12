@@ -1,6 +1,6 @@
 # Discover Phase and Traceability
 
-Status: Discover is built on branch `explore/discover-phase` (not yet merged or released). Traceability Phase A is done; Phase B is planned.
+Status: Discover is built on branch `explore/discover-phase` (not yet merged or released). Traceability Phases A and B are done.
 
 This note records what the Discover phase does, the decisions behind it, and the plan to trace every output back to the outcome it serves.
 
@@ -236,7 +236,9 @@ Goal: every record from evidence to acceptance criterion cites its parent, so th
 
 ---
 
-### Phase B: Trace graph and queries
+### Phase B: Trace graph and queries (done)
+
+Built as `src/aamad/trace.py` with tests in `tests/test_trace.py`. Differences from the plan: definitions are recognised by table shape (a first header cell of `ID`, or a file named after an ID) rather than by a per-prefix file list, so no second lookup table is needed; tables headed with a bare prefix (`AS-`) add edges without defining; comparison tables are ignored. `aamad validate` still uses its own regex checks; moving it onto the graph is left for later.
 
 Goal: generate the graph from the markdown and answer trace, gap, and impact questions from the command line.
 
