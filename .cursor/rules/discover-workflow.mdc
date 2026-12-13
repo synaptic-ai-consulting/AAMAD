@@ -1,0 +1,112 @@
+---
+description: Discover phase contract — rules, ID dictionary, artifacts, and the go/repeat/pivot/stop decision before Define.
+alwaysApply: true
+---
+
+# AAMAD Discover Workflow
+
+## Purpose
+- Phase 0 Discover answers "are we solving the right problem?" before Define writes requirements.
+- Discover learns about users and constraints, finds opportunities, and tests the riskiest assumptions with throwaway prototypes.
+- It keeps one traceable chain, the golden thread: **evidence → needs and pain points → opportunity → solution → requirements → user stories → acceptance criteria → tests**, contributing to **outcomes and measures**.
+- **Each record cites its direct parent; the rest of the thread is derived.** Define each ID once, in the file listed below; every other mention is a citation.
+- This file is the single source for Discover rules and IDs. Personas, skills, and templates point here; they do not restate it.
+
+## When This Applies
+- The operator invokes `@user.researcher` or `@service.designer`, `@product-mgr` runs a Discover action, or `project-context/0.discover/` artifacts exist.
+- Discover is optional and advisory. `aamad validate` reports Discover issues as warnings, and the gate is **unverified**: a status written in markdown records a decision; it does not prove who made it.
+- Brownfield: Discover may run alongside Review (`project-context/0.review/`). It does not replace `*review-codebase` or the SAD Operator Decision.
+
+## Rules (every persona)
+1. **Never invent; always cite an ID.** No invented participants, sessions, quotes, counts, or results. A claim without an ID goes under Assumptions.
+2. **Only anonymised data reaches agents.** Use P-IDs, never names. Raw recordings, consent forms, and the P-ID key stay outside `project-context/`. If supplied material contains names, emails, employers, or contact details, halt and ask the operator to redact it.
+3. **Consent gate.** Synthesis refuses evidence from any P-ID whose participants-log entry does not record `yes` for both taking part and AI-assisted analysis. Recording consent and AI consent are separate choices.
+4. **Synthetic is rehearsal only.** AI-generated users, simulated interviews, and synthetic research get type `synthetic`. They may rehearse a discussion guide; they never validate a need or confirm an assumption.
+5. **No evidence, no validation.** A need with no non-synthetic EV- link stays `assumed`. Team opinions are assumptions (AS-), not needs.
+6. **IDs are never reused.** Needs, outcomes, and assumptions are retired, never deleted. Number sequentially within the project (UN-001, UN-002, …).
+7. **People first.** The researcher records their own going-in hypotheses and observations before any agent synthesis, and synthesis checks against them rather than replacing them.
+8. **People decide.** Agents draft; people approve research plans, recruit, run sessions, sign off consent and data handling, judge the synthesis, and make the go/repeat/pivot/stop decision. An agent never records an approval or a decision.
+
+## ID Dictionary
+
+| ID | Record | Key fields | Lives in |
+|----|--------|-----------|----------|
+| UG- | User group | who they are; includes people who run or support the service | `discovery-charter.md` |
+| AS- | Assumption | risky belief, risk (high/medium/low), type (desirable, feasible, viable, effective), the SOL- it belongs to (once solutions exist), status: untested, confirmed, disproved, inconclusive | `discovery-charter.md` |
+| OUT- | Outcome | end result (not an output or a KPI), level: stage, service, organisation, or wider impact; type: user or organisation; contributes to OUT-; linked UN- | `discovery-charter.md` |
+| M- | Measure | leading or lagging, baseline, target, data source, the OUT- it measures | `discovery-charter.md` |
+| RP- | Research plan | objectives, the AS- it targets, method, sample | `research-plan.md` |
+| P- | Participant | pseudonym only, UG-, consent recorded (yes/no) | `research-plan.md` |
+| S- | Session | P-, date, method (interview, observation, concept test) | `research-plan.md`; notes in `sessions/S-NNN.md` |
+| SRC- | Existing source | analytics, support data, past reports | `findings.md` |
+| EV- | Evidence | one quote or observation; origin (S-, SRC-, or TS-); type: observed, said, data, synthetic | `findings.md` |
+| TH- | Theme | affinity cluster of EV- | `findings.md` |
+| UN- | User need | need statement, EV- links, UG-, stage, status: assumed, validated, retired | `findings.md` |
+| PP- | Pain point | where a need is not met today; UN- and stage | `findings.md`, placed on `journey-map.md` |
+| CON- | Constraint | hard or soft; source (law, contract, legacy system, process) | `service-blueprint.md` |
+| OP- | Opportunity | an unmet need, pain point, or desire (not a solution); journey stage; parent OP-; the OUT- it affects; source (sessions or existing sources only) | `opportunities.md` |
+| SOL- | Solution | a candidate way to address the target OP- (including "no change" or a non-software option), the OUT- it should move, unintended effects; chosen or not | `opportunities.md` |
+| TS- | Assumption test | AS- tested, method (concept test, spike, or desk check), prototype or spike, pass/fail threshold set before the test, result; produces EV- | `opportunities.md` |
+| FR- | Requirement | after a `go`, the SOL- it delivers and the UN- it serves; Define's source bucket | `1.define/system-description.md` |
+| US- | User story | as a / I want / so that; delivers SOL-, serves UN- (or a justification, below); implements FR-; acceptance criteria | `1.define/user-stories/` |
+| AC- | Acceptance criterion | testable criterion; verifies FR- (and US- when stories exist); QA maps tests to it | `1.define/system-description.md` |
+
+Evidence types: **observed** (seen in a session or test), **said** (a participant's words), **data** (analytics or records via SRC-), **synthetic** (generated; rule 4).
+
+## Needs, Outcomes, and Stories
+- **Needs are solution-free.** "I need a reminder", not "I need an email". A need that names a screen, channel, or technology is rewritten.
+- **Needs are in the user's words**: *I need … so that …*, optionally with *as a … / when … / because …*.
+- **Needs are stable; stories change.** Many stories can serve one need, and one story can serve several needs.
+- **Outcomes are end results**, not outputs (what a project ships) or goals (a direction such as "reduce errors"). An outcome that names a solution is an output. A user outcome is a met need; an organisation outcome is the organisation running well and meeting its goals: efficiency, cost, compliance, revenue, retention, or mission.
+- **Measures are not outcomes.** "Increase completion rate" is a measure; "users complete submissions correctly" is the outcome it measures. Every outcome has a measure, or an open question saying how it will be measured.
+- **Outcomes layer by control, in any sector.** Stage and service outcomes (the team owns them) contribute to organisation outcomes (business, policy, or mission outcomes; the team influences them), which may contribute to wider impact on a market, community, society, or the environment (the team contributes). Wider impact is optional. Show the contribution chain; never claim the work causes a higher level directly.
+- **Opportunities are problems, not solutions.** "Users cannot spot errors early" is an opportunity; "a dashboard" is a candidate solution under it. If there is only one way to address it, it is a solution in disguise. Assumption tests test the solutions.
+- **Four assumption types.** A solution worth pursuing is **desirable** (meets user needs, is acceptable to stakeholders such as leadership, partners, regulators, or the public, and carries acceptable security, privacy, and harm risks), **feasible** (legal, practically possible for the people and processes that would run it, and technically possible), **viable** (affordable to build and run, and cuts costs or earns more than it costs), **effective** (delivers the target outcomes, OUT-, and moves their measures, M-). A solution must be all four.
+- **Test each assumption the cheapest way its type allows.** Desirable: a concept test with users, plus stakeholder and security or privacy review. Feasible: check legal points with the constraint's owner, practical points with the people who would run it, and technical points with a timeboxed, throwaway spike reviewed by `@system.arch`. Viable: a desk check of costs, savings or revenue, capacity, and funding with the operator. Effective: a behavioural test against a leading measure (fake door, concierge run, small pilot), compared with the baseline; Discover rarely gets past medium confidence here, and the rest goes into the PRD's Must prove. Confidence is high, medium, or low, judged from the evidence, never from the number of tests.
+- **Reach the people who are easy to miss.** Plans and decisions name who was not reached, including people with access needs, low digital confidence, or limited access to the main channel, and what that means for confidence.
+- **Choose one target opportunity.** Opportunities form a tree under the journey stages. Compare siblings top down on size, customer importance, organisational fit, and market position, with written judgements, no scores, and no effort. `@product-mgr` and the operator choose; the choice is reversible. Only opportunities heard in research sessions can be the target.
+- **Chain upwards**: test → acceptance criterion → story → requirement → solution → opportunity → need or pain point → evidence; and opportunity → outcome → measure.
+- **Stories cite needs.** After a `go`, every user-facing story cites at least one UN-. User-facing stories also cite the chosen SOL- they deliver. Work with no user (security, compliance, migration, infrastructure) cites an organisation OUT-, a CON-, or a named obligation instead. Never invent a user story to justify technical work.
+
+## Artifacts
+
+All under `project-context/0.discover/`. Every artifact ends with Sources, Assumptions, Open Questions, and Audit.
+
+| Step | Persona | Action | Output |
+|------|---------|--------|--------|
+| Frame | `@product-mgr` | `*frame-discovery` | `discovery-charter.md` (problem, goal, UG-, AS-) |
+| Frame | `@product-mgr` | `*define-outcomes` | `discovery-charter.md` (OUT-, M-) |
+| Plan | `@user.researcher` | `*plan-research`, `*draft-screener`, `*draft-consent` | `research-plan.md` |
+| Plan | `@user.researcher` | `*draft-guide` | `discussion-guide.md` (interview or concept test) |
+| Research | operator | recruit, consent, run sessions | `sessions/S-NNN.md` (anonymised notes, from `session-notes-template.md`) |
+| Understand | `@user.researcher` | `*cluster-findings`, `*synthesise` | `findings.md` (researcher brief first) |
+| Understand | `@service.designer` | `*map-journey` | `journey-map.md` |
+| Understand | `@service.designer` | `*blueprint-service`, `*map-constraints` | `service-blueprint.md` |
+| Test | `@service.designer` | `*discover-opportunities`, `*design-assumption-test` | `opportunities.md` |
+| Test | `@service.designer` | `*build-prototype` | `prototypes/TS-NNN/` |
+| Test | `@user.researcher` | `*record-test-results` | `opportunities.md`, `findings.md` |
+| Decide | `@product-mgr` | `*prepare-discovery-decision` | `discovery-decision.md` |
+
+- `sessions/` is operator-owned. Personas read it and never edit it. The operator decides whether it is committed.
+- `prototypes/` is disposable. Each prototype is a rough concept that tests one AS- in a concept test, and each spike tests one technical feasibility AS-; both are labelled nonproduction. Discover tests ideas, not interfaces; usability testing comes after Define. Prototype code is never copied into application source or handed to `@frontend.eng` as an implementation.
+- Draw figures with `.cursor/skills/draw-diagram/SKILL.md` under `project-context/diagrams/<persona-id>/`.
+
+## Operator Gate
+- `discovery-decision.md` ends with **Discovery Decision**, which starts as `pending`. Allowed values: `pending` | `go` | `repeat` | `pivot` | `stop`.
+- Before `go`, the decision shows a confidence table for the riskiest assumptions and a readiness checklist: target and solution confirmed, critical desirable, feasible, viable, and effective assumptions confirmed or accepted with conditions, hard constraints known, measures have baselines or a plan to get them, people not reached named, and the operator's judgement that the work is worth the cost and the team has the capacity.
+- `go`: `@product-mgr` uses the decision as the PRD's required input, scoped to the target OP- and chosen SOL-; requirements and stories cite them, and stories cite UN-.
+- `repeat`: same problem and target; the evidence is not yet strong enough to decide. Record the unresolved AS-, what the next round will do (research, concept test, or spike), and what result would be enough to decide.
+- `pivot`: the evidence pointed elsewhere; revise the charter or go back up the opportunity tree, then run another round. `stop`: record why and what evidence would reopen it.
+- When the status is `pending`, `repeat`, `pivot`, or `stop`, `@product-mgr` may still write a PRD but records under PRD Assumptions that Discover did not reach `go`.
+
+## Handoff and Learning Loop
+- Before changing or retiring a record that others cite, run `aamad impact <ID>` (add `--json` for agents) and list what may need to change. `aamad trace <ID>` shows the thread up to evidence and outcomes; `aamad trace --gaps` lists orphans and breaks.
+- `@product-mgr` reads `discovery-decision.md`, `findings.md` (UN-), and `discovery-charter.md` (OUT-, M-). The PRD's Must prove bucket carries the M- measures.
+- `@system.arch` reads `service-blueprint.md` for Work Ownership, integrations, handoffs, and CON-.
+- `@ux.designer` reads `findings.md` and `journey-map.md` for needs, pain points, and stages.
+- After Deliver, measured results come back to `@user.researcher` as new SRC-/EV- and update AS- and UN- status. Reopen Discover when a key assumption fails, a hard constraint changes, or measures undermine the original decision.
+
+## Failure Policy
+- `*synthesise` with no session notes and no citable sources: halt and write a Diagnostic. Offer `*plan-research`.
+- `*map-journey` without `findings.md`: halt, or proceed only if the operator agrees every cell is labelled assumed.
+- `*prepare-discovery-decision` without `findings.md` and `opportunities.md`: halt and write a Diagnostic.

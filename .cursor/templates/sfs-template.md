@@ -23,7 +23,8 @@ Record the selected runtime (`AAMAD_TARGET_RUNTIME`) when the feature touches ag
 ### 2. Traceability
 
 - **PRD Anchors**: Section or requirement IDs
-- **User Story**: Link to `project-context/1.define/user-stories/<id>.md`
+- **User Story**: Link to `project-context/1.define/user-stories/<id>.md` (US-)
+- **Requirements and criteria**: FR- and AC- IDs this feature covers
 - **SAD Anchors**: Relevant architectural views or decisions
 
 ### 3. Inputs

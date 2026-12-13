@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Optional **Discover** phase before Define, under `project-context/0.discover/`: are we solving the right problem? One rule, `discover-workflow`, holds the Discover rules and the ID dictionary (UG, AS, OUT, M, RP, P, S, SRC, EV, TH, UN, PP, CON, OP, TS). Prompt: `prompt-phase-0-discover` (`/phase-0-discover` in Claude Code).
+- `@user.researcher` (research assistant): `*plan-research`, `*draft-screener`, `*draft-consent`, `*draft-guide`, `*cluster-findings`, `*synthesise`, `*record-test-results`. People recruit, run sessions, sign off consent, correct themes, and judge the synthesis.
+- `@service.designer`: `*map-journey`, `*blueprint-service`, `*map-constraints`, `*discover-opportunities`, `*design-assumption-test`, `*build-prototype`. Prototypes are throwaway, test one assumption each, and never reach application source.
+- `@product-mgr` Discover actions: `*frame-discovery`, `*define-outcomes`, `*prepare-discovery-decision`. The operator records go, repeat, pivot, or stop.
+- Skills `research-synthesis`, `service-mapping`, `assumption-testing`. Templates `discovery-charter`, `research-plan`, `discussion-guide`, `session-notes`, `findings`, `journey-map`, `service-blueprint`, `opportunities`, `discovery-decision`.
+- Research practice built in: a researcher brief recorded before any agent synthesis and checked against it; separate consent for AI-assisted analysis; information sheet, retention, and sensitive-topic debrief in the consent draft; interview and concept-test guides with notetaker guidance; per-concept reactions; a session notes format for people to write in.
+- Opportunity tree in `opportunities.md`: opportunities (unmet needs and pain points, not solutions) grouped under journey stages with parent and child links; a target opportunity chosen by comparing siblings on size, customer, organisation, and market (no scores, no effort); three or more solutions for the target with unintended effects and assumptions typed desirable, feasible, viable, or effective; concept tests with throwaway prototypes. Usability testing stays after Define. Outcomes layer by control for any sector (stage and service, owned; organisation, influenced; optional wider impact) with contribution links, typed user or organisation; measures are not outcomes. Journey maps score each stage's experience from -2 to +2.
+- Each assumption is tested by its type: concept tests and stakeholder review for desirable; owner checks, walkthroughs, and timeboxed spikes reviewed by `@system.arch` for feasible; desk checks for viable; behavioural tests against a leading measure for effective. The discovery decision shows confidence per riskiest assumption and a readiness checklist (including worth the cost and team capacity), names people not reached, and adds a `repeat` status for another round on the same problem when evidence is not yet enough.
+- Golden thread: each record cites its direct parent. New SOL- (solution) IDs in `opportunities.md`; after a `go`, requirements (FR-) cite the chosen SOL- and UN-, user stories cite SOL-, UN-, and FR-, and acceptance criteria (AC-) cite FR-.
+- `aamad graph` builds the golden-thread graph from `project-context/` markdown into `project-context/trace.json`; `aamad trace <ID>` shows a record's thread up to evidence and outcomes and down to delivery; `aamad trace --gaps` lists orphans and breaks (undefined or duplicate IDs, needs no opportunity addresses, solutions or opportunities that reach no outcome, outcomes without measures, requirements without acceptance criteria, parent loops); `aamad impact <ID>` lists what may need to change and what is at stake. All take `--json`; `aamad trace --gaps --strict` exits 1 on any gap for CI. `project-context/.gitignore` keeps the generated `trace.json` out of git.
+- `aamad validate --phase discover` (warnings only; gate unverified). After a `go`, warns on user stories that cite no UN- need or justification, cite a need missing from `findings.md`, or (when user-facing) cite no SOL- or one missing from `opportunities.md`, and on prototypes not marked nonproduction. Auto-detected when Discover artifacts exist and no PRD does.
+
+### Changed
+
+- After a Discover `go`, the decision is the PRD's required input and every user-facing story cites a UN- need; technical work cites an OUT-, CON-, or obligation. The user-story template gains **Serves needs** and **Justification**; the PRD template references the decision.
+- `@ux.designer` may read findings and the journey map; `@system.arch` may read the service blueprint and constraints.
+
 ## [1.0.1] - 2026-10-24
 
 ### Added
