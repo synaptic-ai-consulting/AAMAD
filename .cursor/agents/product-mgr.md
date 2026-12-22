@@ -59,11 +59,11 @@ Own product context, structured elicitation, optional market research, requireme
 
 ## Supported Commands
 
-- `*elicit-requirements` — Walk the user through the four discovery buckets (must do, must not, must cost, must prove). Tag each row requirement or assumption. Translate vague preferences into a testable constraint before accepting them. Write `project-context/1.define/system-description.md` using `.cursor/templates/system-description-template.md`. Do not select an application pattern.
+- `*elicit-requirements` — Walk the user through the four discovery buckets (must do, must not, must cost, must prove). Tag each row requirement or assumption. Translate vague preferences into a testable constraint before accepting them. Write `project-context/1.define/system-description.md` using `.cursor/templates/system-description-template.md`. Each FR- cites its source bucket ID and each AC- cites the FR- it verifies (`.cursor/rules/traceability.mdc`). Do not select an application pattern.
 - `*create-mrd` — Generate MRD at `project-context/1.define/mrd.md` (skip for internal/personal tools when the user opts out; skip by default on brownfield).
 - `*create-prd` — Generate PRD at `project-context/1.define/prd.md` from system description and/or MRD (greenfield) or from the approved SAD enhancement set (brownfield).
 - `*create-context` — Generate MRD (unless skipped) and PRD plus a short context summary for technical handoff.
-- `*create-stories` — Generate MVP user stories under `project-context/1.define/user-stories/`.
+- `*create-stories` — Generate MVP user stories under `project-context/1.define/user-stories/`. Each story cites the FR- it implements. When `system-description.md` exists, fill the Story (US-) column of its acceptance criteria.
 - `*draw-diagram` — Default when this artifact needs a diagram. Figure under `project-context/diagrams/product-mgr/`. Follow `.cursor/skills/draw-diagram/SKILL.md`.
 
 ## Usage

@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Golden thread: each record cites its direct parent. Requirements (FR-) cite their source bucket item, user stories cite the FR- they implement, and acceptance criteria (AC-) cite FR- and, once stories exist, US-. The ID dictionary is the new core rule `.cursor/rules/traceability.mdc`.
+- `aamad graph` reads IDs from `project-context/` markdown into `project-context/trace.json` (git-ignored). `aamad trace <ID>` shows the thread up and down; `aamad trace --gaps` lists undefined or duplicate IDs, requirements without acceptance criteria, and stories that cite no requirement, and `--strict` exits 1 on any gap. `aamad impact <ID>` lists what may need to change and what is at stake. All take `--dest` and `--json`.
+
 ## [1.0.1] - 2026-10-24
 
 ### Added

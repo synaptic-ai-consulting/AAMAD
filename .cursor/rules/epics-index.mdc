@@ -20,6 +20,7 @@ alwaysApply: true
 | Deploy       | @devops.eng    | deploy.md              | SAD: DevOps & Deployment       | *prepare-release  |
 
 ## Execution Notes
+- Record IDs and how records cite each other: `.cursor/rules/traceability.mdc`.
 - Greenfield personas reference project-context/1.define/prd.md, sad.md, and ux.md when UI is in scope.
 - Brownfield Review artifacts live under project-context/0.review/; constrained Define still writes prd.md after Operator Decision. UX runs only for approved enhancements that add a new surface, flow, or interaction pattern.
 - Build-phase artifacts live under project-context/2.build/; Deliver artifact is project-context/3.deliver/deploy.md.

@@ -28,7 +28,7 @@ from aamad.kiro import (
 @pytest.fixture
 def tmpdir():
     with tempfile.TemporaryDirectory() as d:
-        yield Path(d)
+        yield Path(d).resolve()  # macOS: /var is a symlink to /private/var
 
 
 @pytest.fixture
