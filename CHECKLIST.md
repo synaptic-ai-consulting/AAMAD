@@ -97,7 +97,7 @@ Skip this section when `project.mode` is `greenfield`.
 
 - [ ] Invoke `@product-mgr` using your IDE’s agent chat (see **Install and IDE layout** and [README → Multi-IDE support](README.md#multi-ide-support)).
 - [ ] **Brownfield:** do not start until SAD Operator Decision is `approved` or `approved-with-changes`. Scope PRD and stories to the approved enhancement set only. Skip MRD unless the operator asks for it.
-- [ ] **If Discover ran:** read `project-context/0.discover/discovery-decision.md` first. On `go`, it is the PRD's required input, the PRD's Must prove carries its measures (M-), and every user-facing story cites a UN- need (technical work cites an OUT-, CON-, or obligation). Otherwise record under PRD Assumptions that Discover did not reach `go`.
+- [ ] **If Discover ran:** read `project-context/0.discover/discovery-decision.md` first. On `go`, it is the PRD's required input, the PRD's Must prove carries its measures (M-), requirements (FR-) cite the chosen SOL- and UN-, every user-facing story cites a UN- need, the SOL-, and its FR- (technical work cites an OUT-, CON-, or obligation), and acceptance criteria (AC-) cite FR-. Otherwise record under PRD Assumptions that Discover did not reach `go`.
 - [ ] **Recommended for specialized greenfield projects:** run `*elicit-requirements` (or author `system-description.md` yourself) before MRD/PRD.
 - [ ] **MRD decision (greenfield):**
   - [ ] Commercial / market-facing product → produce MRD

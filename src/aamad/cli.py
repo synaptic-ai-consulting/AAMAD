@@ -201,7 +201,7 @@ def build_parser() -> argparse.ArgumentParser:
         "trace",
         help="Show the thread for one record (ID), or list gaps with --gaps.",
     )
-    trace_cmd.add_argument("id", nargs="?", default=None, help="Record ID, for example FR-002.")
+    trace_cmd.add_argument("id", nargs="?", default=None, help="Record ID, for example SOL-002 or FR-002.")
     trace_cmd.add_argument(
         "--gaps", action="store_true",
         help="List orphans and breaks in the thread instead of tracing one record.",
@@ -220,7 +220,7 @@ def build_parser() -> argparse.ArgumentParser:
         "impact",
         help="Show what may need to change if a record changes, and what it serves.",
     )
-    impact_cmd.add_argument("id", help="Record ID, for example MD-001 or FR-007.")
+    impact_cmd.add_argument("id", help="Record ID, for example UN-001 or FR-007.")
     impact_cmd.add_argument(
         "--dest", type=Path, default=Path.cwd(),
         help="Project root containing project-context/ (default: cwd).",

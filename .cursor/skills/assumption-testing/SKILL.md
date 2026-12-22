@@ -36,7 +36,7 @@ Draft the sibling comparison for `@product-mgr` and the operator to decide; do n
 
 ## Step 3: Solutions, effects, and assumptions (target only)
 
-- At least three candidate solutions for the target opportunity only, including "no change" and one that is not software (policy, process, content, training). Do not assume software or AI is the answer. Compare them side by side.
+- At least three candidate solutions for the target opportunity only, including "no change" and one that is not software (policy, process, content, training). Do not assume software or AI is the answer. Compare them side by side. Give each an ID (SOL-) and the OUT- it should move; assumptions cite the SOL- they belong to.
 - For each solution, ask "what else could this change?": extra burden on staff or users, gaming, exclusion, problems moving elsewhere, loss of trust. Name who would be affected.
 - Break each solution into assumptions across four types; a solution must be all four:
   - **Desirable**: meets user needs; acceptable to stakeholders (leadership, partners, regulators, or the public); acceptable security, privacy, and harm risks.
@@ -77,6 +77,7 @@ A person runs the test with real participants. `@user.researcher` runs `*record-
 
 - Every OP- sits under a journey stage, links to an OUT-, and passes the solution-in-disguise test.
 - The target opportunity came from a sibling comparison and is confirmed by `@product-mgr` with the operator; it is not an `existing sources only` opportunity.
+- Every solution has a SOL- ID that cites the target OP- and the OUT- it should move.
 - The target has at least three solutions, including "no change"; every solution has its unintended effects and typed assumptions.
 - Every TS- uses a method that fits its assumption type; feasibility and effectiveness are not judged from what people say in a concept test.
 - Every TS- has thresholds set before results; no result is written before the test runs.

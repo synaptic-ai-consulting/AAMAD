@@ -59,9 +59,11 @@ Translate every stakeholder preference into a testable constraint before accepti
 
 Numbered requirements with stable IDs (`FR-001`, …) derived from the Must-do bucket:
 
-| ID | Description | Priority (Must/Should/Could) | Source bucket ID |
-|----|-------------|------------------------------|------------------|
-| FR-001 | … | Must | MD-001 |
+| ID | Description | Priority (Must/Should/Could) | Source bucket ID | Delivers (SOL-) | Serves (UN-) |
+|----|-------------|------------------------------|------------------|-----------------|--------------|
+| FR-001 | … | Must | MD-001 | SOL-002 | UN-001 |
+
+After a Discover `go`, each user-facing FR- cites the chosen SOL- and the UN- it serves, from `project-context/0.discover/`. Otherwise leave both columns as —.
 
 ### 5. Non-Functional Requirements
 

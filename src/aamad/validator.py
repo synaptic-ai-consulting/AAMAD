@@ -38,9 +38,11 @@ DISCOVER_ARTIFACTS = tuple(
 )
 DISCOVERY_DECISION = f"{DISCOVER_DIR}/discovery-decision.md"
 DISCOVERY_FINDINGS = f"{DISCOVER_DIR}/findings.md"
+DISCOVERY_OPPORTUNITIES = f"{DISCOVER_DIR}/opportunities.md"
 DISCOVERY_STATUSES = ("pending", "go", "repeat", "pivot", "stop")
 USER_STORIES_DIR = "project-context/1.define/user-stories"
 NEED_ID_RE = re.compile(r"\bUN-\d+\b")
+SOLUTION_ID_RE = re.compile(r"\bSOL-\d+\b")
 STORY_JUSTIFICATION_RE = re.compile(r"(?i)\b(?:OUT-\d+|CON-\d+|obligation)\b")
 REVIEW_ARTIFACTS = (
     "project-context/0.review/current-state.md",
@@ -453,16 +455,15 @@ def _check_prototypes(root: Path, result: ValidationResult) -> None:
 
 
 def _check_story_needs(root: Path, result: ValidationResult) -> None:
-    """After a go, stories cite a UN- need (or a justification), and cited needs exist."""
+    """After a go, user-facing stories cite a UN- need and a SOL- solution that exist.
+
+    Stories with no user cite a justification (OUT-, CON-, obligation) instead.
+    """
     stories_dir = root / USER_STORIES_DIR
     if not stories_dir.is_dir():
         return
-    findings = root / DISCOVERY_FINDINGS
-    known = (
-        set(NEED_ID_RE.findall(findings.read_text(encoding="utf-8")))
-        if findings.is_file()
-        else None
-    )
+    known = _known_ids(root / DISCOVERY_FINDINGS, NEED_ID_RE)
+    known_solutions = _known_ids(root / DISCOVERY_OPPORTUNITIES, SOLUTION_ID_RE)
     for story in sorted(stories_dir.glob("*.md")):
         rel = f"{USER_STORIES_DIR}/{story.name}"
         text = story.read_text(encoding="utf-8")
@@ -477,6 +478,25 @@ def _check_story_needs(root: Path, result: ValidationResult) -> None:
         if known is not None:
             for need in sorted(cited - known):
                 result.add("warning", rel, f"Cites {need}, which is not in findings.md")
+        if not cited:
+            continue
+        solutions = set(SOLUTION_ID_RE.findall(text))
+        if not solutions:
+            result.add(
+                "warning",
+                rel,
+                "User-facing story cites no solution (SOL-) from opportunities.md",
+            )
+        elif known_solutions is not None:
+            for sol in sorted(solutions - known_solutions):
+                result.add("warning", rel, f"Cites {sol}, which is not in opportunities.md")
+
+
+def _known_ids(path: Path, pattern: re.Pattern[str]) -> set[str] | None:
+    """IDs matching pattern in path, or None when the file does not exist."""
+    if not path.is_file():
+        return None
+    return set(pattern.findall(path.read_text(encoding="utf-8")))
 
 
 def _is_brownfield(root: Path, exists) -> bool:

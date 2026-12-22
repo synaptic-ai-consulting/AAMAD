@@ -24,7 +24,7 @@ alwaysApply: true
 
 ## Execution Notes
 - Record IDs and how records cite each other: `.cursor/rules/traceability.mdc`.
-- Discover artifacts (optional) live under project-context/0.discover/; `discovery-decision.md` is the PRD's required input once the operator records `go`. Rules and IDs: `.cursor/rules/discover-workflow.mdc`.
+- Discover artifacts (optional) live under project-context/0.discover/; `discovery-decision.md` is the PRD's required input once the operator records `go`. Rules: `.cursor/rules/discover-workflow.mdc`.
 - Greenfield personas reference project-context/1.define/prd.md, sad.md, and ux.md when UI is in scope.
 - Brownfield Review artifacts live under project-context/0.review/; constrained Define still writes prd.md after Operator Decision. UX runs only for approved enhancements that add a new surface, flow, or interaction pattern.
 - Build-phase artifacts live under project-context/2.build/; Deliver artifact is project-context/3.deliver/deploy.md.

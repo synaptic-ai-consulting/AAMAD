@@ -136,7 +136,7 @@ def test_gaps_report_breaks_in_the_thread(project: Path):
     _write(project, f"{DEFINE}/user-stories/US-003.md", "# US-003 Ghost\n\n- **Implements requirements**: FR-009\n")
     messages = {(i.id, i.message) for i in find_gaps(build_graph(project))}
     assert ("FR-002", "requirement has no acceptance criterion (AC-)") in messages
-    assert ("US-002", "story cites no requirement (FR-)") in messages
+    assert ("US-002", "story cites no requirement, need, solution, or justification") in messages
     assert ("FR-009", "cited by US-003 but never defined") in messages
     assert not any(i in {"FR-001", "US-001", "AC-001"} for i, _ in messages)
 

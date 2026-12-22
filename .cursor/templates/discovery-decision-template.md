@@ -32,16 +32,16 @@ One row per riskiest assumption behind the chosen solution, covering all four ty
 
 Options are the solutions considered for the target opportunity (from `opportunities.md`).
 
-| Option (solution) | Opportunity (OP-) | Outcomes (OUT-) | What we know (TS-, EV-) | What remains uncertain |
-|-------------------|-------------------|-----------------|-------------------------|------------------------|
-| A: … | OP-001 | OUT-001 | … | … |
-| No change | OP-001 | — | … | … |
+| Solution (SOL-) | Opportunity (OP-) | Outcomes (OUT-) | What we know (TS-, EV-) | What remains uncertain |
+|-----------------|-------------------|-----------------|-------------------------|------------------------|
+| SOL-002: … | OP-002 | OUT-001 | … | … |
+| SOL-001: No change | OP-002 | — | … | … |
 
 ### 4. Readiness for Define
 
 Mark each yes, no, or partly, with IDs. `@product-mgr` drafts; the operator confirms the last two.
 
-- [ ] Target opportunity and chosen solution confirmed (OP-)
+- [ ] Target opportunity and chosen solution confirmed (OP-, SOL-)
 - [ ] Critical desirable, feasible, viable, and effective assumptions confirmed, or accepted with conditions (AS-)
 - [ ] Hard constraints known, with owners (CON-)
 - [ ] Every outcome has a measure, with a baseline or a plan to get one (OUT-, M-)
@@ -64,7 +64,7 @@ Anything not yes is either a condition on `go` or a reason to `repeat`.
 The operator records the decision after reading this document.
 
 - **Status**: pending
-- **Target opportunity and chosen solution** (go): OP- ID and solution
+- **Target opportunity and chosen solution** (go): OP- and SOL-
 - **Conditions**: (operator)
 - **Decided by** (role) and **date**: (operator)
 - **Next round** (repeat): unresolved AS-, what the round will do, and what result would be enough to decide

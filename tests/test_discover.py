@@ -38,7 +38,7 @@ def _write(root: Path, rel: str, body: str) -> Path:
 def _decision(status: str) -> str:
     return (
         "# Discovery Decision\n\n### Discovery Decision\n\n"
-        f"- **Status**: {status}\n- **Chosen opportunities** (go): OP-001\n"
+        f"- **Status**: {status}\n- **Target opportunity and chosen solution** (go): OP-001, SOL-002\n"
         "\nAllowed status values: `pending` | `go` | `repeat` | `pivot` | `stop`\n" + TERMINAL
     )
 
@@ -106,8 +106,8 @@ def test_non_go_decision_warns_once_define_starts(tmp_path: Path, status: str):
 def test_go_requires_stories_to_cite_known_needs(tmp_path: Path):
     _write(tmp_path, f"{DISCOVER_DIR}/discovery-decision.md", _decision("go"))
     _write(tmp_path, f"{DISCOVER_DIR}/findings.md", "| UN-001 | I need … |\n" + TERMINAL)
-    _write(tmp_path, f"{STORIES_DIR}/US-001.md", "Serves needs: UN-001\n")
-    _write(tmp_path, f"{STORIES_DIR}/US-002.md", "Serves needs: UN-009\n")
+    _write(tmp_path, f"{STORIES_DIR}/US-001.md", "Serves needs: UN-001\nDelivers solution: SOL-002\n")
+    _write(tmp_path, f"{STORIES_DIR}/US-002.md", "Serves needs: UN-009\nDelivers solution: SOL-002\n")
     _write(tmp_path, f"{STORIES_DIR}/US-003.md", "No traceability here\n")
     _write(tmp_path, f"{STORIES_DIR}/US-004.md", "Justification: CON-002 (data retention law)\n")
     result = validate_project(tmp_path, phase="discover")
@@ -115,6 +115,21 @@ def test_go_requires_stories_to_cite_known_needs(tmp_path: Path):
     assert set(by_path) == {"US-002.md", "US-003.md"}
     assert "UN-009" in by_path["US-002.md"]
     assert "cites no user need" in by_path["US-003.md"]
+
+
+def test_go_requires_user_stories_to_cite_known_solution(tmp_path: Path):
+    _write(tmp_path, f"{DISCOVER_DIR}/discovery-decision.md", _decision("go"))
+    _write(tmp_path, f"{DISCOVER_DIR}/findings.md", "| UN-001 | I need … |\n" + TERMINAL)
+    _write(tmp_path, f"{DISCOVER_DIR}/opportunities.md", "| SOL-002 | Checklist | OP-001 |\n" + TERMINAL)
+    _write(tmp_path, f"{STORIES_DIR}/US-001.md", "Serves needs: UN-001\nDelivers solution: SOL-002\n")
+    _write(tmp_path, f"{STORIES_DIR}/US-002.md", "Serves needs: UN-001\n")
+    _write(tmp_path, f"{STORIES_DIR}/US-003.md", "Serves needs: UN-001\nDelivers solution: SOL-009\n")
+    _write(tmp_path, f"{STORIES_DIR}/US-004.md", "Justification: CON-002 (data retention law)\n")
+    result = validate_project(tmp_path, phase="discover")
+    by_path = {i.path.rsplit("/", 1)[-1]: i.message for i in result.issues if STORIES_DIR in i.path}
+    assert set(by_path) == {"US-002.md", "US-003.md"}
+    assert "cites no solution (SOL-)" in by_path["US-002.md"]
+    assert "SOL-009" in by_path["US-003.md"]
 
 
 def test_story_need_check_only_after_go(tmp_path: Path):

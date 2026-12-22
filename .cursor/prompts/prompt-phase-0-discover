@@ -3,7 +3,7 @@
 > NOTE: Only anonymised notes go in project-context/0.discover/sessions/. Recordings, consent forms, and the participant key stay outside the repo
 > NOTE: Brownfield projects can run Discover alongside Phase 0 Review; it does not replace the SAD Operator Decision
 
-You will help the user understand the problem, users, and service before any requirements are written. Follow `.cursor/rules/discover-workflow.mdc` (rules and ID dictionary). Use the templates in `.cursor/templates/` and stop for the user at each checkpoint:
+You will help the user understand the problem, users, and service before any requirements are written. Follow `.cursor/rules/discover-workflow.mdc` (rules) and `.cursor/rules/traceability.mdc` (ID dictionary). Use the templates in `.cursor/templates/` and stop for the user at each checkpoint:
 
 1. **Frame** — `@product-mgr` `*frame-discovery`, then `*define-outcomes`: `discovery-charter.md` (problem, goal, user groups, assumptions, outcomes, measures).
 2. **Plan** — `@user.researcher` `*plan-research`, `*draft-screener`, `*draft-consent`, `*draft-guide`: `research-plan.md`, `discussion-guide.md`. Checkpoint: the user approves the plan and signs off consent, recruits, runs sessions, and logs P- and S- IDs.

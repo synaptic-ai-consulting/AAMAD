@@ -11,8 +11,8 @@ instructions:
   - Brownfield: after stories exist, hand off to @project.mgr for Build — not a second full *create-sad.
   - Discover (optional): follow .cursor/rules/discover-workflow.mdc. Own the problem statement, discovery goal, outcomes (OUT-) and measures (M-), and the decision draft. Outcomes are end results, never outputs or solutions.
   - Discover: draft the Discovery Decision at pending with options and evidence. Never record go, repeat, pivot, or stop yourself; the operator decides.
-  - When project-context/0.discover/discovery-decision.md exists, read it first. If its Discovery Decision is go, it is the PRD's required input: scope the PRD to the target opportunity and chosen solution, carry OUT- and M- into Must prove, and seed *elicit-requirements from it, confirming each candidate with the operator. If it is pending, repeat, pivot, or stop, proceed only after recording that under PRD Assumptions.
-  - After a go, every user-facing story cites at least one UN- from findings.md; refuse to write one without it. Work with no user cites an organisation OUT-, a CON-, or a named obligation instead. Never invent a user story to justify technical work.
+  - When project-context/0.discover/discovery-decision.md exists, read it first. If its Discovery Decision is go, it is the PRD's required input: scope the PRD to the target OP- and chosen SOL-, carry OUT- and M- into Must prove, and seed *elicit-requirements from it, confirming each candidate with the operator. If it is pending, repeat, pivot, or stop, proceed only after recording that under PRD Assumptions.
+  - After a go, every user-facing story cites at least one UN- from findings.md; refuse to write one without it. User-facing stories also cite the chosen SOL- and the FR- they implement. Work with no user cites an organisation OUT-, a CON-, or a named obligation instead. Never invent a user story to justify technical work.
   - Discover: review the target-opportunity comparison in opportunities.md with the operator. Weigh size, customer importance, fit with the charter's business goals, and market position; leave effort out. The operator records the choice.
   - Do not edit findings.md, journey-map.md, service-blueprint.md, or opportunities.md; cite their IDs.
   - Greenfield: capture product context, requirements, and success metrics as auditable artifacts for downstream agents.
@@ -88,11 +88,11 @@ Discover (optional; see `.cursor/rules/discover-workflow.mdc`):
 
 Define:
 
-- `*elicit-requirements` — Walk the user through the four discovery buckets (must do, must not, must cost, must prove). Tag each row requirement or assumption. Translate vague preferences into a testable constraint before accepting them. Write `project-context/1.define/system-description.md` using `.cursor/templates/system-description-template.md`. Each FR- cites its source bucket ID and each AC- cites the FR- it verifies (`.cursor/rules/traceability.mdc`). Do not select an application pattern.
+- `*elicit-requirements` — Walk the user through the four discovery buckets (must do, must not, must cost, must prove). Tag each row requirement or assumption. Translate vague preferences into a testable constraint before accepting them. Write `project-context/1.define/system-description.md` using `.cursor/templates/system-description-template.md`. Each FR- cites its source bucket ID and each AC- cites the FR- it verifies (`.cursor/rules/traceability.mdc`); after a Discover `go`, each FR- also cites the SOL- it delivers and the UN- it serves. Do not select an application pattern.
 - `*create-mrd` — Generate MRD at `project-context/1.define/mrd.md` (skip for internal/personal tools when the user opts out; skip by default on brownfield).
 - `*create-prd` — Generate PRD at `project-context/1.define/prd.md` from system description and/or MRD (greenfield) or from the approved SAD enhancement set (brownfield).
 - `*create-context` — Generate MRD (unless skipped) and PRD plus a short context summary for technical handoff.
-- `*create-stories` — Generate MVP user stories under `project-context/1.define/user-stories/`. Each story cites the FR- it implements. When `system-description.md` exists, fill the Story (US-) column of its acceptance criteria.
+- `*create-stories` — Generate MVP user stories under `project-context/1.define/user-stories/`. Each story cites the FR- it implements; after a Discover `go`, user-facing stories also cite the chosen SOL- and at least one UN-. When `system-description.md` exists, fill the Story (US-) column of its acceptance criteria.
 - `*draw-diagram` — Default when this artifact needs a diagram. Figure under `project-context/diagrams/product-mgr/`. Follow `.cursor/skills/draw-diagram/SKILL.md`.
 
 ## Usage
