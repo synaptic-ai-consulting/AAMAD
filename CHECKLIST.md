@@ -101,6 +101,7 @@ Skip this section when `project.mode` is `greenfield`.
 - [ ] Confirm framework layout from **Install and IDE layout** is still present (re-run `aamad init` with `--overwrite` only if you intend to refresh generated files).
 - [ ] Confirm `AAMAD_TARGET_RUNTIME` is set to your chosen runtime (see **Runtime target** above).
 - [ ] Optionally run `aamad validate --phase define`.
+- [ ] Optionally run `aamad trace --gaps` to check that requirements, stories, and acceptance criteria cite their parents (see `.cursor/rules/traceability.mdc`).
 
 ---
 
