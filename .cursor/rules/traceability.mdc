@@ -36,7 +36,16 @@ alwaysApply: true
 - A file named after an ID (`user-stories/US-004.md`) defines that record; each ID in the file is a link, labelled with the text before the colon on its line (`**Implements requirements**: FR-001`).
 - Only prefixes in the dictionary count, so tokens such as `UTF-8` or `SHA-256` are never read as records.
 
+## Code and Tests
+Code and tests cite the records they implement with a marker, so the thread reaches delivery. A plain mention of an ID never counts.
+- **Tests cite the AC- they verify**: a comment or docstring line `aamad: AC-001` (any comment syntax: `# aamad: …`, `// aamad: …`, `/* aamad: … */`).
+- **Code cites the US- or FR- it implements** the same way, once per function, component, or module, not on every line.
+- **API operations** carry `x-aamad-trace: [US-004]` in the OpenAPI spec.
+- Paths under `tests/`, `test_*`, `*_test.*`, `*.test.*`, and `*.spec.*` count as tests. `project-context/`, framework folders, markdown, and dependency and build folders are not scanned, and neither are git-ignored files.
+- Cite only IDs defined in `project-context/`. Never invent an ID in code to make a gap go away; when code has no matching record, report it as spec drift.
+
 ## Commands
 - `aamad graph` writes `project-context/trace.json` (generated; `project-context/.gitignore` keeps it out of git).
-- `aamad trace <ID>` shows the thread up to its sources and down to delivery. `aamad trace --gaps` lists undefined or duplicate IDs, requirements without acceptance criteria, and stories that cite no requirement; add `--strict` to exit 1 on any gap.
-- **Before changing or retiring a record that others cite, run `aamad impact <ID>`** (add `--json` for agents) and list what may need to change.
+- `aamad trace <ID>` shows the thread up to its sources and down to delivery. `aamad trace --gaps` lists undefined or duplicate IDs, requirements without acceptance criteria, and stories that cite no requirement. Once code or tests cite records, it also lists code that cites an undefined or retired ID (spec drift), acceptance criteria no test cites, and requirements that nothing cites, directly or through their stories and criteria. Add `--strict` to exit 1 on any gap and `--no-code` to read `project-context/` only.
+- `aamad coverage` shows, per requirement, its stories, how many of its live acceptance criteria a test cites, and the code and test files citing it or anything below it. Each requirement is `covered` (every criterion tested and some code cites it), `partial`, `not started`, or `no criteria`. `-v` lists untested criteria and files; `--strict` exits 1 unless every requirement with criteria is covered.
+- **Before changing or retiring a record that others cite, run `aamad impact <ID>`** (add `--json` for agents) and list what may need to change, including the code and tests it names.

@@ -18,6 +18,15 @@ from .onboarding import (
     resolve_mode,
     resolve_runtime,
 )
+from .code_trace import (
+    attach_code,
+    code_gaps,
+    coverage,
+    format_code_summary,
+    format_coverage,
+    format_refs,
+    refs_for,
+)
 from .trace import (
     DEFAULT_GRAPH_PATH,
     build_graph,
@@ -183,6 +192,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="Build the golden-thread trace graph from project-context/ markdown.",
     )
     graph_cmd.add_argument(
+        "--no-code", action="store_true",
+        help="Read project-context/ only; skip scanning code and tests for aamad: citations.",
+    )
+    graph_cmd.add_argument(
         "--dest", type=Path, default=Path.cwd(),
         help="Project root containing project-context/ (default: cwd).",
     )
@@ -208,6 +221,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="With --gaps, exit 1 when any gap is found (for CI).",
     )
     trace_cmd.add_argument(
+        "--no-code", action="store_true",
+        help="Read project-context/ only; skip scanning code and tests for aamad: citations.",
+    )
+    trace_cmd.add_argument(
         "--dest", type=Path, default=Path.cwd(),
         help="Project root containing project-context/ (default: cwd).",
     )
@@ -219,10 +236,32 @@ def build_parser() -> argparse.ArgumentParser:
     )
     impact_cmd.add_argument("id", help="Record ID, for example MD-001 or FR-007.")
     impact_cmd.add_argument(
+        "--no-code", action="store_true",
+        help="Read project-context/ only; skip scanning code and tests for aamad: citations.",
+    )
+    impact_cmd.add_argument(
         "--dest", type=Path, default=Path.cwd(),
         help="Project root containing project-context/ (default: cwd).",
     )
     impact_cmd.add_argument("--json", action="store_true", help="Print JSON.")
+
+    coverage_cmd = sub.add_parser(
+        "coverage",
+        help="Per requirement: stories, criteria tested, and the code and tests citing it.",
+    )
+    coverage_cmd.add_argument(
+        "--dest", type=Path, default=Path.cwd(),
+        help="Project root containing project-context/ (default: cwd).",
+    )
+    coverage_cmd.add_argument(
+        "--verbose", "-v", action="store_true",
+        help="Also list untested criteria and the files citing each requirement.",
+    )
+    coverage_cmd.add_argument(
+        "--strict", action="store_true",
+        help="Exit 1 unless every requirement with criteria is covered (for CI).",
+    )
+    coverage_cmd.add_argument("--json", action="store_true", help="Print JSON.")
 
     tutorial_cmd = sub.add_parser(
         "tutorial",
@@ -304,19 +343,21 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if result.ok else 1
 
     if args.command == "graph":
-        graph = build_graph(args.dest)
+        graph = _build(args)
         out = args.out if args.out is not None else args.dest / DEFAULT_GRAPH_PATH
         write_graph(graph, out)
         if args.json:
             print(json.dumps(graph.to_dict(), indent=2))
         else:
             print(format_summary(graph, out))
+            if not args.no_code:
+                print(format_code_summary(graph))
         return 0
 
     if args.command == "trace":
-        graph = build_graph(args.dest)
+        graph = _build(args)
         if args.gaps:
-            issues = find_gaps(graph)
+            issues = find_gaps(graph) + code_gaps(graph)
             if args.json:
                 print(json.dumps([asdict(i) for i in issues], indent=2))
             else:
@@ -325,11 +366,20 @@ def main(argv: list[str] | None = None) -> int:
         if not args.id:
             print("Give a record ID (for example FR-002) or --gaps.", file=sys.stderr)
             return 2
-        return _print_query(graph, args.id.upper(), trace, format_trace, args.json)
+        return _print_query(graph, args.id.upper(), trace, format_trace, args.json,
+                            "Code and tests (citing it or anything below it):")
 
     if args.command == "impact":
-        graph = build_graph(args.dest)
-        return _print_query(graph, args.id.upper(), impact, format_impact, args.json)
+        graph = _build(args)
+        return _print_query(graph, args.id.upper(), impact, format_impact, args.json,
+                            "Code and tests that may need to change:")
+
+    if args.command == "coverage":
+        graph = attach_code(build_graph(args.dest), args.dest)
+        result = coverage(graph)
+        print(json.dumps(result, indent=2) if args.json else format_coverage(result, args.verbose))
+        incomplete = any(r["status"] not in ("covered", "no criteria") for r in result["requirements"])
+        return 1 if args.strict and incomplete else 0
 
     if args.command == "tutorial":
         interactive = (
@@ -349,17 +399,27 @@ def main(argv: list[str] | None = None) -> int:
     return 2
 
 
-def _print_query(graph, node_id, query, formatter, as_json: bool) -> int:
+def _build(args):
+    graph = build_graph(args.dest)
+    return graph if args.no_code else attach_code(graph, args.dest)
+
+
+def _print_query(graph, node_id, query, formatter, as_json: bool, code_title: str) -> int:
     known = node_id in graph.nodes or any(
         node_id in (e.source, e.target) for e in graph.edges
-    )
+    ) or any(node_id in r.ids for r in graph.code_refs)
     if not known:
         print(f"{node_id} is not in project-context/ (run `aamad graph` to list records).", file=sys.stderr)
         return 1
     result = query(graph, node_id)
-    print(json.dumps(result, indent=2) if as_json else formatter(result))
+    result["code"] = refs_for(graph, node_id)
+    if as_json:
+        print(json.dumps(result, indent=2))
+    else:
+        print(formatter(result))
+        print()
+        print(format_refs(result["code"], code_title))
     return 0
-
 
 if __name__ == "__main__":  # pragma: no cover
     raise SystemExit(main())

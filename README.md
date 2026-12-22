@@ -415,6 +415,16 @@ aamad impact MD-001          # what may need to change if MD-001 changes, and wh
 aamad trace --gaps --strict  # exit 1 on any gap; use in CI or before a pull request
 ```
 
+**Code and tests** join the thread through an `aamad:` marker: tests carry `aamad: AC-001` in a comment or docstring, code carries `aamad: US-004` once per function, component, or module, and OpenAPI operations carry `x-aamad-trace: [US-004]`. `aamad trace` and `aamad impact` then list the code and tests below a record, and `aamad trace --gaps` reports code that cites an undefined or retired ID (spec drift), acceptance criteria no test cites, and requirements nothing cites. Plain mentions of an ID never count; git-ignored files, `project-context/`, framework folders, and markdown are not scanned. Pass `--no-code` to read `project-context/` only.
+
+```bash
+aamad coverage               # per requirement: stories, criteria tested, code and test files
+aamad coverage -v            # also list untested criteria and the files citing each requirement
+aamad coverage --strict      # exit 1 unless every requirement with criteria is covered
+```
+
+A requirement is `covered` when a test cites every one of its live acceptance criteria and some code cites it or something below it; otherwise it is `partial`, `not started`, or `no criteria` (which `aamad trace --gaps` also reports).
+
 Every command takes `--dest` and `--json`. `trace.json` is generated, so `project-context/.gitignore` keeps it out of git; review link changes in the markdown diff and catch breaks with `--gaps --strict`. A table whose first column is `ID` defines records; a table whose first column is a prefix such as `FR-` annotates records defined elsewhere; a file named after an ID (`US-004.md`) defines that record.
 
 ### Phase 2: Build Stage (Multi-Agent)
