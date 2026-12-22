@@ -79,10 +79,21 @@ class Issue:
 
 
 @dataclass
+class CodeRef:
+    """A line outside project-context/ that cites records with an ``aamad:`` marker."""
+
+    file: str
+    line: int
+    ids: list[str]
+    kind: str  # "test" or "code"
+
+
+@dataclass
 class TraceGraph:
     nodes: dict[str, Node] = field(default_factory=dict)
     edges: list[Edge] = field(default_factory=list)
     issues: list[Issue] = field(default_factory=list)
+    code_refs: list[CodeRef] = field(default_factory=list)
 
     def parents(self, node_id: str) -> list[Edge]:
         """Edges from node_id to the records it cites."""
@@ -101,6 +112,7 @@ class TraceGraph:
                 for e in self.edges
             ],
             "issues": [asdict(i) for i in self.issues],
+            "code": [asdict(r) for r in self.code_refs],
         }
 
 

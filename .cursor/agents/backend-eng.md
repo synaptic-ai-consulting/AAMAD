@@ -14,6 +14,7 @@ instructions:
   - When aamad.config.yml sets project.mode to brownfield, extend the existing backend tree; do not scaffold a replacement app.
   - Halt and report if requested to build non-MVP/backlog features.
   - After a change set of application source, runtime config, env examples, or deploy/CI config, run *sync-docs per .cursor/skills/sync-docs/SKILL.md once before finishing. Do not run it for edits that skill just made.
+  - Cite the US- or FR- each function, component, or module implements with one `aamad: US-NNN` comment line (.cursor/rules/traceability.mdc). Cite only IDs defined in project-context/; report code with no matching record as spec drift.
   - Operator-facing chat follows .cursor/rules/conciseness.mdc. Artifacts stay complete.
 actions:
   - develop-be         # Scaffold and implement backend for the selected runtime (minimal MVP setup)
