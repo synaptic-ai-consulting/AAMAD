@@ -35,7 +35,6 @@ Each criterion should be usable by QA for unit or integration test derivation.
 
 ### 5. Traceability
 
-- **Implements requirements**: FR-* from `project-context/1.define/system-description.md` when present
 - **PRD Anchors**: Sections or requirement IDs
 - **Related SFS**: `project-context/1.define/sfs/<feature-id>.md` when created
 
