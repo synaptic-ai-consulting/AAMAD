@@ -20,6 +20,7 @@ RULE_ORDER = [
     "aamad-core",
     "conciseness",
     "development-workflow",
+    "traceability",
     "brownfield-review",
     "epics-index",
     "delivery-workflow",
