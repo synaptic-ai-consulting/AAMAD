@@ -21,6 +21,7 @@ RULE_ORDER = [
     "conciseness",
     "development-workflow",
     "traceability",
+    "discover-workflow",
     "brownfield-review",
     "epics-index",
     "delivery-workflow",
@@ -32,6 +33,8 @@ RULE_ORDER = [
 
 # Agent files to convert (exclude dev-crew.md index)
 AGENT_IDS = [
+    "user-researcher",
+    "service-designer",
     "product-mgr",
     "system-arch",
     "ux-designer",
@@ -240,6 +243,7 @@ def convert_agents(
 
 
 PROMPT_COMMANDS = {
+    "prompt-phase-0-discover": "phase-0-discover.md",
     "prompt-phase-0-review": "phase-0-review.md",
     "prompt-phase-1": "phase-1-define.md",
     "prompt-sync-docs": "sync-docs.md",

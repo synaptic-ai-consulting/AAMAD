@@ -39,7 +39,9 @@ Framework version: {version}
 See the full agent definitions in the IDE-specific directories.
 
 ## Agent Personas
-- **@product-mgr** — Product Manager: Orchestrates product vision and requirements
+- **@user.researcher** — User Researcher: Drafts research and synthesises evidence into needs (Discover, optional)
+- **@service.designer** — Service Designer: Journeys, blueprints, opportunities, and throwaway prototypes (Discover, optional)
+- **@product-mgr** — Product Manager: Frames Discover outcomes and decision; orchestrates product vision and requirements
 - **@system.arch** — System Architect: Reviews existing code (brownfield) and produces SAD/SFS
 - **@ux.designer** — UX Designer: Interaction design and visual direction (`ux.md`)
 - **@project.mgr** — Project Manager: Scaffolds project and environment
@@ -51,6 +53,9 @@ See the full agent definitions in the IDE-specific directories.
 - **@devops.eng** — DevOps Engineer: Packages deploy/CI, runbook, and user guide
 
 ## Workflow
+Optional before either spine:
+0. **Discover** (Phase 0): @product-mgr → charter and outcomes → @user.researcher → research plan → (people run sessions) → findings → @service.designer → journey, blueprint, opportunities, prototype tests → @product-mgr → discovery-decision.md → operator records go / repeat / pivot / stop
+
 Greenfield (default, `project.mode: greenfield`):
 1. **Define** (Phase 1): @product-mgr → elicitation → Market Research (optional) → PRD → @system.arch → SAD → @ux.designer → ux.md (when UI is in scope)
 2. **Build** (Phase 2): @project.mgr → @frontend.eng / @backend.eng → @integration.eng → @qa.eng → @security.eng

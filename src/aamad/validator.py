@@ -21,6 +21,29 @@ DEFINE_REQUIRED = (
 DEFINE_OPTIONAL = (
     "project-context/1.define/mrd.md",
 )
+# Optional Discover phase: every issue is a warning, never an error.
+DISCOVER_DIR = "project-context/0.discover"
+DISCOVER_ARTIFACTS = tuple(
+    f"{DISCOVER_DIR}/{name}.md"
+    for name in (
+        "discovery-charter",
+        "research-plan",
+        "discussion-guide",
+        "findings",
+        "journey-map",
+        "service-blueprint",
+        "opportunities",
+        "discovery-decision",
+    )
+)
+DISCOVERY_DECISION = f"{DISCOVER_DIR}/discovery-decision.md"
+DISCOVERY_FINDINGS = f"{DISCOVER_DIR}/findings.md"
+DISCOVERY_OPPORTUNITIES = f"{DISCOVER_DIR}/opportunities.md"
+DISCOVERY_STATUSES = ("pending", "go", "repeat", "pivot", "stop")
+USER_STORIES_DIR = "project-context/1.define/user-stories"
+NEED_ID_RE = re.compile(r"\bUN-\d+\b")
+SOLUTION_ID_RE = re.compile(r"\bSOL-\d+\b")
+STORY_JUSTIFICATION_RE = re.compile(r"(?i)\b(?:OUT-\d+|CON-\d+|obligation)\b")
 REVIEW_ARTIFACTS = (
     "project-context/0.review/current-state.md",
     "project-context/0.review/documentation.md",
@@ -144,13 +167,15 @@ def _heading_present(text: str, heading: str) -> bool:
     return bool(pattern.search(text))
 
 
-def _check_terminal_sections(path: Path, result: ValidationResult) -> None:
+def _check_terminal_sections(
+    path: Path, result: ValidationResult, *, level: str = "error"
+) -> None:
     text = path.read_text(encoding="utf-8")
     rel = str(path)
     for heading in REQUIRED_TERMINAL_HEADINGS:
         label = heading.lstrip("#").strip()
         if not _heading_present(text, label):
-            result.add("error", rel, f"Missing required heading: {heading}")
+            result.add(level, rel, f"Missing required heading: {heading}")
 
 
 def _check_runtime_in_audit(path: Path, result: ValidationResult, *, required: bool) -> None:
@@ -174,20 +199,33 @@ def _check_runtime_in_audit(path: Path, result: ValidationResult, *, required: b
     )
 
 
-def _operator_decision_status(text: str) -> str | None:
-    """Return the Operator Decision status if the section exists."""
+def _operator_decision_status(
+    text: str,
+    heading: str = "Operator Decision",
+    values: tuple[str, ...] | None = None,
+) -> str | None:
+    """Return the status recorded under a decision heading, if the section exists.
+
+    ``values`` overrides the allowed statuses (default: the Operator Decision set).
+    """
     match = re.search(
-        r"^#{2,3}\s+Operator Decision\s*$(.*?)(?=^#{2,3}\s|\Z)",
+        rf"^#{{2,3}}\s+{re.escape(heading)}\s*$(.*?)(?=^#{{2,3}}\s|\Z)",
         text,
         re.MULTILINE | re.IGNORECASE | re.DOTALL,
     )
     if not match:
         return None
     section = match.group(1)
-    status_match = OPERATOR_STATUS_RE.search(section)
+    if values is None:
+        status_re, word_re = OPERATOR_STATUS_RE, OPERATOR_STATUS_WORD_RE
+    else:
+        alternatives = "|".join(sorted((re.escape(v) for v in values), key=len, reverse=True))
+        status_re = re.compile(rf"(?i)(?:status|decision)\s*\**\s*[:=]\s*\**\s*`?({alternatives})`?\b")
+        word_re = re.compile(rf"(?i)\b({alternatives})\b")
+    status_match = status_re.search(section)
     if status_match:
         return status_match.group(1).lower()
-    word = OPERATOR_STATUS_WORD_RE.search(section)
+    word = word_re.search(section)
     return word.group(1).lower() if word else None
 
 
@@ -345,6 +383,122 @@ def _check_ux_gates(root: Path, phase: str, result: ValidationResult) -> None:
         )
 
 
+def _check_discover(root: Path, phase: str, result: ValidationResult) -> None:
+    """Warn on Discover artifacts. Discover is optional and its gate is
+    unverified (a markdown status is not proof of who decided), so nothing
+    here is an error."""
+    present = [rel for rel in DISCOVER_ARTIFACTS if (root / rel).is_file()]
+    if not present:
+        if phase == "discover":
+            result.add(
+                "warning",
+                f"{DISCOVER_DIR}/",
+                "No Discover artifacts found (start with @product-mgr *frame-discovery)",
+            )
+        return
+
+    for rel in present:
+        _check_terminal_sections(root / rel, result, level="warning")
+    _check_prototypes(root, result)
+
+    decision = root / DISCOVERY_DECISION
+    if not decision.is_file():
+        result.add(
+            "warning",
+            DISCOVERY_DECISION,
+            "Discover started but discovery-decision.md not found "
+            "(run @product-mgr *prepare-discovery-decision to close Discover)",
+        )
+        return
+
+    status = _operator_decision_status(
+        decision.read_text(encoding="utf-8"),
+        heading="Discovery Decision",
+        values=DISCOVERY_STATUSES,
+    )
+    if status is None:
+        result.add(
+            "warning",
+            DISCOVERY_DECISION,
+            "Discovery Decision section is missing a status (pending | go | repeat | pivot | stop)",
+        )
+    elif status != "go":
+        if phase in ("define", "build", "deliver") or (
+            root / "project-context/1.define/prd.md"
+        ).is_file():
+            result.add(
+                "warning",
+                DISCOVERY_DECISION,
+                f"Discovery Decision status is {status}; Define should record "
+                "under PRD Assumptions that Discover did not reach go",
+            )
+    else:
+        _check_story_needs(root, result)
+
+
+def _check_prototypes(root: Path, result: ValidationResult) -> None:
+    """Each prototype folder needs a README that marks it nonproduction."""
+    proto_dir = root / DISCOVER_DIR / "prototypes"
+    if not proto_dir.is_dir():
+        return
+    for folder in sorted(p for p in proto_dir.iterdir() if p.is_dir()):
+        readme = folder / "README.md"
+        rel = f"{DISCOVER_DIR}/prototypes/{folder.name}/README.md"
+        if not readme.is_file() or "nonproduction" not in readme.read_text(
+            encoding="utf-8"
+        ).lower():
+            result.add(
+                "warning",
+                rel,
+                "Prototype README must state NONPRODUCTION and the assumption it tests",
+            )
+
+
+def _check_story_needs(root: Path, result: ValidationResult) -> None:
+    """After a go, user-facing stories cite a UN- need and a SOL- solution that exist.
+
+    Stories with no user cite a justification (OUT-, CON-, obligation) instead.
+    """
+    stories_dir = root / USER_STORIES_DIR
+    if not stories_dir.is_dir():
+        return
+    known = _known_ids(root / DISCOVERY_FINDINGS, NEED_ID_RE)
+    known_solutions = _known_ids(root / DISCOVERY_OPPORTUNITIES, SOLUTION_ID_RE)
+    for story in sorted(stories_dir.glob("*.md")):
+        rel = f"{USER_STORIES_DIR}/{story.name}"
+        text = story.read_text(encoding="utf-8")
+        cited = set(NEED_ID_RE.findall(text))
+        if not cited and not STORY_JUSTIFICATION_RE.search(text):
+            result.add(
+                "warning",
+                rel,
+                "Story cites no user need (UN-) or justification (OUT-, CON-, obligation)",
+            )
+            continue
+        if known is not None:
+            for need in sorted(cited - known):
+                result.add("warning", rel, f"Cites {need}, which is not in findings.md")
+        if not cited:
+            continue
+        solutions = set(SOLUTION_ID_RE.findall(text))
+        if not solutions:
+            result.add(
+                "warning",
+                rel,
+                "User-facing story cites no solution (SOL-) from opportunities.md",
+            )
+        elif known_solutions is not None:
+            for sol in sorted(solutions - known_solutions):
+                result.add("warning", rel, f"Cites {sol}, which is not in opportunities.md")
+
+
+def _known_ids(path: Path, pattern: re.Pattern[str]) -> set[str] | None:
+    """IDs matching pattern in path, or None when the file does not exist."""
+    if not path.is_file():
+        return None
+    return set(pattern.findall(path.read_text(encoding="utf-8")))
+
+
 def _is_brownfield(root: Path, exists) -> bool:
     mode = _read_project_mode(root)
     if mode == "brownfield":
@@ -397,6 +551,7 @@ def validate_project(
     Validate project-context artifacts under ``root``.
 
     phase:
+      - ``discover``: check optional Discover artifacts (warnings only; gate unverified)
       - ``review``: require 0.review artifacts + sad.md (brownfield)
       - ``define``: require prd.md + sad.md; mrd.md optional (skipped for brownfield)
       - ``build``: define + build artifacts (qa.md required)
@@ -414,6 +569,7 @@ def validate_project(
     build_present = any(exists(p) for p in BUILD_ARTIFACTS)
     qa_present = exists("project-context/2.build/qa.md")
     review_started = any(exists(p) for p in REVIEW_ARTIFACTS)
+    discover_started = any(exists(p) for p in DISCOVER_ARTIFACTS)
     prd_present = exists("project-context/1.define/prd.md")
     brownfield = _is_brownfield(root, exists)
 
@@ -424,6 +580,8 @@ def validate_project(
             phase = "build"
         elif review_started and not prd_present:
             phase = "review"
+        elif discover_started and not prd_present:
+            phase = "discover"
         else:
             phase = "define"
 
@@ -536,6 +694,7 @@ def validate_project(
                     "Missing required heading: Outcome Document",
                 )
 
+    _check_discover(root, phase, result)
     _check_ux_gates(root, phase, result)
     _check_aamad_config(root, result)
     return result

@@ -21,6 +21,7 @@ RULE_ORDER = [
     "conciseness",
     "development-workflow",
     "traceability",
+    "discover-workflow",
     "brownfield-review",
     "epics-index",
     "delivery-workflow",
@@ -32,6 +33,8 @@ RULE_ORDER = [
 
 # Agent files to convert (exclude dev-crew.md)
 AGENT_IDS = [
+    "user-researcher",
+    "service-designer",
     "product-mgr",
     "system-arch",
     "ux-designer",
@@ -59,7 +62,35 @@ RESTRICT_FETCH_IDS = {
 
 # Handoffs for Define → Build → Deliver (agent_id -> list of {label, agent, prompt, send})
 HANDOFFS: dict[str, list[dict[str, Any]]] = {
+    "user-researcher": [
+        {
+            "label": "→ Map the Service",
+            "agent": "service-designer",
+            "prompt": "Map the journey from project-context/0.discover/findings.md. Cite UN-, PP-, and EV- IDs; mark unsupported cells assumed.",
+            "send": False,
+        },
+        {
+            "label": "→ Prepare Discovery Decision",
+            "agent": "product-mgr",
+            "prompt": "Run *prepare-discovery-decision from the charter, findings, and opportunities. Leave the Discovery Decision pending for the operator.",
+            "send": False,
+        },
+    ],
+    "service-designer": [
+        {
+            "label": "→ Record Test Results",
+            "agent": "user-researcher",
+            "prompt": "After the person has run the assumption test, run *record-test-results: log EV- with origin TS-, compare against the threshold set before the test, and propose the AS- status.",
+            "send": False,
+        },
+    ],
     "product-mgr": [
+        {
+            "label": "→ Plan Research (Discover)",
+            "agent": "user-researcher",
+            "prompt": "Run *plan-research from project-context/0.discover/discovery-charter.md. Target the riskiest AS- first.",
+            "send": False,
+        },
         {
             "label": "→ Create Architecture",
             "agent": "system-arch",
@@ -158,13 +189,22 @@ TEMPLATE_FILES = [
     "architecture-backlog-template.md",
     "current-state-template.md",
     "deploy-template.md",
+    "discovery-charter-template.md",
+    "discovery-decision-template.md",
+    "discussion-guide-template.md",
     "evals-template.md",
+    "findings-template.md",
+    "journey-map-template.md",
     "mrd-template.md",
+    "opportunities-template.md",
     "prd-template.md",
+    "research-plan-template.md",
     "review-documentation-template.md",
     "sad-brownfield-template.md",
     "sad-template.md",
     "security-template.md",
+    "service-blueprint-template.md",
+    "session-notes-template.md",
     "sfs-template.md",
     "system-description-template.md",
     "user-guide-template.md",
@@ -349,6 +389,11 @@ def convert_agents(cursor_agents_dir: Path, out_dir: Path) -> list[Path]:
 
 
 PROMPT_SPECS = {
+    "prompt-phase-0-discover": {
+        "out": "phase-0-discover.prompt.md",
+        "description": "AAMAD Phase 0: Discover users, needs, and outcomes, and decide go, repeat, pivot, or stop before Define",
+        "agent": "product-mgr",
+    },
     "prompt-phase-0-review": {
         "out": "phase-0-review.prompt.md",
         "description": "AAMAD Phase 0: Brownfield review of the existing codebase",
@@ -399,6 +444,21 @@ def convert_prompts(cursor_prompts_dir: Path, out_dir: Path) -> list[Path]:
 # Copilot has no skills primitive; convert Cursor skills to prompt files
 # bound to the owning agent instead.
 SKILL_PROMPT_SPECS = {
+    "research-synthesis": {
+        "out": "research-synthesis.prompt.md",
+        "description": "AAMAD: Cluster anonymised evidence into themes, solution-free needs, and pain points without inventing evidence",
+        "agent": "user-researcher",
+    },
+    "service-mapping": {
+        "out": "service-mapping.prompt.md",
+        "description": "AAMAD: Map a journey, service blueprint, and constraints from research evidence",
+        "agent": "service-designer",
+    },
+    "assumption-testing": {
+        "out": "assumption-testing.prompt.md",
+        "description": "AAMAD: Frame opportunities, rank the riskiest assumptions, and plan tests with throwaway prototypes",
+        "agent": "service-designer",
+    },
     "run-evals": {
         "out": "run-evals.prompt.md",
         "description": "AAMAD: Define and run the evaluation strategy (golden dataset, code-based checks, LLM-as-judge, production monitoring recommendations)",

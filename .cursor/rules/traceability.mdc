@@ -6,7 +6,7 @@ alwaysApply: true
 # AAMAD Traceability
 
 ## Purpose
-- Every record in `project-context/` sits on one traceable chain, the golden thread: **source bucket → requirement → user story → acceptance criterion → tests**.
+- Every record in `project-context/` sits on one traceable chain, the golden thread: **source bucket → requirement → user story → acceptance criterion → tests**. When Discover runs (`.cursor/rules/discover-workflow.mdc`), the thread starts earlier: **evidence → needs and pain points → opportunity → solution → requirement**, contributing to **outcomes and measures**.
 - **Each record cites its direct parent; the rest of the thread is derived.** Define each ID once, in the file listed below; every other mention is a citation.
 - This file is the single source for record IDs. Phase rules, personas, skills, and templates point here; they do not restate the dictionary. A phase that adds records adds its prefixes to this table.
 
@@ -14,19 +14,35 @@ alwaysApply: true
 1. **Cite, do not copy.** Refer to a record by its ID. Never restate its content as if it were new.
 2. **One definition per ID.** A record is defined in exactly one place: a table row whose first column is the ID, or a file named after the ID.
 3. **IDs are never reused.** Records are retired, never deleted. Number sequentially within the project (FR-001, FR-002, …).
-4. **Cite the direct parent only.** A story cites the FR- it implements, not the source bucket behind it. `aamad trace` derives the rest.
+4. **Cite the direct parent only.** A story cites the FR- it implements, not the source bucket behind it; an opportunity cites its parent OP-, not the grandparent. `aamad trace` derives the rest.
 
 ## ID Dictionary
 
 | ID | Record | Key fields | Lives in |
 |----|--------|-----------|----------|
+| UG- | User group | who they are; includes people who run or support the service | `0.discover/discovery-charter.md` |
+| AS- | Assumption | risky belief, risk (high/medium/low), type (desirable, feasible, viable, effective), the SOL- it belongs to (once solutions exist), status: untested, confirmed, disproved, inconclusive | `0.discover/discovery-charter.md` |
+| OUT- | Outcome | end result (not an output or a KPI), level: stage, service, organisation, or wider impact; type: user or organisation; contributes to OUT-; linked UN- | `0.discover/discovery-charter.md` |
+| M- | Measure | leading or lagging, baseline, target, data source, the OUT- it measures | `0.discover/discovery-charter.md` |
+| RP- | Research plan | objectives, the AS- it targets, method, sample | `0.discover/research-plan.md` |
+| P- | Participant | pseudonym only, UG-, consent recorded (yes/no) | `0.discover/research-plan.md` |
+| S- | Session | P-, date, method (interview, observation, concept test) | `0.discover/research-plan.md`; notes in `0.discover/sessions/S-NNN.md` |
+| SRC- | Existing source | analytics, support data, past reports | `0.discover/findings.md` |
+| EV- | Evidence | one quote or observation; origin (S-, SRC-, or TS-); type: observed, said, data, synthetic | `0.discover/findings.md` |
+| TH- | Theme | affinity cluster of EV- | `0.discover/findings.md` |
+| UN- | User need | need statement, EV- links, UG-, stage, status: assumed, validated, retired | `0.discover/findings.md` |
+| PP- | Pain point | where a need is not met today; UN- and stage | `0.discover/findings.md`, placed on `0.discover/journey-map.md` |
+| CON- | Constraint | hard or soft; source (law, contract, legacy system, process) | `0.discover/service-blueprint.md` |
+| OP- | Opportunity | an unmet need, pain point, or desire (not a solution); journey stage; parent OP-; the OUT- it affects; source (sessions or existing sources only) | `0.discover/opportunities.md` |
+| SOL- | Solution | a candidate way to address the target OP- (including "no change" or a non-software option), the OUT- it should move, unintended effects; chosen or not | `0.discover/opportunities.md` |
+| TS- | Assumption test | AS- tested, method (concept test, spike, or desk check), prototype or spike, pass/fail threshold set before the test, result; produces EV- | `0.discover/opportunities.md` |
 | MD- | Must-do bucket item | item, requirement or assumption, testable constraint | `1.define/system-description.md` |
 | MN- | Must-not-do bucket item | item, requirement or assumption, testable constraint | `1.define/system-description.md` |
 | MC- | Must-cost bucket item | item, requirement or assumption, latency, cost, or volume | `1.define/system-description.md` |
 | MP- | Must-prove bucket item | item, requirement or assumption, evidence the system must produce | `1.define/system-description.md` |
-| FR- | Requirement | description, priority, the source bucket ID it comes from | `1.define/system-description.md` |
+| FR- | Requirement | description, priority, the source bucket ID it comes from; after a Discover `go`, the SOL- it delivers and the UN- it serves | `1.define/system-description.md` |
 | NFR- | Non-functional requirement | quality attribute; the MC- or MP- it traces to | `1.define/system-description.md` |
-| US- | User story | as a / I want / so that; implements FR-; acceptance criteria | `1.define/user-stories/` |
+| US- | User story | as a / I want / so that; implements FR-; after a Discover `go`, delivers SOL- and serves UN- (or a justification: an organisation OUT-, a CON-, or a named obligation); acceptance criteria | `1.define/user-stories/` |
 | AC- | Acceptance criterion | testable criterion; verifies FR- (and US- when stories exist); QA maps tests to it | `1.define/system-description.md` |
 
 ## How Records Are Read
@@ -38,5 +54,5 @@ alwaysApply: true
 
 ## Commands
 - `aamad graph` writes `project-context/trace.json` (generated; `project-context/.gitignore` keeps it out of git).
-- `aamad trace <ID>` shows the thread up to its sources and down to delivery. `aamad trace --gaps` lists undefined or duplicate IDs, requirements without acceptance criteria, and stories that cite no requirement; add `--strict` to exit 1 on any gap.
+- `aamad trace <ID>` shows the thread up to its sources (evidence and outcomes, after Discover) and down to delivery. `aamad trace --gaps` lists undefined or duplicate IDs, requirements without acceptance criteria, and stories that cite no requirement, need, solution, or justification; after Discover, also validated needs no opportunity addresses, opportunities or solutions that reach no outcome, outcomes without measures, and opportunity parent loops. Add `--strict` to exit 1 on any gap.
 - **Before changing or retiring a record that others cite, run `aamad impact <ID>`** (add `--json` for agents) and list what may need to change.

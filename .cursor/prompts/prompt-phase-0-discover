@@ -1,0 +1,14 @@
+> NOTE: This prompt runs the optional Discover phase before Define: are we solving the right problem?
+> NOTE: Personas draft and synthesise. People recruit, run sessions, sign off consent, judge the synthesis, and decide go, repeat, pivot, or stop
+> NOTE: Only anonymised notes go in project-context/0.discover/sessions/. Recordings, consent forms, and the participant key stay outside the repo
+> NOTE: Brownfield projects can run Discover alongside Phase 0 Review; it does not replace the SAD Operator Decision
+
+You will help the user understand the problem, users, and service before any requirements are written. Follow `.cursor/rules/discover-workflow.mdc` (rules) and `.cursor/rules/traceability.mdc` (ID dictionary). Use the templates in `.cursor/templates/` and stop for the user at each checkpoint:
+
+1. **Frame** — `@product-mgr` `*frame-discovery`, then `*define-outcomes`: `discovery-charter.md` (problem, goal, user groups, assumptions, outcomes, measures).
+2. **Plan** — `@user.researcher` `*plan-research`, `*draft-screener`, `*draft-consent`, `*draft-guide`: `research-plan.md`, `discussion-guide.md`. Checkpoint: the user approves the plan and signs off consent, recruits, runs sessions, and logs P- and S- IDs.
+3. **Understand** — `@user.researcher` `*cluster-findings` (checkpoint: the user corrects themes) then `*synthesise` (checkpoint: the user judges): `findings.md`. `@service.designer` `*map-journey`, and `*blueprint-service` with `*map-constraints` when the cause sits behind the interface.
+4. **Test** — `@service.designer` `*discover-opportunities`: opportunity tree and target comparison in `opportunities.md`. Checkpoint: the user chooses the target opportunity with `@product-mgr`. Then solutions, `*design-assumption-test`, `*build-prototype`: `prototypes/`. Checkpoint: the user runs the concept test. `@user.researcher` `*record-test-results`.
+5. **Decide** — `@product-mgr` `*prepare-discovery-decision`: `discovery-decision.md` with the Discovery Decision at `pending`. The user records go, repeat, pivot, or stop.
+
+Save every document under `project-context/0.discover/`. If the user has no research yet, offer a desk-only round: cite existing sources and keep every need `assumed`. On `go`, hand off to `@product-mgr` `*elicit-requirements`; stories must cite UN- IDs.

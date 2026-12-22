@@ -32,6 +32,22 @@ DEFAULT_GRAPH_PATH = f"{CONTEXT_DIR}/trace.json"
 # Mirrors the ID dictionary in .cursor/rules/traceability.mdc (a test keeps the
 # two in step). Order is the thread order used when grouping output.
 PREFIXES: dict[str, str] = {
+    "OUT": "outcome",
+    "M": "measure",
+    "UG": "user group",
+    "AS": "assumption",
+    "RP": "research plan",
+    "P": "participant",
+    "S": "session",
+    "SRC": "existing source",
+    "EV": "evidence",
+    "TH": "theme",
+    "UN": "user need",
+    "PP": "pain point",
+    "CON": "constraint",
+    "OP": "opportunity",
+    "SOL": "solution",
+    "TS": "assumption test",
     "MD": "must-do item",
     "MN": "must-not-do item",
     "MC": "must-cost item",
@@ -306,10 +322,10 @@ def trace(graph: TraceGraph, node_id: str) -> dict:
 
 
 # Upstream records listed as "at stake" by impact.
-IMPACT_SERVES = ("MD", "MN", "MC", "MP", "FR", "NFR")
+IMPACT_SERVES = ("OUT", "M", "UN", "PP", "OP", "SOL", "MD", "MN", "MC", "MP", "FR", "NFR")
 
 # A story must cite at least one record with one of these prefixes.
-STORY_PARENTS = ("FR",)
+STORY_PARENTS = ("UN", "SOL", "FR", "OUT", "CON")
 
 
 def impact(graph: TraceGraph, node_id: str) -> dict:
@@ -368,14 +384,45 @@ def find_gaps(graph: TraceGraph) -> list[Issue]:
         sources = ", ".join(sorted(missing[target], key=_sort_key))
         issues.append(Issue("warning", target, f"cited by {sources} but never defined"))
 
+    if by_prefix["OP"]:
+        for un in sorted(by_prefix["UN"], key=_sort_key):
+            if graph.nodes[un].status.lower() == "validated" and not cited_by(un, "OP"):
+                issues.append(Issue("warning", un, "validated need that no opportunity (OP-) addresses"))
+    for op in sorted(by_prefix["OP"], key=_sort_key):
+        if not any(prefix_of(i) == "OUT" for i in reachable(graph, op, "up")):
+            issues.append(Issue("warning", op, "opportunity reaches no outcome (OUT-)"))
+    for sol in sorted(by_prefix["SOL"], key=_sort_key):
+        if not any(prefix_of(i) == "OUT" for i in reachable(graph, sol, "up")):
+            issues.append(Issue("warning", sol, "solution reaches no outcome (OUT-)"))
+    if by_prefix["M"] or by_prefix["OUT"]:
+        for out in sorted(by_prefix["OUT"], key=_sort_key):
+            if not cited_by(out, "M"):
+                issues.append(Issue("warning", out, "outcome has no measure (M-)"))
     for us in sorted(by_prefix["US"], key=_sort_key):
         if not cites(us, STORY_PARENTS):
-            issues.append(Issue("warning", us, "story cites no requirement (FR-)"))
+            issues.append(
+                Issue("warning", us, "story cites no requirement, need, solution, or justification")
+            )
     if by_prefix["AC"]:
         for fr in sorted(by_prefix["FR"], key=_sort_key):
             if not cited_by(fr, "AC"):
                 issues.append(Issue("warning", fr, "requirement has no acceptance criterion (AC-)"))
 
+    for op in sorted(by_prefix["OP"], key=_sort_key):
+        seen = {op}
+        current = op
+        while True:
+            parent = next(
+                (e.target for e in graph.parents(current) if e.rel == "parent" and prefix_of(e.target) == "OP"),
+                None,
+            )
+            if parent is None:
+                break
+            if parent in seen:
+                issues.append(Issue("warning", op, "opportunity tree has a parent loop"))
+                break
+            seen.add(parent)
+            current = parent
     return issues
 
 
@@ -402,7 +449,7 @@ def format_trace(result: dict) -> str:
         lines.append(f"  defined in {node['file']}:{node['line']}")
     lines.append("")
     for title, key in (
-        ("Up (what it cites, towards its sources):", "up"),
+        ("Up (what it cites, towards its sources, evidence, and outcomes):", "up"),
         ("Down (what cites it, towards delivery):", "down"),
     ):
         lines.append(title)
@@ -426,7 +473,7 @@ def format_impact(result: dict) -> str:
     else:
         lines.append("  (nothing)")
     lines.append("")
-    lines.append("At stake (the requirements and source items it serves):")
+    lines.append("At stake (the outcomes, needs, opportunities, solutions, and requirements it serves):")
     if result["serves"]:
         lines.extend(f"  {_line(r['id'], r)}" for r in result["serves"])
     else:

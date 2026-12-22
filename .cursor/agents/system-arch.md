@@ -33,6 +33,7 @@ inputs:
   - project-context/0.review/current-state.md
   - project-context/0.review/documentation.md
   - project-context/0.review/architecture-backlog.md
+  - project-context/0.discover/service-blueprint.md
   - project-context/1.define/mrd.md
   - project-context/1.define/prd.md
   - project-context/1.define/user-stories/*.md
