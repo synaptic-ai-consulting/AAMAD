@@ -403,6 +403,20 @@ The Product Manager persona (`@product-mgr`) conducts discovery and context setu
 
 Phase 1 outputs are stored in `project-context/1.define/` and provide the foundation for all subsequent development phases.
 
+### Traceability (golden thread)
+
+Each record cites its direct parent: requirements (FR-) cite their source bucket item (MD-), user stories cite the FR- they implement, and acceptance criteria (AC-) cite the FR- they verify and, once stories exist, the story. The ID dictionary lives in `.cursor/rules/traceability.mdc`. The CLI reads those citations from the markdown and derives the rest of the thread:
+
+```bash
+aamad graph                  # build project-context/trace.json and print counts
+aamad trace FR-001           # the thread up to its source bucket, and down to stories and acceptance criteria
+aamad trace --gaps           # undefined or duplicate IDs, requirements without acceptance criteria, stories that cite no requirement
+aamad impact MD-001          # what may need to change if MD-001 changes, and what it serves
+aamad trace --gaps --strict  # exit 1 on any gap; use in CI or before a pull request
+```
+
+Every command takes `--dest` and `--json`. `trace.json` is generated, so `project-context/.gitignore` keeps it out of git; review link changes in the markdown diff and catch breaks with `--gaps --strict`. A table whose first column is `ID` defines records; a table whose first column is a prefix such as `FR-` annotates records defined elsewhere; a file named after an ID (`US-004.md`) defines that record.
+
 ### Phase 2: Build Stage (Multi-Agent)
 
 Each role is embodied by an agent persona, defined in `.cursor/agents/` (Cursor), `.claude/agents/` (Claude Code), or `.github/agents/` (VS Code).  
