@@ -27,8 +27,6 @@ Do not invent facts; record unknowns under Open Questions.
 
 ### 3. Discovery Buckets
 
-IDs follow `.cursor/rules/traceability.mdc`: define each once here and cite it everywhere else.
-
 Translate every stakeholder preference into a testable constraint before accepting it. Tag each row **requirement** or **assumption**. Do not select an application pattern here — that is `@system.arch`.
 
 #### Must do
@@ -67,10 +65,6 @@ Numbered requirements with stable IDs (`FR-001`, …) derived from the Must-do b
 
 Numbered NFRs (`NFR-001`, …) covering performance, security, reliability, usability, and operability as applicable. Trace cost and proof items to MC-* / MP-* IDs.
 
-| ID | Requirement | Traces to (MC- / MP-) |
-|----|-------------|-----------------------|
-| NFR-001 | … | MC-001 |
-
 ### 6. Constraints
 
 - Technology constraints (language, cloud, offline, etc.)
@@ -84,11 +78,7 @@ Numbered NFRs (`NFR-001`, …) covering performance, security, reliability, usab
 ### 8. Acceptance Criteria
 
 Numbered criteria (`AC-001`, …) that QA can map to unit and integration tests.
-Prefer Given/When/Then or checklist form. Each criterion cites the FR- it verifies; add the US- once stories exist.
-
-| ID | Criterion | Verifies (FR-) | Story (US-) |
-|----|-----------|----------------|-------------|
-| AC-001 | Given … when … then … | FR-001 | — |
+Prefer Given/When/Then or checklist form.
 
 ### 9. Out of Scope / Future Work
 

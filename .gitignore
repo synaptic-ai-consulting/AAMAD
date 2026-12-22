@@ -21,6 +21,3 @@ __pycache__/
 # Local-only docs (not on remote)
 docs/
 
-# Local reference material (not for the repo)
-reference/
-
