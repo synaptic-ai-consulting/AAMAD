@@ -18,7 +18,15 @@ from .onboarding import (
     resolve_mode,
     resolve_runtime,
 )
-from .code_trace import attach_code, code_gaps, format_code_summary, format_refs, refs_for
+from .code_trace import (
+    attach_code,
+    code_gaps,
+    coverage,
+    format_code_summary,
+    format_coverage,
+    format_refs,
+    refs_for,
+)
 from .trace import (
     DEFAULT_GRAPH_PATH,
     build_graph,
@@ -237,6 +245,24 @@ def build_parser() -> argparse.ArgumentParser:
     )
     impact_cmd.add_argument("--json", action="store_true", help="Print JSON.")
 
+    coverage_cmd = sub.add_parser(
+        "coverage",
+        help="Per requirement: stories, criteria tested, and the code and tests citing it.",
+    )
+    coverage_cmd.add_argument(
+        "--dest", type=Path, default=Path.cwd(),
+        help="Project root containing project-context/ (default: cwd).",
+    )
+    coverage_cmd.add_argument(
+        "--verbose", "-v", action="store_true",
+        help="Also list untested criteria and the files citing each requirement.",
+    )
+    coverage_cmd.add_argument(
+        "--strict", action="store_true",
+        help="Exit 1 unless every requirement with criteria is covered (for CI).",
+    )
+    coverage_cmd.add_argument("--json", action="store_true", help="Print JSON.")
+
     tutorial_cmd = sub.add_parser(
         "tutorial",
         help="Learn the crew workflow from the terminal.",
@@ -347,6 +373,13 @@ def main(argv: list[str] | None = None) -> int:
         graph = _build(args)
         return _print_query(graph, args.id.upper(), impact, format_impact, args.json,
                             "Code and tests that may need to change:")
+
+    if args.command == "coverage":
+        graph = attach_code(build_graph(args.dest), args.dest)
+        result = coverage(graph)
+        print(json.dumps(result, indent=2) if args.json else format_coverage(result, args.verbose))
+        incomplete = any(r["status"] not in ("covered", "no criteria") for r in result["requirements"])
+        return 1 if args.strict and incomplete else 0
 
     if args.command == "tutorial":
         interactive = (

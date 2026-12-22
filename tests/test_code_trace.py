@@ -159,3 +159,59 @@ def test_cli_graph_writes_code_citations(project: Path, capsys):
 def test_id_cited_only_in_code_can_be_traced(project: Path, capsys):
     assert main(["trace", "FR-404", "--dest", str(project)]) == 0
     assert "web/src/Upload.tsx:1" in capsys.readouterr().out
+
+
+def test_coverage_per_requirement(project: Path):
+    from aamad.code_trace import coverage
+
+    result = coverage(_graph(project))
+    rows = {r["id"]: r for r in result["requirements"]}
+    fr1 = rows["FR-001"]
+    assert fr1["status"] == "partial"
+    assert fr1["stories"] == ["US-001"]
+    assert fr1["criteria"] == ["AC-001", "AC-002"]
+    assert fr1["tested"] == ["AC-001"] and fr1["untested"] == ["AC-002"]  # AC-002 is cited in code, not a test
+    assert set(fr1["code_files"]) == {"src/checklist.py", "src/api/openapi.yaml", "web/src/Upload.tsx"}
+    assert fr1["test_files"] == ["tests/test_checklist.py"]
+    assert rows["FR-002"]["status"] == "no criteria"
+    assert rows["FR-003"]["criteria"] == []  # AC-003 is retired
+    assert result["totals"] == {
+        "requirements": 3, "covered": 0, "with_code": 1, "criteria": 2, "criteria_tested": 1,
+    }
+
+
+def test_coverage_reaches_covered_when_every_criterion_is_tested(project: Path):
+    from aamad.code_trace import coverage
+
+    (project / "tests/test_upload.py").write_text("def test_upload():\n    # aamad: AC-002\n    pass\n", encoding="utf-8")
+    rows = {r["id"]: r for r in coverage(_graph(project))["requirements"]}
+    assert rows["FR-001"]["status"] == "covered"
+
+
+def test_retired_criteria_are_not_reported_untested(project: Path):
+    (project / "web/src/Upload.test.tsx").write_text("/* no markers */\n", encoding="utf-8")
+    messages = {(i.id, i.message) for i in code_gaps(_graph(project))}
+    assert ("AC-003", "acceptance criterion has no test citing it") not in messages
+
+
+def test_cli_coverage(project: Path, capsys):
+    assert main(["coverage", "--dest", str(project)]) == 0
+    out = capsys.readouterr().out
+    assert "FR-001" in out and "criteria tested 1/2" in out and "0/3 requirements covered" in out
+    assert main(["coverage", "-v", "--dest", str(project)]) == 0
+    assert "untested: AC-002" in capsys.readouterr().out
+    assert main(["coverage", "--strict", "--dest", str(project)]) == 1
+    capsys.readouterr()
+    assert main(["coverage", "--json", "--dest", str(project)]) == 0
+    assert json.loads(capsys.readouterr().out)["totals"]["criteria_tested"] == 1
+
+
+def test_cli_coverage_strict_passes_when_complete(project: Path, capsys):
+    (project / "tests/test_upload.py").write_text("# aamad: AC-002\n", encoding="utf-8")
+    assert main(["coverage", "--strict", "--dest", str(project)]) == 0
+    assert "1/3 requirements covered" in capsys.readouterr().out
+
+
+def test_cli_coverage_with_no_requirements(tmp_path: Path, capsys):
+    assert main(["coverage", "--dest", str(tmp_path)]) == 0
+    assert "No requirements" in capsys.readouterr().out

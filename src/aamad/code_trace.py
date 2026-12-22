@@ -160,7 +160,7 @@ def code_gaps(graph: TraceGraph) -> list[Issue]:
     tested = {i for ref in refs if ref.kind == "test" for i in ref.ids}
     if tested:
         for ac in sorted((i for i in graph.nodes if prefix_of(i) == "AC"), key=_sort_key):
-            if ac not in tested:
+            if ac not in tested and graph.nodes[ac].status.lower() != "retired":
                 issues.append(Issue("warning", ac, "acceptance criterion has no test citing it"))
 
     cited = set(where)
@@ -180,3 +180,85 @@ def format_code_summary(graph: TraceGraph) -> str:
     tests = sum(1 for r in refs if r.kind == "test")
     files = len({r.file for r in refs})
     return f"{len(refs)} code citations in {files} file(s), {tests} in tests"
+
+
+# --------------------------------------------------------------------------- coverage
+
+
+def coverage(graph: TraceGraph) -> dict:
+    """Per requirement: its stories, its criteria and how many are tested, and the code citing it.
+
+    A criterion belongs to a requirement when it sits anywhere below it in the
+    thread (it verifies the FR- directly, or it cites a story that implements
+    it). A criterion is tested when a test cites it with an ``aamad:`` marker.
+    Code counts when it cites the requirement or anything below it.
+    """
+    tested_ids = {i for ref in graph.code_refs if ref.kind == "test" for i in ref.ids}
+    rows = []
+    for fr in sorted((i for i in graph.nodes if prefix_of(i) == "FR"), key=_sort_key):
+        below = reachable(graph, fr, "down")
+        stories = sorted((i for i in below if prefix_of(i) == "US"), key=_sort_key)
+        criteria = sorted((i for i in below if prefix_of(i) == "AC"), key=_sort_key)
+        live = [i for i in criteria if graph.nodes.get(i) is None or graph.nodes[i].status.lower() != "retired"]
+        tested = [i for i in live if i in tested_ids]
+        refs = refs_for(graph, fr)
+        code_files = sorted({r["file"] for r in refs if r["kind"] == "code"})
+        test_files = sorted({r["file"] for r in refs if r["kind"] == "test"})
+        if not live:
+            status = "no criteria"
+        elif len(tested) == len(live) and code_files:
+            status = "covered"
+        elif tested or code_files:
+            status = "partial"
+        else:
+            status = "not started"
+        node = graph.nodes[fr]
+        rows.append({
+            "id": fr,
+            "label": node.label,
+            "status": status,
+            "stories": stories,
+            "criteria": live,
+            "tested": tested,
+            "untested": [i for i in live if i not in tested_ids],
+            "code_files": code_files,
+            "test_files": test_files,
+        })
+    totals = {
+        "requirements": len(rows),
+        "covered": sum(1 for r in rows if r["status"] == "covered"),
+        "with_code": sum(1 for r in rows if r["code_files"]),
+        "criteria": sum(len(r["criteria"]) for r in rows),
+        "criteria_tested": sum(len(r["tested"]) for r in rows),
+    }
+    return {"requirements": rows, "totals": totals}
+
+
+def format_coverage(result: dict, verbose: bool = False) -> str:
+    rows = result["requirements"]
+    if not rows:
+        return "No requirements (FR-) in project-context/."
+    width = max(len(r["id"]) for r in rows)
+    lines = []
+    for r in rows:
+        label = r["label"] if len(r["label"]) <= 40 else r["label"][:39] + "…"
+        lines.append(
+            f"{r['id']:<{width}}  {r['status']:<11}  "
+            f"stories {len(r['stories'])}  "
+            f"criteria tested {len(r['tested'])}/{len(r['criteria'])}  "
+            f"code files {len(r['code_files'])}  test files {len(r['test_files'])}  {label}"
+        )
+        if verbose:
+            if r["untested"]:
+                lines.append(f"{'':<{width}}    untested: {', '.join(r['untested'])}")
+            for f in r["code_files"]:
+                lines.append(f"{'':<{width}}    code: {f}")
+            for f in r["test_files"]:
+                lines.append(f"{'':<{width}}    test: {f}")
+    t = result["totals"]
+    lines.append("")
+    lines.append(
+        f"{t['covered']}/{t['requirements']} requirements covered, {t['with_code']} with code, "
+        f"{t['criteria_tested']}/{t['criteria']} criteria tested"
+    )
+    return "\n".join(lines)
