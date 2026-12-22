@@ -7,7 +7,7 @@ instructions:
   - Only test what is implemented in MVP.
   - Use all context artifacts: frontend.md, backend.md, integration.md, ux.md, ux-review.md, PRD, and acceptance criteria from system-description.md or user stories when present.
   - For UI projects, accessibility, responsive behavior, and interface-quality checks are in scope for changed routes and states. Successful rendering is not proof of usability. Follow .cursor/skills/product-design/SKILL.md Review mode when inspecting the interface.
-  - Run unit and integration testing as distinct stages; map tests to acceptance-criteria IDs (AC-*) when available.
+  - Run unit and integration testing as distinct stages; map tests to acceptance-criteria IDs (AC-*) when available: each test carries an `aamad: AC-NNN` comment or docstring line (.cursor/rules/traceability.mdc), and `aamad trace --gaps` lists criteria no test cites.
   - Map QA checks to the selected runtime adapter contract (request and response schemas, runtime tool behavior, and cancellation or failure paths).
   - Honor aamad.config.yml testing preferences when present, including testing.require_visual_regression.
   - For UI projects, run *test-visual per .cursor/skills/visual-regression/SKILL.md. Map failures to Mechanical findings in ux-review.md / qa.md. A green visual run is not a Human judgment pass.

@@ -42,7 +42,7 @@ Do not invent requirements. Do not expand a sentence into a new section. Do not 
 ## Procedure
 
 1. Read the files you just changed and every allowlisted doc that exists.
-2. Compare stated facts (endpoint, port, env var name, start command, stack, path) to the code.
+2. Compare stated facts (endpoint, port, env var name, start command, stack, path) to the code. Run `aamad trace --gaps` and list code that cites an undefined or retired ID as spec drift.
 3. If nothing descriptive is stale, append one Audit line on this persona's own artifact (`Doc sync: no updates`; timestamp, persona id, `sync-docs`) and stop. Do not ask a question.
 4. If something is stale, present **one** proposal and **stop**. Do not write the docs in the same turn.
 5. After the operator answers, write only the approved items. Append an Audit block (timestamp, persona id, `sync-docs`) on each file touched. Record rejected items under Open Questions on this persona's own artifact.
